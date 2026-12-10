@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/features/avatar/pet_avatar.dart';
 import 'package:tancare/features/checkin/pet_health_section.dart';
 import 'package:tancare/features/pets/pet_labels.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
@@ -120,6 +121,8 @@ class _Profile extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            AvatarHeader(pet: pet),
+            const SizedBox(height: 8),
             PetCheckInHeader(pet: pet),
             const SizedBox(height: 16),
             Card(

@@ -11,6 +11,7 @@ import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/settings_repository.dart';
 import 'package:tancare/data/triage_repository.dart';
 import 'package:tancare/features/alerts/emergency_page.dart';
+import 'package:tancare/features/avatar/avatar_page.dart';
 import 'package:tancare/features/checkin/checkin_page.dart';
 import 'package:tancare/features/clinics/clinic_list_page.dart';
 import 'package:tancare/features/pets/pet_detail_page.dart';
@@ -102,6 +103,11 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
               path: 'photos/:photoId',
               builder: (context, state) =>
                   PhotoPage(photoId: state.pathParameters['photoId']!),
+            ),
+            GoRoute(
+              path: 'avatar',
+              builder: (context, state) =>
+                  AvatarPage(petId: state.pathParameters['id']!),
             ),
             GoRoute(
               path: 'alerts/:alertId',

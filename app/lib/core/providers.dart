@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart'
     show FutureProviderFamily, StreamProviderFamily;
 import 'package:tancare/core/photo_picker.dart';
 import 'package:tancare/core/reminders.dart';
+import 'package:tancare/data/avatar_status.dart';
 import 'package:tancare/data/checkin_repository.dart';
 import 'package:tancare/data/clinics.dart';
 import 'package:tancare/data/database.dart';
@@ -230,3 +231,15 @@ final clinicCountyProvider = StreamProvider<String?>(
 final pdfFontProvider = FutureProvider<ByteData>(
   (ref) => rootBundle.load('assets/fonts/NotoSansTC-Regular.ttf'),
 );
+
+/// Avatar status.
+final avatarRepositoryProvider = Provider<AvatarRepository>(
+  (ref) => AvatarRepository(ref.watch(databaseProvider)),
+);
+
+/// A pet's avatar status (F0.7 AC2), updated with its records.
+final StreamProviderFamily<AvatarStatus, String> avatarStatusProvider =
+    StreamProvider.family<AvatarStatus, String>((ref, petId) {
+      final clock = ref.watch(idClockProvider);
+      return ref.watch(avatarRepositoryProvider).watch(petId, clock.now);
+    });

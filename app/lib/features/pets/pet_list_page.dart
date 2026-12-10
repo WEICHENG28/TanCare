@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/features/avatar/pet_avatar.dart';
 import 'package:tancare/features/pets/pet_labels.dart';
 import 'package:tancare/features/triage/follow_up_card.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
@@ -97,7 +98,7 @@ class _PetTile extends StatelessWidget {
     ].join(' · ');
     return Card(
       child: ListTile(
-        leading: const Icon(Icons.pets),
+        leading: PetAvatar(pet: pet, size: 48),
         title: Text(pet.name),
         subtitle: Text(detail),
         trailing: pet.archived

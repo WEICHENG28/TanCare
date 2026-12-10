@@ -19,7 +19,7 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 | sex | enum | `male`、`female`、`unknown` |
 | neutered | enum | `yes`、`no`、`unknown` |
 | ear_type | enum? | `erect`、`lop`；化身與兔子風險會用到 |
-| coat_colors | json | 化身用 |
+| coat_colors | json | 化身用：1–2 個 `#RRGGBB`，主色與斑紋顏色（ADR 0008）；空陣列表示用物種預設色 |
 | chronic_conditions | json | 獸醫告知的慢性病標籤 |
 | allergies | text? | |
 | usual_clinic_id | uuid? | |
@@ -125,8 +125,11 @@ App 只顯示使用者輸入的內容與提醒，不提供任何藥物資訊。
 ### ConsentRecord
 `id, purpose（例如 photo_donation、case_sharing、cloud_backup、llm_cloud）, granted, granted_at, revoked_at, policy_version`
 
-### AvatarState
-`pet_id, base_species, palette, ear_type, life_stage, current_state（normal、attention、unwell、recovering）, state_reason_ref`
+### AvatarState（推導，不儲存）
+不建資料表，由 `AvatarStatus` 從 `Alert`、`TriageSession`、`ClinicVisit` 即時推導（ADR 0008）：
+- 外觀：`Pet.species`、`coat_colors`、`ear_type`，加上由生命階段表算出的 `life_stage`。
+- 狀態：`normal`、`recovering`、`attention`、`unwell`、`emergency`。`emergency` 時不畫角色（S5）。
+- 依據：`alert`、`session` 或 `visit`，就是規劃中的 `state_reason_ref`。
 
 ### WorkflowRun（除錯與追查）
 `id, workflow, version, started_at, finished_at, step_log（json）, error?`

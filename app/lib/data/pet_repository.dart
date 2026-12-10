@@ -32,6 +32,7 @@ class Pet {
     this.birthDate,
     this.earType,
     this.allergies,
+    this.coatColors = const [],
   });
 
   /// Maps a database row; unknown codes fall back to safe defaults.
@@ -48,6 +49,7 @@ class Pet {
     earType: fromCode(EarType.values, row.earType),
     chronicConditions: _decodeList(row.chronicConditions),
     allergies: row.allergies,
+    coatColors: decodeCoatColors(row.coatColors),
     archived: row.archived,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -89,6 +91,10 @@ class Pet {
   /// Allergies (free text).
   final String? allergies;
 
+  /// Coat colours for the avatar: main colour, then an optional patch
+  /// colour, each `#RRGGBB` (ADR 0008). Empty when the owner has not chosen.
+  final List<String> coatColors;
+
   /// Archived after death or rehoming.
   final bool archived;
 
@@ -121,6 +127,7 @@ class PetDraft {
     this.earType,
     this.chronicConditions = const [],
     this.allergies,
+    this.coatColors = const [],
   });
 
   /// A draft holding [pet]'s current values.
@@ -136,6 +143,7 @@ class PetDraft {
     earType: pet.earType,
     chronicConditions: pet.chronicConditions,
     allergies: pet.allergies,
+    coatColors: pet.coatColors,
   );
 
   /// Name.
@@ -170,6 +178,9 @@ class PetDraft {
 
   /// Allergies.
   final String? allergies;
+
+  /// Coat colours, as in [Pet.coatColors].
+  final List<String> coatColors;
 }
 
 /// Birth date for an estimated age of [years] and [months] on [today]
@@ -248,6 +259,7 @@ class PetRepository {
             earType: Value(draft.earType?.code),
             chronicConditions: Value(jsonEncode(draft.chronicConditions)),
             allergies: Value(_blankToNull(draft.allergies)),
+            coatColors: Value(encodeCoatColors(draft.coatColors)),
           ),
         );
     return id;
@@ -268,6 +280,7 @@ class PetRepository {
         earType: Value(draft.earType?.code),
         chronicConditions: Value(jsonEncode(draft.chronicConditions)),
         allergies: Value(_blankToNull(draft.allergies)),
+        coatColors: Value(encodeCoatColors(draft.coatColors)),
         updatedAt: Value(_clock.now()),
       ),
     );
@@ -295,6 +308,30 @@ List<String> _decodeList(String json) {
       if (item is String) item,
   ];
 }
+
+final _hexColor = RegExp(r'^#[0-9A-F]{6}$');
+
+/// The coat colours stored in [json]: valid `#RRGGBB` values only, at most
+/// two, upper case. Anything else is dropped, so a bad value only loses the
+/// colour, never the pet.
+List<String> decodeCoatColors(String json) {
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(json);
+  } on FormatException {
+    return const [];
+  }
+  if (decoded is! List<Object?>) return const [];
+  return [
+    for (final item in decoded)
+      if (item is String && _hexColor.hasMatch(item.toUpperCase()))
+        item.toUpperCase(),
+  ].take(2).toList();
+}
+
+/// [colors] as stored: the same rules as [decodeCoatColors].
+String encodeCoatColors(List<String> colors) =>
+    jsonEncode(decodeCoatColors(jsonEncode(colors)));
 
 String? _blankToNull(String? value) {
   final trimmed = value?.trim();
