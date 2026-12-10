@@ -6,7 +6,7 @@ import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/features/alerts/alert_widgets.dart';
 import 'package:tancare/features/checkin/checkin_labels.dart';
-import 'package:tancare/features/pets/pet_labels.dart';
+import 'package:tancare/features/clinics/clinic_list_page.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 import 'package:triage_engine/triage_engine.dart';
 
@@ -139,10 +139,13 @@ class EmergencyWarning extends ConsumerWidget {
                 foregroundColor: scheme.onError,
                 minimumSize: const Size.fromHeight(56),
               ),
-              onPressed: () => openClinicSearch(context, ref, pet),
+              onPressed: () =>
+                  context.push('/clinics?species=${pet.species.code}'),
               icon: const Icon(Icons.local_hospital),
               label: Text(l10n.emergencyFindClinic),
             ),
+            const SizedBox(height: 12),
+            EmergencyClinics(species: pet.species),
             const SizedBox(height: 12),
             OutlinedButton(
               style: OutlinedButton.styleFrom(
@@ -161,31 +164,5 @@ class EmergencyWarning extends ConsumerWidget {
         ),
       ),
     );
-  }
-}
-
-/// Opens a map search for exotic-pet clinics (S5). Sends only the species
-/// name and fixed words, never personal data. Replaced by the in-app clinic
-/// list in M0.7 (F0.6).
-Future<void> openClinicSearch(
-  BuildContext context,
-  WidgetRef ref,
-  Pet pet,
-) async {
-  final l10n = AppLocalizations.of(context);
-  final messenger = ScaffoldMessenger.of(context);
-  final query = l10n.clinicSearchQuery(l10n.species(pet.species));
-  final uri = Uri.https('www.google.com', '/maps/search/', {
-    'api': '1',
-    'query': query,
-  });
-  var opened = false;
-  try {
-    opened = await ref.read(openUrlProvider)(uri);
-  } on Object {
-    opened = false;
-  }
-  if (!opened) {
-    messenger.showSnackBar(SnackBar(content: Text(l10n.emergencyMapError)));
   }
 }

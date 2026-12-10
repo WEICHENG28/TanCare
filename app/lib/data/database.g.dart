@@ -5271,6 +5271,1944 @@ class TriageSessionsCompanion extends UpdateCompanion<TriageSessionRow> {
   }
 }
 
+class $ClinicVisitsTable extends ClinicVisits
+    with TableInfo<$ClinicVisitsTable, ClinicVisitRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ClinicVisitsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _visitedAtMeta = const VerificationMeta(
+    'visitedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> visitedAt = GeneratedColumn<DateTime>(
+    'visited_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _clinicIdMeta = const VerificationMeta(
+    'clinicId',
+  );
+  @override
+  late final GeneratedColumn<String> clinicId = GeneratedColumn<String>(
+    'clinic_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _clinicNameMeta = const VerificationMeta(
+    'clinicName',
+  );
+  @override
+  late final GeneratedColumn<String> clinicName = GeneratedColumn<String>(
+    'clinic_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _vetNameMeta = const VerificationMeta(
+    'vetName',
+  );
+  @override
+  late final GeneratedColumn<String> vetName = GeneratedColumn<String>(
+    'vet_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _vetExplanationMeta = const VerificationMeta(
+    'vetExplanation',
+  );
+  @override
+  late final GeneratedColumn<String> vetExplanation = GeneratedColumn<String>(
+    'vet_explanation',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _ownerReportedDiagnosisMeta =
+      const VerificationMeta('ownerReportedDiagnosis');
+  @override
+  late final GeneratedColumn<String> ownerReportedDiagnosis =
+      GeneratedColumn<String>(
+        'owner_reported_diagnosis',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _vetConfirmedMeta = const VerificationMeta(
+    'vetConfirmed',
+  );
+  @override
+  late final GeneratedColumn<bool> vetConfirmed = GeneratedColumn<bool>(
+    'vet_confirmed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("vet_confirmed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    petId,
+    visitedAt,
+    clinicId,
+    clinicName,
+    vetName,
+    reason,
+    vetExplanation,
+    ownerReportedDiagnosis,
+    vetConfirmed,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'clinic_visits';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ClinicVisitRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('visited_at')) {
+      context.handle(
+        _visitedAtMeta,
+        visitedAt.isAcceptableOrUnknown(data['visited_at']!, _visitedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_visitedAtMeta);
+    }
+    if (data.containsKey('clinic_id')) {
+      context.handle(
+        _clinicIdMeta,
+        clinicId.isAcceptableOrUnknown(data['clinic_id']!, _clinicIdMeta),
+      );
+    }
+    if (data.containsKey('clinic_name')) {
+      context.handle(
+        _clinicNameMeta,
+        clinicName.isAcceptableOrUnknown(data['clinic_name']!, _clinicNameMeta),
+      );
+    }
+    if (data.containsKey('vet_name')) {
+      context.handle(
+        _vetNameMeta,
+        vetName.isAcceptableOrUnknown(data['vet_name']!, _vetNameMeta),
+      );
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    }
+    if (data.containsKey('vet_explanation')) {
+      context.handle(
+        _vetExplanationMeta,
+        vetExplanation.isAcceptableOrUnknown(
+          data['vet_explanation']!,
+          _vetExplanationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('owner_reported_diagnosis')) {
+      context.handle(
+        _ownerReportedDiagnosisMeta,
+        ownerReportedDiagnosis.isAcceptableOrUnknown(
+          data['owner_reported_diagnosis']!,
+          _ownerReportedDiagnosisMeta,
+        ),
+      );
+    }
+    if (data.containsKey('vet_confirmed')) {
+      context.handle(
+        _vetConfirmedMeta,
+        vetConfirmed.isAcceptableOrUnknown(
+          data['vet_confirmed']!,
+          _vetConfirmedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ClinicVisitRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ClinicVisitRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      visitedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}visited_at'],
+      )!,
+      clinicId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}clinic_id'],
+      ),
+      clinicName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}clinic_name'],
+      ),
+      vetName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vet_name'],
+      ),
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      ),
+      vetExplanation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vet_explanation'],
+      ),
+      ownerReportedDiagnosis: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}owner_reported_diagnosis'],
+      ),
+      vetConfirmed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}vet_confirmed'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ClinicVisitsTable createAlias(String alias) {
+    return $ClinicVisitsTable(attachedDatabase, alias);
+  }
+}
+
+class ClinicVisitRow extends DataClass implements Insertable<ClinicVisitRow> {
+  /// UUID v7.
+  final String id;
+
+  /// The pet.
+  final String petId;
+
+  /// When the visit was (UTC).
+  final DateTime visitedAt;
+
+  /// Bundled clinic id, when picked from the clinic list (F0.6).
+  final String? clinicId;
+
+  /// Clinic name as picked or typed.
+  final String? clinicName;
+
+  /// Vet's name.
+  final String? vetName;
+
+  /// Why the owner went.
+  final String? reason;
+
+  /// What the vet explained, in the owner's words.
+  final String? vetExplanation;
+
+  /// What the vet said the problem is, in the owner's words.
+  final String? ownerReportedDiagnosis;
+
+  /// Confirmed by the vet through the platform (Phase 2); always false now.
+  final bool vetConfirmed;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+
+  /// Last update time (UTC).
+  final DateTime updatedAt;
+  const ClinicVisitRow({
+    required this.id,
+    required this.petId,
+    required this.visitedAt,
+    this.clinicId,
+    this.clinicName,
+    this.vetName,
+    this.reason,
+    this.vetExplanation,
+    this.ownerReportedDiagnosis,
+    required this.vetConfirmed,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pet_id'] = Variable<String>(petId);
+    map['visited_at'] = Variable<DateTime>(visitedAt);
+    if (!nullToAbsent || clinicId != null) {
+      map['clinic_id'] = Variable<String>(clinicId);
+    }
+    if (!nullToAbsent || clinicName != null) {
+      map['clinic_name'] = Variable<String>(clinicName);
+    }
+    if (!nullToAbsent || vetName != null) {
+      map['vet_name'] = Variable<String>(vetName);
+    }
+    if (!nullToAbsent || reason != null) {
+      map['reason'] = Variable<String>(reason);
+    }
+    if (!nullToAbsent || vetExplanation != null) {
+      map['vet_explanation'] = Variable<String>(vetExplanation);
+    }
+    if (!nullToAbsent || ownerReportedDiagnosis != null) {
+      map['owner_reported_diagnosis'] = Variable<String>(
+        ownerReportedDiagnosis,
+      );
+    }
+    map['vet_confirmed'] = Variable<bool>(vetConfirmed);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ClinicVisitsCompanion toCompanion(bool nullToAbsent) {
+    return ClinicVisitsCompanion(
+      id: Value(id),
+      petId: Value(petId),
+      visitedAt: Value(visitedAt),
+      clinicId: clinicId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clinicId),
+      clinicName: clinicName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clinicName),
+      vetName: vetName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(vetName),
+      reason: reason == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reason),
+      vetExplanation: vetExplanation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(vetExplanation),
+      ownerReportedDiagnosis: ownerReportedDiagnosis == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ownerReportedDiagnosis),
+      vetConfirmed: Value(vetConfirmed),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ClinicVisitRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ClinicVisitRow(
+      id: serializer.fromJson<String>(json['id']),
+      petId: serializer.fromJson<String>(json['petId']),
+      visitedAt: serializer.fromJson<DateTime>(json['visitedAt']),
+      clinicId: serializer.fromJson<String?>(json['clinicId']),
+      clinicName: serializer.fromJson<String?>(json['clinicName']),
+      vetName: serializer.fromJson<String?>(json['vetName']),
+      reason: serializer.fromJson<String?>(json['reason']),
+      vetExplanation: serializer.fromJson<String?>(json['vetExplanation']),
+      ownerReportedDiagnosis: serializer.fromJson<String?>(
+        json['ownerReportedDiagnosis'],
+      ),
+      vetConfirmed: serializer.fromJson<bool>(json['vetConfirmed']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'petId': serializer.toJson<String>(petId),
+      'visitedAt': serializer.toJson<DateTime>(visitedAt),
+      'clinicId': serializer.toJson<String?>(clinicId),
+      'clinicName': serializer.toJson<String?>(clinicName),
+      'vetName': serializer.toJson<String?>(vetName),
+      'reason': serializer.toJson<String?>(reason),
+      'vetExplanation': serializer.toJson<String?>(vetExplanation),
+      'ownerReportedDiagnosis': serializer.toJson<String?>(
+        ownerReportedDiagnosis,
+      ),
+      'vetConfirmed': serializer.toJson<bool>(vetConfirmed),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ClinicVisitRow copyWith({
+    String? id,
+    String? petId,
+    DateTime? visitedAt,
+    Value<String?> clinicId = const Value.absent(),
+    Value<String?> clinicName = const Value.absent(),
+    Value<String?> vetName = const Value.absent(),
+    Value<String?> reason = const Value.absent(),
+    Value<String?> vetExplanation = const Value.absent(),
+    Value<String?> ownerReportedDiagnosis = const Value.absent(),
+    bool? vetConfirmed,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => ClinicVisitRow(
+    id: id ?? this.id,
+    petId: petId ?? this.petId,
+    visitedAt: visitedAt ?? this.visitedAt,
+    clinicId: clinicId.present ? clinicId.value : this.clinicId,
+    clinicName: clinicName.present ? clinicName.value : this.clinicName,
+    vetName: vetName.present ? vetName.value : this.vetName,
+    reason: reason.present ? reason.value : this.reason,
+    vetExplanation: vetExplanation.present
+        ? vetExplanation.value
+        : this.vetExplanation,
+    ownerReportedDiagnosis: ownerReportedDiagnosis.present
+        ? ownerReportedDiagnosis.value
+        : this.ownerReportedDiagnosis,
+    vetConfirmed: vetConfirmed ?? this.vetConfirmed,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ClinicVisitRow copyWithCompanion(ClinicVisitsCompanion data) {
+    return ClinicVisitRow(
+      id: data.id.present ? data.id.value : this.id,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      visitedAt: data.visitedAt.present ? data.visitedAt.value : this.visitedAt,
+      clinicId: data.clinicId.present ? data.clinicId.value : this.clinicId,
+      clinicName: data.clinicName.present
+          ? data.clinicName.value
+          : this.clinicName,
+      vetName: data.vetName.present ? data.vetName.value : this.vetName,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      vetExplanation: data.vetExplanation.present
+          ? data.vetExplanation.value
+          : this.vetExplanation,
+      ownerReportedDiagnosis: data.ownerReportedDiagnosis.present
+          ? data.ownerReportedDiagnosis.value
+          : this.ownerReportedDiagnosis,
+      vetConfirmed: data.vetConfirmed.present
+          ? data.vetConfirmed.value
+          : this.vetConfirmed,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClinicVisitRow(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('visitedAt: $visitedAt, ')
+          ..write('clinicId: $clinicId, ')
+          ..write('clinicName: $clinicName, ')
+          ..write('vetName: $vetName, ')
+          ..write('reason: $reason, ')
+          ..write('vetExplanation: $vetExplanation, ')
+          ..write('ownerReportedDiagnosis: $ownerReportedDiagnosis, ')
+          ..write('vetConfirmed: $vetConfirmed, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    petId,
+    visitedAt,
+    clinicId,
+    clinicName,
+    vetName,
+    reason,
+    vetExplanation,
+    ownerReportedDiagnosis,
+    vetConfirmed,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ClinicVisitRow &&
+          other.id == this.id &&
+          other.petId == this.petId &&
+          other.visitedAt == this.visitedAt &&
+          other.clinicId == this.clinicId &&
+          other.clinicName == this.clinicName &&
+          other.vetName == this.vetName &&
+          other.reason == this.reason &&
+          other.vetExplanation == this.vetExplanation &&
+          other.ownerReportedDiagnosis == this.ownerReportedDiagnosis &&
+          other.vetConfirmed == this.vetConfirmed &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ClinicVisitsCompanion extends UpdateCompanion<ClinicVisitRow> {
+  final Value<String> id;
+  final Value<String> petId;
+  final Value<DateTime> visitedAt;
+  final Value<String?> clinicId;
+  final Value<String?> clinicName;
+  final Value<String?> vetName;
+  final Value<String?> reason;
+  final Value<String?> vetExplanation;
+  final Value<String?> ownerReportedDiagnosis;
+  final Value<bool> vetConfirmed;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const ClinicVisitsCompanion({
+    this.id = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.visitedAt = const Value.absent(),
+    this.clinicId = const Value.absent(),
+    this.clinicName = const Value.absent(),
+    this.vetName = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.vetExplanation = const Value.absent(),
+    this.ownerReportedDiagnosis = const Value.absent(),
+    this.vetConfirmed = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ClinicVisitsCompanion.insert({
+    required String id,
+    required String petId,
+    required DateTime visitedAt,
+    this.clinicId = const Value.absent(),
+    this.clinicName = const Value.absent(),
+    this.vetName = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.vetExplanation = const Value.absent(),
+    this.ownerReportedDiagnosis = const Value.absent(),
+    this.vetConfirmed = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       petId = Value(petId),
+       visitedAt = Value(visitedAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ClinicVisitRow> custom({
+    Expression<String>? id,
+    Expression<String>? petId,
+    Expression<DateTime>? visitedAt,
+    Expression<String>? clinicId,
+    Expression<String>? clinicName,
+    Expression<String>? vetName,
+    Expression<String>? reason,
+    Expression<String>? vetExplanation,
+    Expression<String>? ownerReportedDiagnosis,
+    Expression<bool>? vetConfirmed,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (petId != null) 'pet_id': petId,
+      if (visitedAt != null) 'visited_at': visitedAt,
+      if (clinicId != null) 'clinic_id': clinicId,
+      if (clinicName != null) 'clinic_name': clinicName,
+      if (vetName != null) 'vet_name': vetName,
+      if (reason != null) 'reason': reason,
+      if (vetExplanation != null) 'vet_explanation': vetExplanation,
+      if (ownerReportedDiagnosis != null)
+        'owner_reported_diagnosis': ownerReportedDiagnosis,
+      if (vetConfirmed != null) 'vet_confirmed': vetConfirmed,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ClinicVisitsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? petId,
+    Value<DateTime>? visitedAt,
+    Value<String?>? clinicId,
+    Value<String?>? clinicName,
+    Value<String?>? vetName,
+    Value<String?>? reason,
+    Value<String?>? vetExplanation,
+    Value<String?>? ownerReportedDiagnosis,
+    Value<bool>? vetConfirmed,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ClinicVisitsCompanion(
+      id: id ?? this.id,
+      petId: petId ?? this.petId,
+      visitedAt: visitedAt ?? this.visitedAt,
+      clinicId: clinicId ?? this.clinicId,
+      clinicName: clinicName ?? this.clinicName,
+      vetName: vetName ?? this.vetName,
+      reason: reason ?? this.reason,
+      vetExplanation: vetExplanation ?? this.vetExplanation,
+      ownerReportedDiagnosis:
+          ownerReportedDiagnosis ?? this.ownerReportedDiagnosis,
+      vetConfirmed: vetConfirmed ?? this.vetConfirmed,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (visitedAt.present) {
+      map['visited_at'] = Variable<DateTime>(visitedAt.value);
+    }
+    if (clinicId.present) {
+      map['clinic_id'] = Variable<String>(clinicId.value);
+    }
+    if (clinicName.present) {
+      map['clinic_name'] = Variable<String>(clinicName.value);
+    }
+    if (vetName.present) {
+      map['vet_name'] = Variable<String>(vetName.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (vetExplanation.present) {
+      map['vet_explanation'] = Variable<String>(vetExplanation.value);
+    }
+    if (ownerReportedDiagnosis.present) {
+      map['owner_reported_diagnosis'] = Variable<String>(
+        ownerReportedDiagnosis.value,
+      );
+    }
+    if (vetConfirmed.present) {
+      map['vet_confirmed'] = Variable<bool>(vetConfirmed.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClinicVisitsCompanion(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('visitedAt: $visitedAt, ')
+          ..write('clinicId: $clinicId, ')
+          ..write('clinicName: $clinicName, ')
+          ..write('vetName: $vetName, ')
+          ..write('reason: $reason, ')
+          ..write('vetExplanation: $vetExplanation, ')
+          ..write('ownerReportedDiagnosis: $ownerReportedDiagnosis, ')
+          ..write('vetConfirmed: $vetConfirmed, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MedicationRecordsTable extends MedicationRecords
+    with TableInfo<$MedicationRecordsTable, MedicationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicationRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _visitIdMeta = const VerificationMeta(
+    'visitId',
+  );
+  @override
+  late final GeneratedColumn<String> visitId = GeneratedColumn<String>(
+    'visit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES clinic_visits (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameAsPrescribedMeta = const VerificationMeta(
+    'nameAsPrescribed',
+  );
+  @override
+  late final GeneratedColumn<String> nameAsPrescribed = GeneratedColumn<String>(
+    'name_as_prescribed',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _instructionsAsGivenMeta =
+      const VerificationMeta('instructionsAsGiven');
+  @override
+  late final GeneratedColumn<String> instructionsAsGiven =
+      GeneratedColumn<String>(
+        'instructions_as_given',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _startMeta = const VerificationMeta('start');
+  @override
+  late final GeneratedColumn<DateTime> start = GeneratedColumn<DateTime>(
+    'start',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endMeta = const VerificationMeta('end');
+  @override
+  late final GeneratedColumn<DateTime> end = GeneratedColumn<DateTime>(
+    'end',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    petId,
+    visitId,
+    nameAsPrescribed,
+    instructionsAsGiven,
+    position,
+    start,
+    end,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medication_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedicationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('visit_id')) {
+      context.handle(
+        _visitIdMeta,
+        visitId.isAcceptableOrUnknown(data['visit_id']!, _visitIdMeta),
+      );
+    }
+    if (data.containsKey('name_as_prescribed')) {
+      context.handle(
+        _nameAsPrescribedMeta,
+        nameAsPrescribed.isAcceptableOrUnknown(
+          data['name_as_prescribed']!,
+          _nameAsPrescribedMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_nameAsPrescribedMeta);
+    }
+    if (data.containsKey('instructions_as_given')) {
+      context.handle(
+        _instructionsAsGivenMeta,
+        instructionsAsGiven.isAcceptableOrUnknown(
+          data['instructions_as_given']!,
+          _instructionsAsGivenMeta,
+        ),
+      );
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    }
+    if (data.containsKey('start')) {
+      context.handle(
+        _startMeta,
+        start.isAcceptableOrUnknown(data['start']!, _startMeta),
+      );
+    }
+    if (data.containsKey('end')) {
+      context.handle(
+        _endMeta,
+        end.isAcceptableOrUnknown(data['end']!, _endMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MedicationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      visitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}visit_id'],
+      ),
+      nameAsPrescribed: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_as_prescribed'],
+      )!,
+      instructionsAsGiven: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}instructions_as_given'],
+      ),
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      start: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start'],
+      ),
+      end: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}end'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $MedicationRecordsTable createAlias(String alias) {
+    return $MedicationRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class MedicationRow extends DataClass implements Insertable<MedicationRow> {
+  /// UUID v7.
+  final String id;
+
+  /// The pet.
+  final String petId;
+
+  /// The visit it came from.
+  final String? visitId;
+
+  /// Name exactly as on the prescription.
+  final String nameAsPrescribed;
+
+  /// Instructions exactly as given.
+  final String? instructionsAsGiven;
+
+  /// Order within the visit, from 0.
+  final int position;
+
+  /// First day (UTC).
+  final DateTime? start;
+
+  /// Last day (UTC).
+  final DateTime? end;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+
+  /// Last update time (UTC).
+  final DateTime updatedAt;
+  const MedicationRow({
+    required this.id,
+    required this.petId,
+    this.visitId,
+    required this.nameAsPrescribed,
+    this.instructionsAsGiven,
+    required this.position,
+    this.start,
+    this.end,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pet_id'] = Variable<String>(petId);
+    if (!nullToAbsent || visitId != null) {
+      map['visit_id'] = Variable<String>(visitId);
+    }
+    map['name_as_prescribed'] = Variable<String>(nameAsPrescribed);
+    if (!nullToAbsent || instructionsAsGiven != null) {
+      map['instructions_as_given'] = Variable<String>(instructionsAsGiven);
+    }
+    map['position'] = Variable<int>(position);
+    if (!nullToAbsent || start != null) {
+      map['start'] = Variable<DateTime>(start);
+    }
+    if (!nullToAbsent || end != null) {
+      map['end'] = Variable<DateTime>(end);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  MedicationRecordsCompanion toCompanion(bool nullToAbsent) {
+    return MedicationRecordsCompanion(
+      id: Value(id),
+      petId: Value(petId),
+      visitId: visitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(visitId),
+      nameAsPrescribed: Value(nameAsPrescribed),
+      instructionsAsGiven: instructionsAsGiven == null && nullToAbsent
+          ? const Value.absent()
+          : Value(instructionsAsGiven),
+      position: Value(position),
+      start: start == null && nullToAbsent
+          ? const Value.absent()
+          : Value(start),
+      end: end == null && nullToAbsent ? const Value.absent() : Value(end),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory MedicationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicationRow(
+      id: serializer.fromJson<String>(json['id']),
+      petId: serializer.fromJson<String>(json['petId']),
+      visitId: serializer.fromJson<String?>(json['visitId']),
+      nameAsPrescribed: serializer.fromJson<String>(json['nameAsPrescribed']),
+      instructionsAsGiven: serializer.fromJson<String?>(
+        json['instructionsAsGiven'],
+      ),
+      position: serializer.fromJson<int>(json['position']),
+      start: serializer.fromJson<DateTime?>(json['start']),
+      end: serializer.fromJson<DateTime?>(json['end']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'petId': serializer.toJson<String>(petId),
+      'visitId': serializer.toJson<String?>(visitId),
+      'nameAsPrescribed': serializer.toJson<String>(nameAsPrescribed),
+      'instructionsAsGiven': serializer.toJson<String?>(instructionsAsGiven),
+      'position': serializer.toJson<int>(position),
+      'start': serializer.toJson<DateTime?>(start),
+      'end': serializer.toJson<DateTime?>(end),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  MedicationRow copyWith({
+    String? id,
+    String? petId,
+    Value<String?> visitId = const Value.absent(),
+    String? nameAsPrescribed,
+    Value<String?> instructionsAsGiven = const Value.absent(),
+    int? position,
+    Value<DateTime?> start = const Value.absent(),
+    Value<DateTime?> end = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => MedicationRow(
+    id: id ?? this.id,
+    petId: petId ?? this.petId,
+    visitId: visitId.present ? visitId.value : this.visitId,
+    nameAsPrescribed: nameAsPrescribed ?? this.nameAsPrescribed,
+    instructionsAsGiven: instructionsAsGiven.present
+        ? instructionsAsGiven.value
+        : this.instructionsAsGiven,
+    position: position ?? this.position,
+    start: start.present ? start.value : this.start,
+    end: end.present ? end.value : this.end,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  MedicationRow copyWithCompanion(MedicationRecordsCompanion data) {
+    return MedicationRow(
+      id: data.id.present ? data.id.value : this.id,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      visitId: data.visitId.present ? data.visitId.value : this.visitId,
+      nameAsPrescribed: data.nameAsPrescribed.present
+          ? data.nameAsPrescribed.value
+          : this.nameAsPrescribed,
+      instructionsAsGiven: data.instructionsAsGiven.present
+          ? data.instructionsAsGiven.value
+          : this.instructionsAsGiven,
+      position: data.position.present ? data.position.value : this.position,
+      start: data.start.present ? data.start.value : this.start,
+      end: data.end.present ? data.end.value : this.end,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationRow(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('visitId: $visitId, ')
+          ..write('nameAsPrescribed: $nameAsPrescribed, ')
+          ..write('instructionsAsGiven: $instructionsAsGiven, ')
+          ..write('position: $position, ')
+          ..write('start: $start, ')
+          ..write('end: $end, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    petId,
+    visitId,
+    nameAsPrescribed,
+    instructionsAsGiven,
+    position,
+    start,
+    end,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicationRow &&
+          other.id == this.id &&
+          other.petId == this.petId &&
+          other.visitId == this.visitId &&
+          other.nameAsPrescribed == this.nameAsPrescribed &&
+          other.instructionsAsGiven == this.instructionsAsGiven &&
+          other.position == this.position &&
+          other.start == this.start &&
+          other.end == this.end &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class MedicationRecordsCompanion extends UpdateCompanion<MedicationRow> {
+  final Value<String> id;
+  final Value<String> petId;
+  final Value<String?> visitId;
+  final Value<String> nameAsPrescribed;
+  final Value<String?> instructionsAsGiven;
+  final Value<int> position;
+  final Value<DateTime?> start;
+  final Value<DateTime?> end;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const MedicationRecordsCompanion({
+    this.id = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.visitId = const Value.absent(),
+    this.nameAsPrescribed = const Value.absent(),
+    this.instructionsAsGiven = const Value.absent(),
+    this.position = const Value.absent(),
+    this.start = const Value.absent(),
+    this.end = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MedicationRecordsCompanion.insert({
+    required String id,
+    required String petId,
+    this.visitId = const Value.absent(),
+    required String nameAsPrescribed,
+    this.instructionsAsGiven = const Value.absent(),
+    this.position = const Value.absent(),
+    this.start = const Value.absent(),
+    this.end = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       petId = Value(petId),
+       nameAsPrescribed = Value(nameAsPrescribed),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<MedicationRow> custom({
+    Expression<String>? id,
+    Expression<String>? petId,
+    Expression<String>? visitId,
+    Expression<String>? nameAsPrescribed,
+    Expression<String>? instructionsAsGiven,
+    Expression<int>? position,
+    Expression<DateTime>? start,
+    Expression<DateTime>? end,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (petId != null) 'pet_id': petId,
+      if (visitId != null) 'visit_id': visitId,
+      if (nameAsPrescribed != null) 'name_as_prescribed': nameAsPrescribed,
+      if (instructionsAsGiven != null)
+        'instructions_as_given': instructionsAsGiven,
+      if (position != null) 'position': position,
+      if (start != null) 'start': start,
+      if (end != null) 'end': end,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MedicationRecordsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? petId,
+    Value<String?>? visitId,
+    Value<String>? nameAsPrescribed,
+    Value<String?>? instructionsAsGiven,
+    Value<int>? position,
+    Value<DateTime?>? start,
+    Value<DateTime?>? end,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return MedicationRecordsCompanion(
+      id: id ?? this.id,
+      petId: petId ?? this.petId,
+      visitId: visitId ?? this.visitId,
+      nameAsPrescribed: nameAsPrescribed ?? this.nameAsPrescribed,
+      instructionsAsGiven: instructionsAsGiven ?? this.instructionsAsGiven,
+      position: position ?? this.position,
+      start: start ?? this.start,
+      end: end ?? this.end,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (visitId.present) {
+      map['visit_id'] = Variable<String>(visitId.value);
+    }
+    if (nameAsPrescribed.present) {
+      map['name_as_prescribed'] = Variable<String>(nameAsPrescribed.value);
+    }
+    if (instructionsAsGiven.present) {
+      map['instructions_as_given'] = Variable<String>(
+        instructionsAsGiven.value,
+      );
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (start.present) {
+      map['start'] = Variable<DateTime>(start.value);
+    }
+    if (end.present) {
+      map['end'] = Variable<DateTime>(end.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('visitId: $visitId, ')
+          ..write('nameAsPrescribed: $nameAsPrescribed, ')
+          ..write('instructionsAsGiven: $instructionsAsGiven, ')
+          ..write('position: $position, ')
+          ..write('start: $start, ')
+          ..write('end: $end, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PhotosTable extends Photos with TableInfo<$PhotosTable, PhotoRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _visitIdMeta = const VerificationMeta(
+    'visitId',
+  );
+  @override
+  late final GeneratedColumn<String> visitId = GeneratedColumn<String>(
+    'visit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES clinic_visits (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _takenAtMeta = const VerificationMeta(
+    'takenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+    'taken_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bytesMeta = const VerificationMeta('bytes');
+  @override
+  late final GeneratedColumn<Uint8List> bytes = GeneratedColumn<Uint8List>(
+    'bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _mimeTypeMeta = const VerificationMeta(
+    'mimeType',
+  );
+  @override
+  late final GeneratedColumn<String> mimeType = GeneratedColumn<String>(
+    'mime_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _captionMeta = const VerificationMeta(
+    'caption',
+  );
+  @override
+  late final GeneratedColumn<String> caption = GeneratedColumn<String>(
+    'caption',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    petId,
+    visitId,
+    takenAt,
+    bytes,
+    mimeType,
+    caption,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PhotoRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('visit_id')) {
+      context.handle(
+        _visitIdMeta,
+        visitId.isAcceptableOrUnknown(data['visit_id']!, _visitIdMeta),
+      );
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(
+        _takenAtMeta,
+        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_takenAtMeta);
+    }
+    if (data.containsKey('bytes')) {
+      context.handle(
+        _bytesMeta,
+        bytes.isAcceptableOrUnknown(data['bytes']!, _bytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesMeta);
+    }
+    if (data.containsKey('mime_type')) {
+      context.handle(
+        _mimeTypeMeta,
+        mimeType.isAcceptableOrUnknown(data['mime_type']!, _mimeTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_mimeTypeMeta);
+    }
+    if (data.containsKey('caption')) {
+      context.handle(
+        _captionMeta,
+        caption.isAcceptableOrUnknown(data['caption']!, _captionMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PhotoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PhotoRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      visitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}visit_id'],
+      ),
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}taken_at'],
+      )!,
+      bytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}bytes'],
+      )!,
+      mimeType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mime_type'],
+      )!,
+      caption: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}caption'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PhotosTable createAlias(String alias) {
+    return $PhotosTable(attachedDatabase, alias);
+  }
+}
+
+class PhotoRow extends DataClass implements Insertable<PhotoRow> {
+  /// UUID v7.
+  final String id;
+
+  /// The pet.
+  final String petId;
+
+  /// The visit it is attached to, if any.
+  final String? visitId;
+
+  /// When it was taken or added (UTC).
+  final DateTime takenAt;
+
+  /// Image bytes (JPEG, resized when picked).
+  final Uint8List bytes;
+
+  /// MIME type, e.g. `image/jpeg`.
+  final String mimeType;
+
+  /// Owner's caption.
+  final String? caption;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+  const PhotoRow({
+    required this.id,
+    required this.petId,
+    this.visitId,
+    required this.takenAt,
+    required this.bytes,
+    required this.mimeType,
+    this.caption,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pet_id'] = Variable<String>(petId);
+    if (!nullToAbsent || visitId != null) {
+      map['visit_id'] = Variable<String>(visitId);
+    }
+    map['taken_at'] = Variable<DateTime>(takenAt);
+    map['bytes'] = Variable<Uint8List>(bytes);
+    map['mime_type'] = Variable<String>(mimeType);
+    if (!nullToAbsent || caption != null) {
+      map['caption'] = Variable<String>(caption);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PhotosCompanion toCompanion(bool nullToAbsent) {
+    return PhotosCompanion(
+      id: Value(id),
+      petId: Value(petId),
+      visitId: visitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(visitId),
+      takenAt: Value(takenAt),
+      bytes: Value(bytes),
+      mimeType: Value(mimeType),
+      caption: caption == null && nullToAbsent
+          ? const Value.absent()
+          : Value(caption),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PhotoRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PhotoRow(
+      id: serializer.fromJson<String>(json['id']),
+      petId: serializer.fromJson<String>(json['petId']),
+      visitId: serializer.fromJson<String?>(json['visitId']),
+      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
+      bytes: serializer.fromJson<Uint8List>(json['bytes']),
+      mimeType: serializer.fromJson<String>(json['mimeType']),
+      caption: serializer.fromJson<String?>(json['caption']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'petId': serializer.toJson<String>(petId),
+      'visitId': serializer.toJson<String?>(visitId),
+      'takenAt': serializer.toJson<DateTime>(takenAt),
+      'bytes': serializer.toJson<Uint8List>(bytes),
+      'mimeType': serializer.toJson<String>(mimeType),
+      'caption': serializer.toJson<String?>(caption),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PhotoRow copyWith({
+    String? id,
+    String? petId,
+    Value<String?> visitId = const Value.absent(),
+    DateTime? takenAt,
+    Uint8List? bytes,
+    String? mimeType,
+    Value<String?> caption = const Value.absent(),
+    DateTime? createdAt,
+  }) => PhotoRow(
+    id: id ?? this.id,
+    petId: petId ?? this.petId,
+    visitId: visitId.present ? visitId.value : this.visitId,
+    takenAt: takenAt ?? this.takenAt,
+    bytes: bytes ?? this.bytes,
+    mimeType: mimeType ?? this.mimeType,
+    caption: caption.present ? caption.value : this.caption,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PhotoRow copyWithCompanion(PhotosCompanion data) {
+    return PhotoRow(
+      id: data.id.present ? data.id.value : this.id,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      visitId: data.visitId.present ? data.visitId.value : this.visitId,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+      bytes: data.bytes.present ? data.bytes.value : this.bytes,
+      mimeType: data.mimeType.present ? data.mimeType.value : this.mimeType,
+      caption: data.caption.present ? data.caption.value : this.caption,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotoRow(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('visitId: $visitId, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('bytes: $bytes, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('caption: $caption, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    petId,
+    visitId,
+    takenAt,
+    $driftBlobEquality.hash(bytes),
+    mimeType,
+    caption,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PhotoRow &&
+          other.id == this.id &&
+          other.petId == this.petId &&
+          other.visitId == this.visitId &&
+          other.takenAt == this.takenAt &&
+          $driftBlobEquality.equals(other.bytes, this.bytes) &&
+          other.mimeType == this.mimeType &&
+          other.caption == this.caption &&
+          other.createdAt == this.createdAt);
+}
+
+class PhotosCompanion extends UpdateCompanion<PhotoRow> {
+  final Value<String> id;
+  final Value<String> petId;
+  final Value<String?> visitId;
+  final Value<DateTime> takenAt;
+  final Value<Uint8List> bytes;
+  final Value<String> mimeType;
+  final Value<String?> caption;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PhotosCompanion({
+    this.id = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.visitId = const Value.absent(),
+    this.takenAt = const Value.absent(),
+    this.bytes = const Value.absent(),
+    this.mimeType = const Value.absent(),
+    this.caption = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PhotosCompanion.insert({
+    required String id,
+    required String petId,
+    this.visitId = const Value.absent(),
+    required DateTime takenAt,
+    required Uint8List bytes,
+    required String mimeType,
+    this.caption = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       petId = Value(petId),
+       takenAt = Value(takenAt),
+       bytes = Value(bytes),
+       mimeType = Value(mimeType),
+       createdAt = Value(createdAt);
+  static Insertable<PhotoRow> custom({
+    Expression<String>? id,
+    Expression<String>? petId,
+    Expression<String>? visitId,
+    Expression<DateTime>? takenAt,
+    Expression<Uint8List>? bytes,
+    Expression<String>? mimeType,
+    Expression<String>? caption,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (petId != null) 'pet_id': petId,
+      if (visitId != null) 'visit_id': visitId,
+      if (takenAt != null) 'taken_at': takenAt,
+      if (bytes != null) 'bytes': bytes,
+      if (mimeType != null) 'mime_type': mimeType,
+      if (caption != null) 'caption': caption,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PhotosCompanion copyWith({
+    Value<String>? id,
+    Value<String>? petId,
+    Value<String?>? visitId,
+    Value<DateTime>? takenAt,
+    Value<Uint8List>? bytes,
+    Value<String>? mimeType,
+    Value<String?>? caption,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return PhotosCompanion(
+      id: id ?? this.id,
+      petId: petId ?? this.petId,
+      visitId: visitId ?? this.visitId,
+      takenAt: takenAt ?? this.takenAt,
+      bytes: bytes ?? this.bytes,
+      mimeType: mimeType ?? this.mimeType,
+      caption: caption ?? this.caption,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (visitId.present) {
+      map['visit_id'] = Variable<String>(visitId.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    if (bytes.present) {
+      map['bytes'] = Variable<Uint8List>(bytes.value);
+    }
+    if (mimeType.present) {
+      map['mime_type'] = Variable<String>(mimeType.value);
+    }
+    if (caption.present) {
+      map['caption'] = Variable<String>(caption.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('visitId: $visitId, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('bytes: $bytes, ')
+          ..write('mimeType: $mimeType, ')
+          ..write('caption: $caption, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5282,6 +7220,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BaselinesTable baselines = $BaselinesTable(this);
   late final $AlertsTable alerts = $AlertsTable(this);
   late final $TriageSessionsTable triageSessions = $TriageSessionsTable(this);
+  late final $ClinicVisitsTable clinicVisits = $ClinicVisitsTable(this);
+  late final $MedicationRecordsTable medicationRecords =
+      $MedicationRecordsTable(this);
+  late final $PhotosTable photos = $PhotosTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5295,6 +7237,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     baselines,
     alerts,
     triageSessions,
+    clinicVisits,
+    medicationRecords,
+    photos,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5339,6 +7284,41 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('triage_sessions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('clinic_visits', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('medication_records', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'clinic_visits',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('medication_records', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photos', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'clinic_visits',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photos', kind: UpdateKind.delete)],
     ),
   ]);
   @override
@@ -5477,6 +7457,64 @@ final class $$PetsTableReferences
     ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_triageSessionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ClinicVisitsTable, List<ClinicVisitRow>>
+  _clinicVisitsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.clinicVisits,
+    aliasName: 'pets__id__clinic_visits__pet_id',
+  );
+
+  $$ClinicVisitsTableProcessedTableManager get clinicVisitsRefs {
+    final manager = $$ClinicVisitsTableTableManager(
+      $_db,
+      $_db.clinicVisits,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_clinicVisitsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$MedicationRecordsTable, List<MedicationRow>>
+  _medicationRecordsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.medicationRecords,
+        aliasName: 'pets__id__medication_records__pet_id',
+      );
+
+  $$MedicationRecordsTableProcessedTableManager get medicationRecordsRefs {
+    final manager = $$MedicationRecordsTableTableManager(
+      $_db,
+      $_db.medicationRecords,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _medicationRecordsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PhotosTable, List<PhotoRow>> _photosRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.photos,
+    aliasName: 'pets__id__photos__pet_id',
+  );
+
+  $$PhotosTableProcessedTableManager get photosRefs {
+    final manager = $$PhotosTableTableManager(
+      $_db,
+      $_db.photos,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_photosRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -5692,6 +7730,81 @@ class $$PetsTableFilterComposer extends Composer<_$AppDatabase, $PetsTable> {
           }) => $$TriageSessionsTableFilterComposer(
             $db: $db,
             $table: $db.triageSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> clinicVisitsRefs(
+    Expression<bool> Function($$ClinicVisitsTableFilterComposer f) f,
+  ) {
+    final $$ClinicVisitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableFilterComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> medicationRecordsRefs(
+    Expression<bool> Function($$MedicationRecordsTableFilterComposer f) f,
+  ) {
+    final $$MedicationRecordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicationRecords,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicationRecordsTableFilterComposer(
+            $db: $db,
+            $table: $db.medicationRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> photosRefs(
+    Expression<bool> Function($$PhotosTableFilterComposer f) f,
+  ) {
+    final $$PhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.photos,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5990,6 +8103,82 @@ class $$PetsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> clinicVisitsRefs<T extends Object>(
+    Expression<T> Function($$ClinicVisitsTableAnnotationComposer a) f,
+  ) {
+    final $$ClinicVisitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> medicationRecordsRefs<T extends Object>(
+    Expression<T> Function($$MedicationRecordsTableAnnotationComposer a) f,
+  ) {
+    final $$MedicationRecordsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.medicationRecords,
+          getReferencedColumn: (t) => t.petId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$MedicationRecordsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.medicationRecords,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> photosRefs<T extends Object>(
+    Expression<T> Function($$PhotosTableAnnotationComposer a) f,
+  ) {
+    final $$PhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PetsTableTableManager
@@ -6011,6 +8200,9 @@ class $$PetsTableTableManager
             bool baselinesRefs,
             bool alertsRefs,
             bool triageSessionsRefs,
+            bool clinicVisitsRefs,
+            bool medicationRecordsRefs,
+            bool photosRefs,
           })
         > {
   $$PetsTableTableManager(_$AppDatabase db, $PetsTable table)
@@ -6119,6 +8311,9 @@ class $$PetsTableTableManager
                 baselinesRefs = false,
                 alertsRefs = false,
                 triageSessionsRefs = false,
+                clinicVisitsRefs = false,
+                medicationRecordsRefs = false,
+                photosRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -6128,6 +8323,9 @@ class $$PetsTableTableManager
                     if (baselinesRefs) db.baselines,
                     if (alertsRefs) db.alerts,
                     if (triageSessionsRefs) db.triageSessions,
+                    if (clinicVisitsRefs) db.clinicVisits,
+                    if (medicationRecordsRefs) db.medicationRecords,
+                    if (photosRefs) db.photos,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -6221,6 +8419,60 @@ class $$PetsTableTableManager
                           referencedColumn: 'pet_id',
                           typedResults: items,
                         ),
+                      if (clinicVisitsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          ClinicVisitRow,
+                          $ClinicVisitsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._clinicVisitsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$PetsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).clinicVisitsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
+                      if (medicationRecordsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          MedicationRow,
+                          $MedicationRecordsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._medicationRecordsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$PetsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).medicationRecordsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
+                      if (photosRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          PhotoRow,
+                          $PhotosTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._photosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PetsTableReferences(db, table, p0).photosRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -6247,6 +8499,9 @@ typedef $$PetsTableProcessedTableManager =
         bool baselinesRefs,
         bool alertsRefs,
         bool triageSessionsRefs,
+        bool clinicVisitsRefs,
+        bool medicationRecordsRefs,
+        bool photosRefs,
       })
     >;
 typedef $$ConsentRecordsTableCreateCompanionBuilder =
@@ -9049,6 +11304,1624 @@ typedef $$TriageSessionsTableProcessedTableManager =
       TriageSessionRow,
       PrefetchHooks Function({bool petId})
     >;
+typedef $$ClinicVisitsTableCreateCompanionBuilder =
+    ClinicVisitsCompanion Function({
+      required String id,
+      required String petId,
+      required DateTime visitedAt,
+      Value<String?> clinicId,
+      Value<String?> clinicName,
+      Value<String?> vetName,
+      Value<String?> reason,
+      Value<String?> vetExplanation,
+      Value<String?> ownerReportedDiagnosis,
+      Value<bool> vetConfirmed,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ClinicVisitsTableUpdateCompanionBuilder =
+    ClinicVisitsCompanion Function({
+      Value<String> id,
+      Value<String> petId,
+      Value<DateTime> visitedAt,
+      Value<String?> clinicId,
+      Value<String?> clinicName,
+      Value<String?> vetName,
+      Value<String?> reason,
+      Value<String?> vetExplanation,
+      Value<String?> ownerReportedDiagnosis,
+      Value<bool> vetConfirmed,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$ClinicVisitsTableReferences
+    extends BaseReferences<_$AppDatabase, $ClinicVisitsTable, ClinicVisitRow> {
+  $$ClinicVisitsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('clinic_visits__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$MedicationRecordsTable, List<MedicationRow>>
+  _medicationRecordsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.medicationRecords,
+        aliasName: 'clinic_visits__id__medication_records__visit_id',
+      );
+
+  $$MedicationRecordsTableProcessedTableManager get medicationRecordsRefs {
+    final manager = $$MedicationRecordsTableTableManager(
+      $_db,
+      $_db.medicationRecords,
+    ).filter((f) => f.visitId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _medicationRecordsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PhotosTable, List<PhotoRow>> _photosRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.photos,
+    aliasName: 'clinic_visits__id__photos__visit_id',
+  );
+
+  $$PhotosTableProcessedTableManager get photosRefs {
+    final manager = $$PhotosTableTableManager(
+      $_db,
+      $_db.photos,
+    ).filter((f) => f.visitId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_photosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ClinicVisitsTableFilterComposer
+    extends Composer<_$AppDatabase, $ClinicVisitsTable> {
+  $$ClinicVisitsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get visitedAt => $composableBuilder(
+    column: $table.visitedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clinicId => $composableBuilder(
+    column: $table.clinicId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get clinicName => $composableBuilder(
+    column: $table.clinicName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get vetName => $composableBuilder(
+    column: $table.vetName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get vetExplanation => $composableBuilder(
+    column: $table.vetExplanation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ownerReportedDiagnosis => $composableBuilder(
+    column: $table.ownerReportedDiagnosis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get vetConfirmed => $composableBuilder(
+    column: $table.vetConfirmed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> medicationRecordsRefs(
+    Expression<bool> Function($$MedicationRecordsTableFilterComposer f) f,
+  ) {
+    final $$MedicationRecordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicationRecords,
+      getReferencedColumn: (t) => t.visitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicationRecordsTableFilterComposer(
+            $db: $db,
+            $table: $db.medicationRecords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> photosRefs(
+    Expression<bool> Function($$PhotosTableFilterComposer f) f,
+  ) {
+    final $$PhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.visitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ClinicVisitsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ClinicVisitsTable> {
+  $$ClinicVisitsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get visitedAt => $composableBuilder(
+    column: $table.visitedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get clinicId => $composableBuilder(
+    column: $table.clinicId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get clinicName => $composableBuilder(
+    column: $table.clinicName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get vetName => $composableBuilder(
+    column: $table.vetName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get vetExplanation => $composableBuilder(
+    column: $table.vetExplanation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ownerReportedDiagnosis => $composableBuilder(
+    column: $table.ownerReportedDiagnosis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get vetConfirmed => $composableBuilder(
+    column: $table.vetConfirmed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ClinicVisitsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ClinicVisitsTable> {
+  $$ClinicVisitsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get visitedAt =>
+      $composableBuilder(column: $table.visitedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get clinicId =>
+      $composableBuilder(column: $table.clinicId, builder: (column) => column);
+
+  GeneratedColumn<String> get clinicName => $composableBuilder(
+    column: $table.clinicName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get vetName =>
+      $composableBuilder(column: $table.vetName, builder: (column) => column);
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get vetExplanation => $composableBuilder(
+    column: $table.vetExplanation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ownerReportedDiagnosis => $composableBuilder(
+    column: $table.ownerReportedDiagnosis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get vetConfirmed => $composableBuilder(
+    column: $table.vetConfirmed,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> medicationRecordsRefs<T extends Object>(
+    Expression<T> Function($$MedicationRecordsTableAnnotationComposer a) f,
+  ) {
+    final $$MedicationRecordsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.medicationRecords,
+          getReferencedColumn: (t) => t.visitId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$MedicationRecordsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.medicationRecords,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> photosRefs<T extends Object>(
+    Expression<T> Function($$PhotosTableAnnotationComposer a) f,
+  ) {
+    final $$PhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.visitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$ClinicVisitsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ClinicVisitsTable,
+          ClinicVisitRow,
+          $$ClinicVisitsTableFilterComposer,
+          $$ClinicVisitsTableOrderingComposer,
+          $$ClinicVisitsTableAnnotationComposer,
+          $$ClinicVisitsTableCreateCompanionBuilder,
+          $$ClinicVisitsTableUpdateCompanionBuilder,
+          (ClinicVisitRow, $$ClinicVisitsTableReferences),
+          ClinicVisitRow,
+          PrefetchHooks Function({
+            bool petId,
+            bool medicationRecordsRefs,
+            bool photosRefs,
+          })
+        > {
+  $$ClinicVisitsTableTableManager(_$AppDatabase db, $ClinicVisitsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ClinicVisitsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ClinicVisitsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ClinicVisitsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<DateTime> visitedAt = const Value.absent(),
+                Value<String?> clinicId = const Value.absent(),
+                Value<String?> clinicName = const Value.absent(),
+                Value<String?> vetName = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                Value<String?> vetExplanation = const Value.absent(),
+                Value<String?> ownerReportedDiagnosis = const Value.absent(),
+                Value<bool> vetConfirmed = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ClinicVisitsCompanion(
+                id: id,
+                petId: petId,
+                visitedAt: visitedAt,
+                clinicId: clinicId,
+                clinicName: clinicName,
+                vetName: vetName,
+                reason: reason,
+                vetExplanation: vetExplanation,
+                ownerReportedDiagnosis: ownerReportedDiagnosis,
+                vetConfirmed: vetConfirmed,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String petId,
+                required DateTime visitedAt,
+                Value<String?> clinicId = const Value.absent(),
+                Value<String?> clinicName = const Value.absent(),
+                Value<String?> vetName = const Value.absent(),
+                Value<String?> reason = const Value.absent(),
+                Value<String?> vetExplanation = const Value.absent(),
+                Value<String?> ownerReportedDiagnosis = const Value.absent(),
+                Value<bool> vetConfirmed = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ClinicVisitsCompanion.insert(
+                id: id,
+                petId: petId,
+                visitedAt: visitedAt,
+                clinicId: clinicId,
+                clinicName: clinicName,
+                vetName: vetName,
+                reason: reason,
+                vetExplanation: vetExplanation,
+                ownerReportedDiagnosis: ownerReportedDiagnosis,
+                vetConfirmed: vetConfirmed,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ClinicVisitsTable, ClinicVisitRow>(table),
+                  $$ClinicVisitsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                petId = false,
+                medicationRecordsRefs = false,
+                photosRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (medicationRecordsRefs) db.medicationRecords,
+                    if (photosRefs) db.photos,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (petId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.petId,
+                            referencedTable: $$ClinicVisitsTableReferences
+                                ._petIdTable(db),
+                            referencedColumn: $$ClinicVisitsTableReferences
+                                ._petIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (medicationRecordsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ClinicVisitRow,
+                          $ClinicVisitsTable,
+                          MedicationRow,
+                          $MedicationRecordsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ClinicVisitsTableReferences
+                              ._medicationRecordsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ClinicVisitsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).medicationRecordsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'visit_id',
+                          typedResults: items,
+                        ),
+                      if (photosRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ClinicVisitRow,
+                          $ClinicVisitsTable,
+                          PhotoRow,
+                          $PhotosTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ClinicVisitsTableReferences
+                              ._photosRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ClinicVisitsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).photosRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'visit_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ClinicVisitsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ClinicVisitsTable,
+      ClinicVisitRow,
+      $$ClinicVisitsTableFilterComposer,
+      $$ClinicVisitsTableOrderingComposer,
+      $$ClinicVisitsTableAnnotationComposer,
+      $$ClinicVisitsTableCreateCompanionBuilder,
+      $$ClinicVisitsTableUpdateCompanionBuilder,
+      (ClinicVisitRow, $$ClinicVisitsTableReferences),
+      ClinicVisitRow,
+      PrefetchHooks Function({
+        bool petId,
+        bool medicationRecordsRefs,
+        bool photosRefs,
+      })
+    >;
+typedef $$MedicationRecordsTableCreateCompanionBuilder =
+    MedicationRecordsCompanion Function({
+      required String id,
+      required String petId,
+      Value<String?> visitId,
+      required String nameAsPrescribed,
+      Value<String?> instructionsAsGiven,
+      Value<int> position,
+      Value<DateTime?> start,
+      Value<DateTime?> end,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$MedicationRecordsTableUpdateCompanionBuilder =
+    MedicationRecordsCompanion Function({
+      Value<String> id,
+      Value<String> petId,
+      Value<String?> visitId,
+      Value<String> nameAsPrescribed,
+      Value<String?> instructionsAsGiven,
+      Value<int> position,
+      Value<DateTime?> start,
+      Value<DateTime?> end,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$MedicationRecordsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $MedicationRecordsTable, MedicationRow> {
+  $$MedicationRecordsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('medication_records__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ClinicVisitsTable _visitIdTable(_$AppDatabase db) => db.clinicVisits
+      .createAlias('medication_records__visit_id__clinic_visits__id');
+
+  $$ClinicVisitsTableProcessedTableManager? get visitId {
+    final $_column = $_itemColumn<String>('visit_id');
+    if ($_column == null) return null;
+    final manager = $$ClinicVisitsTableTableManager(
+      $_db,
+      $_db.clinicVisits,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_visitIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MedicationRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $MedicationRecordsTable> {
+  $$MedicationRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameAsPrescribed => $composableBuilder(
+    column: $table.nameAsPrescribed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get instructionsAsGiven => $composableBuilder(
+    column: $table.instructionsAsGiven,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get start => $composableBuilder(
+    column: $table.start,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get end => $composableBuilder(
+    column: $table.end,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableFilterComposer get visitId {
+    final $$ClinicVisitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableFilterComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicationRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedicationRecordsTable> {
+  $$MedicationRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nameAsPrescribed => $composableBuilder(
+    column: $table.nameAsPrescribed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get instructionsAsGiven => $composableBuilder(
+    column: $table.instructionsAsGiven,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get start => $composableBuilder(
+    column: $table.start,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get end => $composableBuilder(
+    column: $table.end,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableOrderingComposer get visitId {
+    final $$ClinicVisitsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicationRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedicationRecordsTable> {
+  $$MedicationRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nameAsPrescribed => $composableBuilder(
+    column: $table.nameAsPrescribed,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get instructionsAsGiven => $composableBuilder(
+    column: $table.instructionsAsGiven,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get start =>
+      $composableBuilder(column: $table.start, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get end =>
+      $composableBuilder(column: $table.end, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableAnnotationComposer get visitId {
+    final $$ClinicVisitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicationRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MedicationRecordsTable,
+          MedicationRow,
+          $$MedicationRecordsTableFilterComposer,
+          $$MedicationRecordsTableOrderingComposer,
+          $$MedicationRecordsTableAnnotationComposer,
+          $$MedicationRecordsTableCreateCompanionBuilder,
+          $$MedicationRecordsTableUpdateCompanionBuilder,
+          (MedicationRow, $$MedicationRecordsTableReferences),
+          MedicationRow,
+          PrefetchHooks Function({bool petId, bool visitId})
+        > {
+  $$MedicationRecordsTableTableManager(
+    _$AppDatabase db,
+    $MedicationRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicationRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicationRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicationRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<String?> visitId = const Value.absent(),
+                Value<String> nameAsPrescribed = const Value.absent(),
+                Value<String?> instructionsAsGiven = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<DateTime?> start = const Value.absent(),
+                Value<DateTime?> end = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MedicationRecordsCompanion(
+                id: id,
+                petId: petId,
+                visitId: visitId,
+                nameAsPrescribed: nameAsPrescribed,
+                instructionsAsGiven: instructionsAsGiven,
+                position: position,
+                start: start,
+                end: end,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String petId,
+                Value<String?> visitId = const Value.absent(),
+                required String nameAsPrescribed,
+                Value<String?> instructionsAsGiven = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<DateTime?> start = const Value.absent(),
+                Value<DateTime?> end = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => MedicationRecordsCompanion.insert(
+                id: id,
+                petId: petId,
+                visitId: visitId,
+                nameAsPrescribed: nameAsPrescribed,
+                instructionsAsGiven: instructionsAsGiven,
+                position: position,
+                start: start,
+                end: end,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MedicationRecordsTable, MedicationRow>(table),
+                  $$MedicationRecordsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({petId = false, visitId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (petId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.petId,
+                        referencedTable: $$MedicationRecordsTableReferences
+                            ._petIdTable(db),
+                        referencedColumn: $$MedicationRecordsTableReferences
+                            ._petIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (visitId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.visitId,
+                        referencedTable: $$MedicationRecordsTableReferences
+                            ._visitIdTable(db),
+                        referencedColumn: $$MedicationRecordsTableReferences
+                            ._visitIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MedicationRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MedicationRecordsTable,
+      MedicationRow,
+      $$MedicationRecordsTableFilterComposer,
+      $$MedicationRecordsTableOrderingComposer,
+      $$MedicationRecordsTableAnnotationComposer,
+      $$MedicationRecordsTableCreateCompanionBuilder,
+      $$MedicationRecordsTableUpdateCompanionBuilder,
+      (MedicationRow, $$MedicationRecordsTableReferences),
+      MedicationRow,
+      PrefetchHooks Function({bool petId, bool visitId})
+    >;
+typedef $$PhotosTableCreateCompanionBuilder = PhotosCompanion Function({
+  required String id,
+  required String petId,
+  Value<String?> visitId,
+  required DateTime takenAt,
+  required Uint8List bytes,
+  required String mimeType,
+  Value<String?> caption,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$PhotosTableUpdateCompanionBuilder = PhotosCompanion Function({
+  Value<String> id,
+  Value<String> petId,
+  Value<String?> visitId,
+  Value<DateTime> takenAt,
+  Value<Uint8List> bytes,
+  Value<String> mimeType,
+  Value<String?> caption,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$PhotosTableReferences
+    extends BaseReferences<_$AppDatabase, $PhotosTable, PhotoRow> {
+  $$PhotosTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('photos__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ClinicVisitsTable _visitIdTable(_$AppDatabase db) =>
+      db.clinicVisits.createAlias('photos__visit_id__clinic_visits__id');
+
+  $$ClinicVisitsTableProcessedTableManager? get visitId {
+    final $_column = $_itemColumn<String>('visit_id');
+    if ($_column == null) return null;
+    final manager = $$ClinicVisitsTableTableManager(
+      $_db,
+      $_db.clinicVisits,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_visitIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get caption => $composableBuilder(
+    column: $table.caption,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableFilterComposer get visitId {
+    final $$ClinicVisitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableFilterComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mimeType => $composableBuilder(
+    column: $table.mimeType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get caption => $composableBuilder(
+    column: $table.caption,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableOrderingComposer get visitId {
+    final $$ClinicVisitsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get bytes =>
+      $composableBuilder(column: $table.bytes, builder: (column) => column);
+
+  GeneratedColumn<String> get mimeType =>
+      $composableBuilder(column: $table.mimeType, builder: (column) => column);
+
+  GeneratedColumn<String> get caption =>
+      $composableBuilder(column: $table.caption, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableAnnotationComposer get visitId {
+    final $$ClinicVisitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PhotosTable,
+          PhotoRow,
+          $$PhotosTableFilterComposer,
+          $$PhotosTableOrderingComposer,
+          $$PhotosTableAnnotationComposer,
+          $$PhotosTableCreateCompanionBuilder,
+          $$PhotosTableUpdateCompanionBuilder,
+          (PhotoRow, $$PhotosTableReferences),
+          PhotoRow,
+          PrefetchHooks Function({bool petId, bool visitId})
+        > {
+  $$PhotosTableTableManager(_$AppDatabase db, $PhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<String?> visitId = const Value.absent(),
+                Value<DateTime> takenAt = const Value.absent(),
+                Value<Uint8List> bytes = const Value.absent(),
+                Value<String> mimeType = const Value.absent(),
+                Value<String?> caption = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PhotosCompanion(
+                id: id,
+                petId: petId,
+                visitId: visitId,
+                takenAt: takenAt,
+                bytes: bytes,
+                mimeType: mimeType,
+                caption: caption,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String petId,
+                Value<String?> visitId = const Value.absent(),
+                required DateTime takenAt,
+                required Uint8List bytes,
+                required String mimeType,
+                Value<String?> caption = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PhotosCompanion.insert(
+                id: id,
+                petId: petId,
+                visitId: visitId,
+                takenAt: takenAt,
+                bytes: bytes,
+                mimeType: mimeType,
+                caption: caption,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PhotosTable, PhotoRow>(table),
+                  $$PhotosTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({petId = false, visitId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (petId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.petId,
+                        referencedTable: $$PhotosTableReferences._petIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$PhotosTableReferences
+                            ._petIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (visitId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.visitId,
+                        referencedTable: $$PhotosTableReferences._visitIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$PhotosTableReferences
+                            ._visitIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PhotosTable,
+      PhotoRow,
+      $$PhotosTableFilterComposer,
+      $$PhotosTableOrderingComposer,
+      $$PhotosTableAnnotationComposer,
+      $$PhotosTableCreateCompanionBuilder,
+      $$PhotosTableUpdateCompanionBuilder,
+      (PhotoRow, $$PhotosTableReferences),
+      PhotoRow,
+      PrefetchHooks Function({bool petId, bool visitId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9068,4 +12941,10 @@ class $AppDatabaseManager {
       $$AlertsTableTableManager(_db, _db.alerts);
   $$TriageSessionsTableTableManager get triageSessions =>
       $$TriageSessionsTableTableManager(_db, _db.triageSessions);
+  $$ClinicVisitsTableTableManager get clinicVisits =>
+      $$ClinicVisitsTableTableManager(_db, _db.clinicVisits);
+  $$MedicationRecordsTableTableManager get medicationRecords =>
+      $$MedicationRecordsTableTableManager(_db, _db.medicationRecords);
+  $$PhotosTableTableManager get photos =>
+      $$PhotosTableTableManager(_db, _db.photos);
 }

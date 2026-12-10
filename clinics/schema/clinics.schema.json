@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tancare.app/schema/clinics.schema.json",
+  "title": "TanCare clinic list (DATA_MODEL Clinic, PRD F0.6)",
+  "description": "Clinics that see exotic pets. Every entry records only what its public source states; unknown values are null. No entry without a source (F0.6 AC1).",
+  "type": "object",
+  "required": ["region", "version", "updated_at", "clinics"],
+  "additionalProperties": false,
+  "properties": {
+    "region": { "const": "TW" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "updated_at": { "type": "string", "format": "date" },
+    "clinics": { "type": "array", "items": { "$ref": "#/$defs/clinic" } }
+  },
+  "$defs": {
+    "time": { "type": "string", "pattern": "^([01]\\d|2[0-4]):[0-5]\\d$" },
+    "span": {
+      "type": "array",
+      "prefixItems": [{ "$ref": "#/$defs/time" }, { "$ref": "#/$defs/time" }],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "day": { "type": "array", "items": { "$ref": "#/$defs/span" } },
+    "clinic": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "county",
+        "address",
+        "phone",
+        "species_seen",
+        "emergency_night",
+        "hours",
+        "source_urls",
+        "last_verified_at",
+        "verification_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^tw\\.[a-z_]+\\.[a-z0-9_-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "county": {
+          "enum": [
+            "keelung",
+            "taipei",
+            "new_taipei",
+            "taoyuan",
+            "hsinchu_city",
+            "hsinchu_county",
+            "miaoli",
+            "taichung",
+            "changhua",
+            "nantou",
+            "yunlin",
+            "chiayi_city",
+            "chiayi_county",
+            "tainan",
+            "kaohsiung",
+            "pingtung",
+            "yilan",
+            "hualien",
+            "taitung",
+            "penghu",
+            "kinmen",
+            "lienchiang"
+          ]
+        },
+        "address": { "type": "string", "minLength": 5 },
+        "lat": { "type": ["number", "null"], "minimum": 21, "maximum": 27 },
+        "lng": { "type": ["number", "null"], "minimum": 118, "maximum": 123 },
+        "phone": { "type": "string", "pattern": "^0\\d{1,3}-\\d{3,4}-\\d{3,4}$" },
+        "species_seen": {
+          "description": "Only species the source names. `rodent` = the source says 鼠 without naming which; `small_mammal` = 小型哺乳類 without names.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "rabbit",
+              "hamster",
+              "guinea_pig",
+              "chinchilla",
+              "rodent",
+              "hedgehog",
+              "sugar_glider",
+              "ferret",
+              "small_mammal",
+              "bird",
+              "reptile",
+              "tortoise",
+              "amphibian"
+            ]
+          }
+        },
+        "emergency_night": {
+          "description": "true: the source says night emergency covers exotic pets; false: the source says this location has none for them; null: not stated.",
+          "type": ["boolean", "null"]
+        },
+        "emergency_note": { "type": ["string", "null"] },
+        "hours": {
+          "type": "object",
+          "required": ["text", "weekly"],
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "description": "Hours as the source writes them; null when not published as text.",
+              "type": ["string", "null"]
+            },
+            "weekly": {
+              "description": "Machine-readable hours, only where the source is clear; used for 'open now'. Keys mon..sun; a missing day means closed.",
+              "type": ["object", "null"],
+              "additionalProperties": false,
+              "properties": {
+                "mon": { "$ref": "#/$defs/day" },
+                "tue": { "$ref": "#/$defs/day" },
+                "wed": { "$ref": "#/$defs/day" },
+                "thu": { "$ref": "#/$defs/day" },
+                "fri": { "$ref": "#/$defs/day" },
+                "sat": { "$ref": "#/$defs/day" },
+                "sun": { "$ref": "#/$defs/day" }
+              }
+            }
+          }
+        },
+        "note": { "type": ["string", "null"] },
+        "source_urls": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^https?://" }
+        },
+        "last_verified_at": { "type": "string", "format": "date" },
+        "verification_status": {
+          "enum": ["unverified", "public_source_checked", "clinic_confirmed"]
+        }
+      }
+    }
+  }
+}

@@ -7,17 +7,23 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/locales.dart';
 import 'package:tancare/core/providers.dart';
+import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/settings_repository.dart';
 import 'package:tancare/data/triage_repository.dart';
 import 'package:tancare/features/alerts/emergency_page.dart';
 import 'package:tancare/features/checkin/checkin_page.dart';
+import 'package:tancare/features/clinics/clinic_list_page.dart';
 import 'package:tancare/features/pets/pet_detail_page.dart';
 import 'package:tancare/features/pets/pet_form_page.dart';
 import 'package:tancare/features/pets/pet_list_page.dart';
 import 'package:tancare/features/settings/consent_page.dart';
 import 'package:tancare/features/settings/settings_page.dart';
+import 'package:tancare/features/summary/summary_page.dart';
+import 'package:tancare/features/timeline/photo_page.dart';
+import 'package:tancare/features/timeline/timeline_page.dart';
 import 'package:tancare/features/triage/red_flag_page.dart';
 import 'package:tancare/features/triage/triage_result_page.dart';
+import 'package:tancare/features/visits/visit_form_page.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 
 /// Builds the app's routes.
@@ -71,6 +77,33 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
               ),
             ),
             GoRoute(
+              path: 'timeline',
+              builder: (context, state) =>
+                  TimelinePage(petId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'summary',
+              builder: (context, state) =>
+                  SummaryPage(petId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'visits/new',
+              builder: (context, state) =>
+                  VisitFormPage(petId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'visits/:visitId',
+              builder: (context, state) => VisitFormPage(
+                petId: state.pathParameters['id']!,
+                visitId: state.pathParameters['visitId'],
+              ),
+            ),
+            GoRoute(
+              path: 'photos/:photoId',
+              builder: (context, state) =>
+                  PhotoPage(photoId: state.pathParameters['photoId']!),
+            ),
+            GoRoute(
               path: 'alerts/:alertId',
               builder: (context, state) => EmergencyPage(
                 petId: state.pathParameters['id']!,
@@ -78,6 +111,14 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
               ),
             ),
           ],
+        ),
+        GoRoute(
+          path: 'clinics',
+          builder: (context, state) => ClinicListPage(
+            species: Species.values
+                .where((s) => s.code == state.uri.queryParameters['species'])
+                .firstOrNull,
+          ),
         ),
         GoRoute(
           path: 'settings',

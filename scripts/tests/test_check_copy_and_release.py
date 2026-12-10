@@ -92,6 +92,24 @@ def test_rule_owner_facing_fields_are_scanned(tmp_path: Path) -> None:
     ]
 
 
+def test_clinic_shown_text_is_scanned(tmp_path: Path) -> None:
+    repo = arb_repo(tmp_path, {})
+    clinic = {
+        "id": "tw.taipei.x",
+        "name": "某某動物醫院",
+        "phone": "02-1234-5678",
+        "hours": {"text": "幫你診斷", "weekly": None},
+        "emergency_note": "牠沒事就不用來",
+        "note": None,
+    }
+    write(tmp_path / "clinics/tw.clinics.json", {"clinics": [clinic]})
+    problems = cp.check(repo, RULES)
+    assert [p.split(": ")[1] for p in problems] == [
+        "tw.taipei.x.hours.text",
+        "tw.taipei.x.emergency_note",
+    ]
+
+
 def test_exceptions_need_file_key_and_term(tmp_path: Path) -> None:
     rules = json.loads(RULES.read_text(encoding="utf-8"))
     rules["exceptions"] = [

@@ -36,6 +36,7 @@
 | C5 | 招募種子飼主（PTT 兔板、鼠板、FB 社團等） | 以本人身分發文 | 招募文、問卷、同意書 | Phase 0 末 |
 | C6 | 用瀏覽器手動取得 3 份開放資料 | 網站有防機器人驗證，或需要台灣網路 | ①② 已由 agent 用 Claude in Chrome 完成並建立證據檔；③ 農業部兔子飼養指南已從官網下架（使用者 2026-12-10 確認），從 manifest 移除 | 完成 |
 | C7 | 決定是否取得 4 篇付費文獻的全文：`oparil2019_rabbit_gi`（JAVMA）、`minarikova2015_guinea_pig`（Vet Rec）、`kondo2008_hamster_tumors`（Vet Pathol）、`bsfs2016_reliability`（Neurogastroenterol Motil） | 需要付費、機構帳號，或以本人名義寫信向作者索取 | 4 篇都已建立摘要層級的證據檔（標示 `access: paywalled`）。最需要全文的是 oparil2019，兔子腸胃停滯模組（M1.2）需要其中表格的數字 | 待決定（M1.2 前） |
+| C8 | 補齊醫院清單：桃園、新竹、苗栗、宜蘭、花蓮、台東、嘉義、屏東等縣市目前沒有收錄；也請醫院確認自己的資料（`clinic_confirmed`） | 這些醫院多半只有 Facebook 或 LINE、或官網打不開，需要打電話或由醫院本人確認；種子飼主也可以推薦 | `clinics/tw.clinics.json` 已有 11 間（每筆附官網來源）與 schema；App 的「回報資料錯誤」會開 GitHub issue 表單（`clinic_correction.yml`），新增一間只要填一筆資料並通過 `scripts/check_clinics.py` | 進行中（11 間） |
 
 ## D. 法律
 

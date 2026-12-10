@@ -21,6 +21,11 @@ class PetListPage extends ConsumerWidget {
         title: Text(l10n.appTitle),
         actions: [
           IconButton(
+            icon: const Icon(Icons.local_hospital_outlined),
+            tooltip: l10n.clinicsTitle,
+            onPressed: () => context.push('/clinics'),
+          ),
+          IconButton(
             icon: const Icon(Icons.settings_outlined),
             tooltip: l10n.settingsTitle,
             onPressed: () => context.go('/settings'),

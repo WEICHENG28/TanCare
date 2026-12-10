@@ -4,6 +4,7 @@ import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/data/settings_repository.dart';
 import 'package:tancare/data/triage_repository.dart';
 import 'package:tancare/workflows/red_flag_workflow.dart';
 import 'package:triage_engine/triage_engine.dart';
@@ -67,6 +68,7 @@ void main() {
     tester,
   ) async {
     final id = await addPet('麻糬', Species.rabbit);
+    await SettingsRepository(db, clock).setClinicCounty('taipei');
     final urls = UrlRecorder();
     await pumpTanCare(
       tester,
@@ -85,9 +87,18 @@ void main() {
     expect(find.text('麻糬出現需要立即就醫的警訊。'), findsOneWidget);
     expect(find.textContaining('你勾選了：牠張口呼吸'), findsOneWidget);
     expect(find.byType(AppBar), findsNothing);
+    // The owner's area is set: clinics there, one tap to call (F0.4 AC2).
+    expect(find.text('臺北市會看兔子的醫院'), findsOneWidget);
+    await scrollTo(tester, find.text('亞各特殊寵物醫院 南港總院 02-2653-3636'));
+    await tester.tap(find.text('亞各特殊寵物醫院 南港總院 02-2653-3636'));
+    await tester.pumpAndSettle();
+    expect(urls.opened.single, Uri.parse('tel:0226533636'));
+    await scrollTo(tester, find.text('找附近會看特殊寵物的醫院'));
     await tester.tap(find.text('找附近會看特殊寵物的醫院'));
     await tester.pumpAndSettle();
-    expect(urls.opened, hasLength(1));
+    expect(find.text('特寵醫院'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
 
     final session = await db.select(db.triageSessions).getSingle();
     expect(session.resultLevel, 'emergency');
@@ -118,7 +129,9 @@ void main() {
     expect(find.textContaining('這次無法完成評估'), findsOneWidget);
     await tester.tap(find.text('找附近會看特殊寵物的醫院'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('無法開啟地圖'), findsOneWidget);
+    expect(find.text('特寵醫院'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
     expect(
       (await db.select(db.triageSessions).getSingle()).resultLevel,
       'unable',

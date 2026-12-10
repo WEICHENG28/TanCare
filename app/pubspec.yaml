@@ -20,10 +20,13 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   flutter_timezone: ^5.1.1
   go_router: ^18.2.0
+  image: ^4.13.1
+  image_picker: ^1.2.4
   intl: ^0.20.3
   material_ui: ^1.1.0
   path: ^1.9.1
   path_provider: ^2.1.6
+  pdf: ^3.13.1
   share_plus: ^13.3.1
   sqlite3: ^3.9.3
   timezone: ^0.11.2
@@ -43,8 +46,10 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
-    # Generated from ../clinical by scripts/bundle_clinical.py. Do not edit by hand.
+    # Generated from ../clinical and ../clinics by scripts/bundle_clinical.py. Do not edit by hand.
     - assets/clinical/
+    # Noto Sans TC (SIL OFL 1.1, see NotoSansTC-OFL.txt), embedded in visit summary PDFs.
+    - assets/fonts/NotoSansTC-Regular.ttf
 
 # Encrypted local database (S8, ADR 0004): package:sqlite3 bundles a SQLCipher
 # build through Dart hooks. The app checks `PRAGMA cipher_version` on open.

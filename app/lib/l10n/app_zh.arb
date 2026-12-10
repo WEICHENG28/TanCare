@@ -391,5 +391,256 @@
   "followUpClosed": "已記錄，這次追蹤結束。",
   "followUpNotificationTitle": "炭護",
   "followUpNotificationBody": "該再做一次紅旗快篩了。",
-  "alertDoRedFlag": "做紅旗快篩"
+  "alertDoRedFlag": "做紅旗快篩",
+  "clinicsTitle": "特寵醫院",
+  "clinicsAction": "找醫院",
+  "clinicsIntro": "資料由醫院官網等公開來源整理，可能已有變動。出發前請先打電話確認。",
+  "clinicsDataDate": "資料整理日期：{date}",
+  "@clinicsDataDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "clinicsFilterSpecies": "物種",
+  "clinicsFilterAllSpecies": "全部物種",
+  "clinicsFilterCounty": "地區",
+  "clinicsFilterAllCounties": "全部縣市",
+  "clinicsFilterNight": "只看有特寵夜間急診",
+  "clinicsEmpty": "這個條件目前沒有收錄的醫院。",
+  "clinicsEmptyNight": "目前收錄的醫院都沒有公告看特寵的夜間急診。緊急時請先打電話詢問。",
+  "clinicsMapSearch": "用地圖搜尋更多醫院",
+  "clinicsUnavailable": "醫院清單暫時無法載入。",
+  "clinicPending": "資料待確認",
+  "clinicOpenNow": "依公告時間：目前看診中",
+  "clinicClosedNow": "依公告時間：目前非看診時間",
+  "clinicHoursUnknown": "官網沒有以文字公告看診時間",
+  "clinicHours": "看診時間：{hours}",
+  "@clinicHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "clinicNightYes": "有看特寵的夜間急診",
+  "clinicNightNo": "沒有特寵夜間急診",
+  "clinicNightUnknown": "夜間急診：官網未註明",
+  "clinicSpecies": "官網列出的物種：{species}",
+  "@clinicSpecies": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "clinicCall": "打電話",
+  "clinicNavigate": "導航",
+  "clinicSource": "資料來源",
+  "clinicReport": "回報資料錯誤",
+  "clinicVerified": "最後確認：{date}",
+  "@clinicVerified": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "clinicOpenError": "無法開啟，請稍後再試。",
+  "clinicSpeciesRabbit": "兔子",
+  "clinicSpeciesHamster": "倉鼠",
+  "clinicSpeciesGuineaPig": "天竺鼠",
+  "clinicSpeciesChinchilla": "龍貓",
+  "clinicSpeciesRodent": "鼠類（未註明種類）",
+  "clinicSpeciesHedgehog": "刺蝟",
+  "clinicSpeciesSugarGlider": "蜜袋鼯",
+  "clinicSpeciesFerret": "貂",
+  "clinicSpeciesSmallMammal": "小型哺乳類",
+  "clinicSpeciesBird": "鳥類",
+  "clinicSpeciesReptile": "爬蟲類",
+  "clinicSpeciesTortoise": "龜類",
+  "clinicSpeciesAmphibian": "兩棲類",
+  "countyKeelung": "基隆市",
+  "countyTaipei": "臺北市",
+  "countyNewTaipei": "新北市",
+  "countyTaoyuan": "桃園市",
+  "countyHsinchuCity": "新竹市",
+  "countyHsinchuCounty": "新竹縣",
+  "countyMiaoli": "苗栗縣",
+  "countyTaichung": "臺中市",
+  "countyChanghua": "彰化縣",
+  "countyNantou": "南投縣",
+  "countyYunlin": "雲林縣",
+  "countyChiayiCity": "嘉義市",
+  "countyChiayiCounty": "嘉義縣",
+  "countyTainan": "臺南市",
+  "countyKaohsiung": "高雄市",
+  "countyPingtung": "屏東縣",
+  "countyYilan": "宜蘭縣",
+  "countyHualien": "花蓮縣",
+  "countyTaitung": "臺東縣",
+  "countyPenghu": "澎湖縣",
+  "countyKinmen": "金門縣",
+  "countyLienchiang": "連江縣",
+  "emergencyClinicsTitle": "{county}會看{species}的醫院",
+  "@emergencyClinicsTitle": {
+    "placeholders": {
+      "county": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyClinicsPickCounty": "在醫院清單選好你的縣市，這裡就會直接列出醫院和電話。",
+  "emergencyClinicsNone": "{county}目前沒有收錄會看{species}的醫院。",
+  "@emergencyClinicsNone": {
+    "placeholders": {
+      "county": {
+        "type": "String"
+      },
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyAllClinics": "看全部特寵醫院",
+  "timelineTitle": "{name}的時間軸",
+  "@timelineTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineAction": "時間軸",
+  "timelineEmpty": "還沒有任何紀錄。",
+  "timelineCheckIn": "打卡",
+  "timelineCheckInDetail": "{count} 項紀錄",
+  "@timelineCheckInDetail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineBackfilled": "補登",
+  "timelineAlert": "自動提醒：{level}",
+  "@timelineAlert": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineTriage": "紅旗快篩：{level}",
+  "@timelineTriage": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineNoRedFlags": "目前沒有緊急警訊",
+  "timelineUnable": "無法完成評估",
+  "timelineVisit": "就醫",
+  "timelineVisitDetail": "{photos} 張照片、{meds} 筆處方",
+  "@timelineVisitDetail": {
+    "placeholders": {
+      "photos": {
+        "type": "int"
+      },
+      "meds": {
+        "type": "int"
+      }
+    }
+  },
+  "timelinePhoto": "照片",
+  "addVisit": "記錄就醫",
+  "addPhoto": "加照片",
+  "photoCamera": "拍照",
+  "photoGallery": "從相簿選",
+  "photoCaption": "照片說明（選填）",
+  "photoDelete": "刪除這張照片",
+  "photoDeleteConfirm": "刪除後無法復原。",
+  "photoDeleted": "已刪除照片。",
+  "visitTitleNew": "記錄就醫",
+  "visitTitleEdit": "就醫紀錄",
+  "visitIntro": "照獸醫說的記下來就好。App 只保存你的紀錄，不提供任何判斷或用藥建議。",
+  "visitDate": "就醫日期",
+  "visitClinic": "醫院",
+  "visitPickClinic": "從醫院清單選",
+  "visitVet": "獸醫師",
+  "visitReason": "為什麼去看醫生",
+  "visitExplanation": "獸醫的說明",
+  "visitVetSaid": "獸醫說是什麼問題（照獸醫說的填）",
+  "visitMeds": "處方紀錄",
+  "visitMedsNote": "照處方或獸醫說的填寫。App 不提供任何用藥資訊。",
+  "visitMedName": "名稱（照處方寫）",
+  "visitMedInstructions": "用法（照獸醫說的）",
+  "visitAddMed": "加一筆處方",
+  "visitRemoveMed": "移除這筆處方",
+  "visitPhotos": "照片",
+  "visitRemovePhoto": "移除照片",
+  "visitSaved": "已儲存就醫紀錄。",
+  "visitDelete": "刪除這筆就醫紀錄",
+  "visitDeleteConfirm": "處方與照片也會一起刪除，無法復原。",
+  "visitDeleted": "已刪除就醫紀錄。",
+  "visitNotFound": "找不到這筆紀錄。",
+  "summaryAction": "就診摘要",
+  "summaryTitle": "{name}的就診摘要",
+  "@summaryTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryIntro": "產生一份 PDF，可以傳給獸醫。內容包括：基本資料、近 30 天的食量、便便量與體重趨勢、提醒與快篩、就醫與處方紀錄、最近的照片。PDF 在手機上產生，不會上傳。",
+  "summaryShare": "產生並分享 PDF",
+  "summaryWorking": "正在產生…",
+  "summaryDone": "已產生就診摘要。",
+  "summaryFailed": "產生失敗，請再試一次。",
+  "pdfHeading": "就診摘要",
+  "pdfOwnerRecords": "以下內容都是飼主自己的紀錄，不是獸醫的判斷。",
+  "pdfGenerated": "產生時間：{time}",
+  "@pdfGenerated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfPeriod": "期間：{from} 至 {to}",
+  "@pdfPeriod": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "pdfProfile": "基本資料",
+  "pdfSpecies": "物種",
+  "pdfBreed": "品種",
+  "pdfSex": "性別",
+  "pdfNeutered": "結紮",
+  "pdfBirth": "出生日期",
+  "pdfChronic": "慢性病史",
+  "pdfAllergies": "過敏",
+  "pdfNone": "無紀錄",
+  "pdfTrends": "近 30 天趨勢",
+  "pdfFood": "食量（0 完全沒有、1 比平常少、2 跟平常一樣）",
+  "pdfFeces": "便便量（0 完全沒有、1 比平常少、2 跟平常一樣）",
+  "pdfWeight": "體重（公克）",
+  "pdfNoData": "這段期間沒有紀錄。",
+  "pdfEvents": "提醒、快篩與就醫",
+  "pdfMeds": "處方紀錄（飼主照處方填寫）",
+  "pdfPhotos": "最近的照片",
+  "pdfFooter": "由炭護 TanCare 產生。資料來自飼主的紀錄。",
+  "pdfVetSaid": "獸醫說的問題"
 }

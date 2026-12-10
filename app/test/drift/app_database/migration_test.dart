@@ -8,6 +8,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
+import 'generated/schema_v4.dart' as v4;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -183,6 +184,58 @@ void main() {
           ),
         ]);
         expect(await newDb.select(newDb.triageSessions).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v3 to v4 keeps triage sessions', () async {
+    const at = '2026-12-10T08:00:00.000Z';
+    const pet = v3.PetsData(
+      id: 'pet-1',
+      name: '麻糬',
+      species: 'rabbit',
+      birthDateEstimated: 0,
+      sex: 'unknown',
+      neutered: 'unknown',
+      coatColors: '[]',
+      chronicConditions: '[]',
+      archived: 0,
+      createdAt: at,
+      updatedAt: at,
+    );
+    const session = v3.TriageSessionsData(
+      id: 't-1',
+      petId: 'pet-1',
+      workflowVersion: 'w1.red_flags@0.1.0',
+      engineVersion: '0.1.0',
+      entry: 'red_flag',
+      steps: '[]',
+      resultLevel: 'emergency',
+      candidates: '[]',
+      ruleRefs: '[]',
+      moduleRefs: '[]',
+      followUpProvisional: 0,
+      createdAt: at,
+      updatedAt: at,
+    );
+    await verifier.testWithDataIntegrity(
+      oldVersion: 3,
+      newVersion: 4,
+      createOld: v3.DatabaseAtV3.new,
+      createNew: v4.DatabaseAtV4.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch
+          ..insert(oldDb.pets, pet)
+          ..insert(oldDb.triageSessions, session);
+      },
+      validateItems: (newDb) async {
+        expect(
+          (await newDb.select(newDb.triageSessions).getSingle()).id,
+          't-1',
+        );
+        expect(await newDb.select(newDb.clinicVisits).get(), isEmpty);
+        expect(await newDb.select(newDb.photos).get(), isEmpty);
       },
     );
   });

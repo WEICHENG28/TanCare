@@ -222,7 +222,7 @@ class _Result extends ConsumerWidget {
       const SizedBox(height: 24),
       FilledButton.icon(
         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
-        onPressed: () => openClinicSearch(context, ref, pet),
+        onPressed: () => context.push('/clinics?species=${pet.species.code}'),
         icon: const Icon(Icons.local_hospital),
         label: Text(l10n.emergencyFindClinic),
       ),

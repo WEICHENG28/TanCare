@@ -327,6 +327,131 @@ class TriageSessions extends Table {
   ];
 }
 
+/// A vet visit the owner recorded (DATA_MODEL `ClinicVisit`, F0.5 AC2).
+/// Everything is the owner's own account; the app adds nothing (S2, S9).
+@DataClassName('ClinicVisitRow')
+class ClinicVisits extends Table {
+  /// UUID v7.
+  TextColumn get id => text()();
+
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// When the visit was (UTC).
+  DateTimeColumn get visitedAt => dateTime()();
+
+  /// Bundled clinic id, when picked from the clinic list (F0.6).
+  TextColumn get clinicId => text().nullable()();
+
+  /// Clinic name as picked or typed.
+  TextColumn get clinicName => text().nullable()();
+
+  /// Vet's name.
+  TextColumn get vetName => text().nullable()();
+
+  /// Why the owner went.
+  TextColumn get reason => text().nullable()();
+
+  /// What the vet explained, in the owner's words.
+  TextColumn get vetExplanation => text().nullable()();
+
+  /// What the vet said the problem is, in the owner's words.
+  TextColumn get ownerReportedDiagnosis => text().nullable()();
+
+  /// Confirmed by the vet through the platform (Phase 2); always false now.
+  BoolColumn get vetConfirmed => boolean().withDefault(const Constant(false))();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Last update time (UTC).
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// A prescription exactly as written or told (DATA_MODEL
+/// `MedicationRecord`). The app only stores and shows it (S2).
+@DataClassName('MedicationRow')
+class MedicationRecords extends Table {
+  /// UUID v7.
+  TextColumn get id => text()();
+
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// The visit it came from.
+  TextColumn get visitId => text().nullable().references(
+    ClinicVisits,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+
+  /// Name exactly as on the prescription.
+  TextColumn get nameAsPrescribed => text()();
+
+  /// Instructions exactly as given.
+  TextColumn get instructionsAsGiven => text().nullable()();
+
+  /// Order within the visit, from 0.
+  IntColumn get position => integer().withDefault(const Constant(0))();
+
+  /// First day (UTC).
+  DateTimeColumn get start => dateTime().nullable()();
+
+  /// Last day (UTC).
+  DateTimeColumn get end => dateTime().nullable()();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Last update time (UTC).
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// A photo. The JPEG bytes live in the encrypted database, so photos are
+/// encrypted at rest with everything else (S8) and leave only on export.
+@DataClassName('PhotoRow')
+class Photos extends Table {
+  /// UUID v7.
+  TextColumn get id => text()();
+
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// The visit it is attached to, if any.
+  TextColumn get visitId => text().nullable().references(
+    ClinicVisits,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+
+  /// When it was taken or added (UTC).
+  DateTimeColumn get takenAt => dateTime()();
+
+  /// Image bytes (JPEG, resized when picked).
+  BlobColumn get bytes => blob()();
+
+  /// MIME type, e.g. `image/jpeg`.
+  TextColumn get mimeType => text()();
+
+  /// Owner's caption.
+  TextColumn get caption => text().nullable()();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 /// The app's local database (drift + SQLCipher, DATA_MODEL).
 ///
 /// Later milestones add tables; every schema change bumps [schemaVersion],
@@ -341,6 +466,9 @@ class TriageSessions extends Table {
     Baselines,
     Alerts,
     TriageSessions,
+    ClinicVisits,
+    MedicationRecords,
+    Photos,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -348,7 +476,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -361,6 +489,11 @@ class AppDatabase extends _$AppDatabase {
       },
       from2To3: (m, schema) async {
         await m.createTable(schema.triageSessions);
+      },
+      from3To4: (m, schema) async {
+        await m.createTable(schema.clinicVisits);
+        await m.createTable(schema.medicationRecords);
+        await m.createTable(schema.photos);
       },
     ),
     beforeOpen: (details) async {

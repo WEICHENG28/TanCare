@@ -1,0 +1,47 @@
+name: 醫院資料錯誤回報 / Clinic data correction
+description: 特寵醫院清單的電話、地址、時間或看診物種不對，或醫院已歇業。
+title: "[醫院資料] "
+labels: ["clinic-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        謝謝你幫忙修正醫院資料。請不要在這裡寫你自己或寵物的個人資料（姓名、電話、病況）。
+        修正會先對照醫院官網或公開來源，確認後才更新到 App。
+        Thanks for the correction. Please do not post personal details here. We check each change against the clinic's own public sources before it ships.
+  - type: input
+    id: clinic_id
+    attributes:
+      label: 醫院代碼 / Clinic id
+      description: 從 App 點「回報資料錯誤」會自動帶入。
+    validations:
+      required: false
+  - type: dropdown
+    id: problem
+    attributes:
+      label: 哪裡不對 / What is wrong
+      multiple: true
+      options:
+        - 電話 / Phone
+        - 地址 / Address
+        - 看診時間 / Hours
+        - 夜間急診 / Night emergency
+        - 看診物種 / Species seen
+        - 已歇業或搬遷 / Closed or moved
+        - 清單少了一間醫院 / A clinic is missing
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正確的資料 / The correct details
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 資料來源連結 / Source link
+      description: 醫院官網、公告或政府名單的網址。沒有來源的修改無法採用。
+    validations:
+      required: true

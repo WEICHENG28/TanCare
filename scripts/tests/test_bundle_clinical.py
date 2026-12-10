@@ -12,6 +12,8 @@ def make_repo(tmp_path: Path) -> Path:
         "clinical/rules/rabbit.red_flags.json": '{"a": 1}',
         "clinical/evidence/x.yaml": "not shipped",
         "clinical/vignettes/v.json": "{}",
+        "clinics/tw.clinics.json": '{"c": 1}',
+        "clinics/schema/clinics.schema.json": "not shipped",
     }.items():
         path = tmp_path / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -25,11 +27,16 @@ def test_real_repository_assets_are_current() -> None:
 
 def test_write_then_check(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
-    assert bc.differences(repo) == ["missing life_stages.json", "missing rabbit.red_flags.json"]
+    assert bc.differences(repo) == [
+        "missing life_stages.json",
+        "missing rabbit.red_flags.json",
+        "missing tw.clinics.json",
+    ]
     bc.write(repo)
     assert sorted(p.name for p in (repo / bc.TARGET).iterdir()) == [
         "life_stages.json",
         "rabbit.red_flags.json",
+        "tw.clinics.json",
     ]
     assert bc.differences(repo) == []
 
