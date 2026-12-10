@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/features/avatar/coat_picker.dart';
 import 'package:tancare/features/pets/pet_labels.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 
@@ -51,6 +52,7 @@ class _PetFormPageState extends ConsumerState<PetFormPage> {
   Neutered _neutered = Neutered.unknown;
   BirthInput _birthInput = BirthInput.unknown;
   DateTime? _birthDate;
+  List<String> _coat = const [];
   bool _loading = false;
   bool _saving = false;
 
@@ -84,6 +86,7 @@ class _PetFormPageState extends ConsumerState<PetFormPage> {
     _neutered = pet.neutered;
     _conditions.text = pet.chronicConditions.join('\n');
     _allergies.text = pet.allergies ?? '';
+    _coat = pet.coatColors;
     _birthDate = pet.birthDate;
     final birth = pet.birthDate;
     if (birth == null) {
@@ -138,6 +141,7 @@ class _PetFormPageState extends ConsumerState<PetFormPage> {
           if (line.trim().isNotEmpty) line.trim(),
       ],
       allergies: _allergies.text,
+      coatColors: _coat,
     );
   }
 
@@ -299,6 +303,13 @@ class _PetFormPageState extends ConsumerState<PetFormPage> {
       TextFormField(
         controller: _allergies,
         decoration: InputDecoration(labelText: l10n.petAllergies),
+      ),
+      const SizedBox(height: 24),
+      CoatColorPicker(
+        species: _species,
+        earType: _species == Species.rabbit ? _earType : null,
+        colors: _coat,
+        onChanged: (colors) => setState(() => _coat = colors),
       ),
     ];
   }

@@ -34,7 +34,7 @@ ML 訓練與評測（Python）     ── ml/、benchmark/
 | 端側推論 | LiteRT（原 TensorFlow Lite）；iOS 可選 Core ML | 跨平台、支援 INT8 量化 |
 | 圖表 | fl_chart | 打卡趨勢與就診摘要 |
 | PDF | pdf 套件 | 離線產生就診摘要 |
-| 化身 | Rive 或 CustomPainter（M0.7 前以 ADR 定案） | 參數化、狀態機驅動 |
+| 化身 | CustomPainter（ADR 0008） | 參數化、狀態由紀錄推導；不需要新套件，golden test 鎖住外觀 |
 | 地圖 | 先用外部地圖 App 導航（url_launcher），內嵌地圖於 ADR 評估 | 降低成本與權限 |
 | 在地化 | flutter_localizations ＋ ARB | zh-TW 預設 |
 | ML | Python、uv、PyTorch、timm；匯出用 ai-edge-torch 或 ONNX → LiteRT | 主流、可量化 |
