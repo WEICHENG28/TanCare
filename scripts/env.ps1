@@ -22,6 +22,12 @@ $env:TORCH_HOME            = "$root\cache\torch"
 $env:XDG_CACHE_HOME        = "$root\cache\xdg"
 $env:TEMP                  = "$root\cache\tmp"
 $env:TMP                   = "$root\cache\tmp"
+# A system proxy must not intercept `dart test`'s local VM-service connection (coverage runs).
+if ($env:NO_PROXY -notmatch '127\.0\.0\.1') {
+  $env:NO_PROXY = (@("127.0.0.1", "localhost", $env:NO_PROXY) | Where-Object { $_ }) -join ","
+}
+# uv ignores a foreign VIRTUAL_ENV (e.g. a global conda env) but warns on every call.
+$env:VIRTUAL_ENV           = $null
 
 $paths = @(
   "$root\tancare\scripts\bin",   # flutter/dart shims that keep APPDATA writes on D: (ADR 0002)

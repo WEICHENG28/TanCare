@@ -1,0 +1,212 @@
+{
+  "file_id": "rabbit.red_flags.vignettes",
+  "rules_file": "rabbit.red_flags",
+  "description": "紅旗快篩的情境測試：輸入固定的勾選結果，斷言分級與觸發的規則。由 packages/triage_engine/test/vignettes_test.dart 執行；scripts/check_clinical.py 確認每條規則都有觸發與不觸發的情境。",
+  "cases": [
+    {
+      "id": "rabbit.none",
+      "description": "每一項都沒有勾選",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "monitor",
+        "triggered": []
+      }
+    },
+    {
+      "id": "rabbit.only.no_food_or_feces",
+      "description": "只勾選 rf.rabbit.no_food_or_feces",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": true,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.no_food_or_feces"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.only.respiratory_distress",
+      "description": "只勾選 rf.rabbit.respiratory_distress",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": true,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.respiratory_distress"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.only.neuro",
+      "description": "只勾選 rf.rabbit.neuro",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": true,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.neuro"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.only.bloat",
+      "description": "只勾選 rf.rabbit.bloat",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": true,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.bloat"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.only.flystrike",
+      "description": "只勾選 rf.rabbit.flystrike",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": true,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.flystrike"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.only.collapse",
+      "description": "只勾選 rf.rabbit.collapse",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": true,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.collapse"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.only.urinary_obstruction",
+      "description": "只勾選 rf.rabbit.urinary_obstruction",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": true,
+        "rf.rabbit.trauma": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.urinary_obstruction"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.only.trauma",
+      "description": "只勾選 rf.rabbit.trauma",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": false,
+        "rf.rabbit.respiratory_distress": false,
+        "rf.rabbit.neuro": false,
+        "rf.rabbit.bloat": false,
+        "rf.rabbit.flystrike": false,
+        "rf.rabbit.collapse": false,
+        "rf.rabbit.urinary_obstruction": false,
+        "rf.rabbit.trauma": true
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.trauma"
+        ]
+      }
+    },
+    {
+      "id": "rabbit.all",
+      "description": "全部勾選",
+      "answers": {
+        "rf.rabbit.no_food_or_feces": true,
+        "rf.rabbit.respiratory_distress": true,
+        "rf.rabbit.neuro": true,
+        "rf.rabbit.bloat": true,
+        "rf.rabbit.flystrike": true,
+        "rf.rabbit.collapse": true,
+        "rf.rabbit.urinary_obstruction": true,
+        "rf.rabbit.trauma": true
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.rabbit.no_food_or_feces",
+          "rf.rabbit.respiratory_distress",
+          "rf.rabbit.neuro",
+          "rf.rabbit.bloat",
+          "rf.rabbit.flystrike",
+          "rf.rabbit.collapse",
+          "rf.rabbit.urinary_obstruction",
+          "rf.rabbit.trauma"
+        ]
+      }
+    }
+  ]
+}

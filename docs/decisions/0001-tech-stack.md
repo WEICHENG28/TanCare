@@ -38,6 +38,14 @@ Flutter 3.50 的 Android 範本要求：AGP 9.3.1、Gradle 9.5.0、Kotlin 2.4.20
 | intl | 0.20.3 | BSD-3-Clause | ARB 產生的程式碼需要 |
 | very_good_analysis | 11.1.0（dev） | MIT | AGENTS 第 5 節指定的 lint |
 
+### triage_engine 相依套件（`packages/triage_engine/pubspec.lock` 為準，M0.3 加入）
+
+| 套件 | 版本 | 授權 | 用途 |
+| --- | --- | --- | --- |
+| meta | 1.19.0 | BSD-3-Clause | `@immutable` 標註（引擎唯一的執行期相依） |
+| test | 1.34.0（dev） | BSD-3-Clause | 純 Dart 測試與覆蓋率（`--coverage-path`） |
+| very_good_analysis | 11.1.0（dev） | MIT | 同 App |
+
 ARCHITECTURE 中的其他套件（Riverpod、go_router、drift、SQLCipher、flutter_secure_storage、fl_chart、pdf、url_launcher）會在第一個用到它們的里程碑加入，加入時把版本補進本表。這樣做是為了遵守「一次只做一個里程碑」，不先引入還沒用到的相依套件。
 
 ### Python 工具（`uv.lock` 為準）
