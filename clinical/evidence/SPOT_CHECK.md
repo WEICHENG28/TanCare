@@ -8,7 +8,7 @@
 
 | # | 來源 | 事實 ID | 數值 | 描述 | 位置 | PDF 頁碼 | 已核對 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [alonsosousa2025_llm_vet_exam](https://pmc.ncbi.nlm.nih.gov/articles/PMC12418517/) | `llm.vet_exam.lowest_correct_rate` | 64.8 percent | Lowest correct response rate (Kimi 1.5) | Abstract | 1, 3 |  |
+| 1 | [alonsosousa2025_llm_vet_exam](https://pmc.ncbi.nlm.nih.gov/articles/PMC12418517/) | `llm.vet_exam.lowest_correct_rate` | 64.8 percent | Lowest correct response rate (Kimi 1.5) | Abstract | 1, 3 | ✓ WEICHENG28 |
 | 2 | [clauss2025_rabbit_xray](https://neurips.cc/media/neurips-2025/Slides/133025.pdf) | `rabbit.xray.expert_consistency` | 79.6 percent | Board-certified radiologist consistency on 213 blinded cases (radiograph only, no history); expert-model agreement 42% | Slide, EXPERT VALIDATION panel (PDF page 1) | 1 |  |
 | 3 | [clauss2025_rabbit_xray](https://neurips.cc/media/neurips-2025/Slides/133025.pdf) | `rabbit.xray.laterolateral_vitb16_external_f1` | 87.26 percent | External-validation F1, ViT-B/16, laterolateral projection (test F1 91.62%) | Slide, 5-FOLD CV RESULTS table (PDF page 1) | 1 |  |
 | 4 | [feather_damage_japan2021](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8279392/) | `parrot.feather_damage.cockatoo_prevalence` | 30.6 percent | Prevalence in cockatoos (highest group; lovebirds 24.5%, African greys 23.7%) | Abstract | 1, 5, 6, 7 |  |

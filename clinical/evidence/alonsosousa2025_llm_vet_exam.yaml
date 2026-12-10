@@ -22,7 +22,7 @@ facts:
     unit: percent
     location: "Abstract"
     extracted_by: agent
-    checked_by: null
+    checked_by: WEICHENG28
   - id: llm.vet_exam.image_and_difficulty_effect
     statement: "Performance declined with question difficulty and was generally lower for image-based than text-based questions"
     value: null
