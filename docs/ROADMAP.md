@@ -6,7 +6,7 @@ agent 依順序執行。每完成一個里程碑：更新本表狀態、在回�
 
 | 里程碑 | 內容 | 完成條件 | 狀態 |
 | --- | --- | --- | --- |
-| M0.1 | 工作區、工具、repo、CI 骨架、授權、README | `flutter doctor` 通過；CI 在空專案上全綠；GitHub repo 建立（或 A1 待辦） | 未開始 |
+| M0.1 | 工作區、工具、repo、CI 骨架、授權、README | `flutter doctor` 通過；CI 在空專案上全綠；GitHub repo 建立（或 A1 待辦） | 完成（2026-12-10） |
 | M0.2 | 文獻下載與證據表 | `research_manifest.yaml` 中所有 open 項目已下載並建立 evidence 檔；抽查清單已產生 | 未開始 |
 | M0.3 | `triage_engine` 骨架、臨床 JSON schema、內容檢查腳本、release gate | 100% 覆蓋；draft 內容在 release 檢查中會失敗 | 未開始 |
 | M0.4 | 資料層（drift＋SQLCipher）、F0.1 寵物檔案、F0.8 設定與資料主權 | PRD AC 全通過 | 未開始 |
@@ -15,6 +15,10 @@ agent 依順序執行。每完成一個里程碑：更新本表狀態、在回�
 | M0.7 | F0.5 時間軸與就診摘要 PDF、F0.6 醫院地圖 | 同上；種子醫院資料每筆都有來源 | 未開始 |
 | M0.8 | F0.7 化身 v0（先寫化身技術 ADR） | 同上 | 未開始 |
 | M0.9 | 內部測試版（Android APK）、種子飼主招募素材 | 可安裝、可完整走完所有 Phase 0 流程 | 未開始 |
+
+M0.1 備註：
+- CI 已有 `dart`、`licenses`、`python`、`secrets` 四項，都設為 `main` 的必要檢查。`clinical`、`copy`、`release-gate` 在 M0.3 加入（它們依賴的檢查腳本屬於 M0.3）；加入後要同步更新分支保護的必要檢查清單。`ios-build` 在 M0.9 或 Phase 3 加入。
+- PyTorch 驗證（ARCHITECTURE 第 5 節第 7 步）延到 Phase 1 建立 `ml/` 時再做，避免提前引入還用不到的大型相依套件。
 
 **關卡 A**：種子飼主連續打卡 4 週的比例達到使用者設定的目標；紅旗規則經獸醫審核（B3）。
 

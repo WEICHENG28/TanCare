@@ -8,7 +8,7 @@
 
 | # | 事項 | 為什麼需要人 | agent 先準備 | 狀態 |
 | --- | --- | --- | --- | --- |
-| A1 | GitHub repo 已建立：`WEICHENG28/TanCare`。還需在終端機執行 `gh auth login` 讓 agent 能推送 | 需要本人帳號 | 登入後由 agent 連接遠端、推送、設定分支保護、標籤、CODEOWNERS | 進行中 |
+| A1 | GitHub repo `WEICHENG28/TanCare` 與 `gh auth login` | 需要本人帳號 | 已推送；`main` 分支保護（必須走 PR、CI 必須通過、禁止 force push）；標籤 `clinical`、`dependencies`、`safety`。commit 使用 GitHub noreply email（`git config --local`） | 完成 |
 | A2 | Google Play 開發者帳號（一次性費用） | 付款與身分驗證 | 上架檢查清單、商店文案草稿、截圖 | 待辦（Phase 3 前） |
 | A3 | Apple Developer Program（年費） | 付款與身分驗證 | 同上；GitHub Actions macOS 建置流程 | 待辦（Phase 3 前） |
 | A4 | iOS 簽署憑證與描述檔放進 GitHub Secrets | 憑證屬於本人帳號 | 逐步操作說明 | 待辦（Phase 3 前） |
