@@ -8,7 +8,9 @@ import 'package:tancare/data/checkin_repository.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/data/settings_repository.dart';
 import 'package:tancare/data/triage_repository.dart';
+import 'package:tancare/data/visit_repository.dart';
 import 'package:tancare/workflows/red_flag_workflow.dart';
 import 'package:triage_engine/triage_engine.dart';
 
@@ -20,6 +22,8 @@ void main() {
   late AppDatabase db;
   late String petId;
   final sessions = <String, String>{};
+  late String visitId;
+  late String photoId;
 
   setUp(() async {
     db = memoryDatabase();
@@ -112,6 +116,28 @@ void main() {
     sessions['emergency'] = await run(ticked: true);
     sessions['urgent'] = await run(worse: true);
     sessions['unable'] = await run(noRules: true);
+    // A full vet visit with a long clinic name, and the county saved so
+    // the emergency page lists clinics.
+    visitId = await VisitRepository(db, clock).save(
+      petId: petId,
+      draft: VisitDraft(
+        visitedAt: clock.now(),
+        clinicName: '一間名字非常非常長的特殊寵物專科動物醫院',
+        vetName: '王醫師',
+        reason: '不太吃東西，便便變小',
+        vetExplanation: '腸胃比較慢，回家觀察',
+        ownerReportedDiagnosis: '腸胃蠕動變慢',
+        medications: const [
+          MedicationDraft(
+            nameAsPrescribed: '一個名字很長的處方名稱',
+            instructionsAsGiven: '早晚各一次，飯後',
+          ),
+        ],
+      ),
+      addPhotos: [PhotoDraft(testPhotoBytes, caption: '就醫前的照片')],
+    );
+    photoId = (await db.select(db.photos).getSingle()).id;
+    await SettingsRepository(db, clock).setClinicCounty('taipei');
   });
 
   final routes = {
@@ -124,6 +150,13 @@ void main() {
     for (final kind in ['monitor', 'emergency', 'urgent', 'unable'])
       'red-flag result, $kind': (String id) =>
           '/pets/$id/triage/${sessions[kind]}?notified=1',
+    'timeline': (String id) => '/pets/$id/timeline',
+    'new visit': (String id) => '/pets/$id/visits/new',
+    'visit record': (String id) => '/pets/$id/visits/$visitId',
+    'photo': (String id) => '/pets/$id/photos/$photoId',
+    'visit summary': (String id) => '/pets/$id/summary',
+    'clinics': (String id) => '/clinics',
+    'clinics for a rabbit': (String id) => '/clinics?species=rabbit',
     'new pet form': (String id) => '/pets/new',
     'settings': (String id) => '/settings',
     'consent': (String id) => '/settings/consent',
@@ -139,6 +172,13 @@ void main() {
           deviceLocales: [locale],
           textScale: 2,
         );
+        // Clinic lists and photos load through real I/O.
+        for (var i = 0; i < 5; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+        }
         expect(tester.takeException(), isNull);
         await unmount(tester, db);
       });

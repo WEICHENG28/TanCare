@@ -1,8 +1,8 @@
 """Copy shipped clinical content into the app's assets (docs/ARCHITECTURE.md section 3).
 
-`clinical/` is the source of truth; `app/assets/clinical/` is generated and must not be edited
-by hand. Files are copied byte for byte into one flat folder (Flutter asset folders are not
-recursive). Schemas, evidence and vignettes are not shipped.
+`clinical/` and `clinics/` are the source of truth; `app/assets/clinical/` is generated and must
+not be edited by hand. Files are copied byte for byte into one flat folder (Flutter asset folders
+are not recursive). Schemas, evidence and vignettes are not shipped.
 
     python scripts/bundle_clinical.py          # write the assets
     python scripts/bundle_clinical.py --check  # CI: fail if the assets are out of date
@@ -15,14 +15,14 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SHIPPED = ("species", "rules")
+SHIPPED = ("clinical/species", "clinical/rules", "clinics")
 TARGET = Path("app/assets/clinical")
 
 
 def expected(repo: Path) -> dict[str, bytes]:
     files: dict[str, bytes] = {}
     for folder in SHIPPED:
-        for path in sorted((repo / "clinical" / folder).glob("*.json")):
+        for path in sorted((repo / folder).glob("*.json")):
             if path.name in files:
                 msg = f"two shipped clinical files are both named {path.name}"
                 raise ValueError(msg)

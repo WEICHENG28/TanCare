@@ -185,16 +185,15 @@ void main() {
     expect(find.text('測試建議 an.rabbit.t_food'), findsOneWidget);
     expect(find.byType(AppBar), findsNothing);
 
+    // No area picked yet: the warning says how to list clinics here.
+    expect(find.textContaining('選好你的縣市'), findsOneWidget);
+    await scrollTo(tester, find.text('找附近會看特殊寵物的醫院'));
     await tester.tap(find.text('找附近會看特殊寵物的醫院'));
     await tester.pumpAndSettle();
-    final uri = urls.opened.single;
-    expect(uri.host, 'www.google.com');
-    expect(uri.queryParameters['query'], '兔子 特殊寵物 動物醫院');
-
-    urls.succeed = false;
-    await tester.tap(find.text('找附近會看特殊寵物的醫院'));
+    expect(find.text('特寵醫院'), findsOneWidget);
+    expect(find.text('亞各特殊寵物醫院 南港總院'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.textContaining('無法開啟地圖'), findsOneWidget);
 
     // Still open on the profile until acknowledged.
     final alert = await db.select(db.alerts).getSingle();

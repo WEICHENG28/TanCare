@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
@@ -6,12 +7,15 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
 import 'package:tancare/app.dart';
+import 'package:tancare/core/photo_picker.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/core/reminders.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/data/visit_repository.dart';
 import 'package:tancare/features/alerts/alert_widgets.dart';
 import 'package:tancare/features/settings/settings_page.dart';
 import 'package:triage_engine/triage_engine.dart';
@@ -123,6 +127,7 @@ Future<void> pumpTanCare(
   ShareRecorder? share,
   FakeReminderScheduler? reminders,
   UrlRecorder? urls,
+  FakePhotoPicker? photos,
   List<Override> overrides = const [],
   double textScale = 1,
 }) async {
@@ -149,6 +154,7 @@ Future<void> pumpTanCare(
           reminders ?? FakeReminderScheduler(),
         ),
         openUrlProvider.overrideWithValue((urls ?? UrlRecorder()).call),
+        photoPickerProvider.overrideWithValue(photos ?? FakePhotoPicker()),
         ...overrides,
       ],
       child: TanCareApp(initialLocation: initialLocation),
@@ -209,4 +215,24 @@ RuleSet testAnomalyRules({
       ),
     ],
   }, mode: ContentMode.debug);
+}
+
+/// A small valid PNG, used as photo bytes in tests.
+final Uint8List testPhotoBytes = img.encodePng(
+  img.Image(width: 4, height: 3)..clear(img.ColorRgb8(200, 120, 40)),
+);
+
+/// Returns [testPhotoBytes] (or null when [cancel]) and records sources.
+class FakePhotoPicker implements PhotoPicker {
+  /// Whether the owner cancels.
+  bool cancel = false;
+
+  /// Sources asked for.
+  final List<PhotoSource> asked = [];
+
+  @override
+  Future<PhotoDraft?> pick(PhotoSource source) async {
+    asked.add(source);
+    return cancel ? null : PhotoDraft(testPhotoBytes);
+  }
 }

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:drift/drift.dart' show Value;
@@ -9,6 +10,7 @@ import 'package:tancare/data/export_service.dart';
 import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/data/settings_repository.dart';
+import 'package:tancare/data/visit_repository.dart';
 
 import '../helpers.dart';
 
@@ -203,28 +205,25 @@ void main() {
 
   group('ExportService', () {
     test('archive holds every table as JSON plus photos', () async {
-      await pets.create(draft());
+      final petId = await pets.create(draft());
       await settings.setConsent(ConsentPurpose.crashReports, granted: true);
-      final photos = Directory.systemTemp.createTempSync('tancare_photos_');
-      addTearDown(() => photos.deleteSync(recursive: true));
-      File('${photos.path}/a/1.jpg')
-        ..createSync(recursive: true)
-        ..writeAsBytesSync([1, 2, 3]);
-
-      final bytes = await ExportService(
+      final photoId = await VisitRepository(
         db,
-        photoDir: photos,
-      ).buildArchive(clock.time);
+        clock,
+      ).addPhoto(petId, PhotoDraft(Uint8List.fromList([1, 2, 3])));
+
+      final bytes = await ExportService(db).buildArchive(clock.time);
       final archive = ZipDecoder().decodeBytes(bytes);
       final names = archive.files.map((f) => f.name).toList();
-      expect(names, containsAll(['data.json', 'photos/a/1.jpg']));
+      expect(names, containsAll(['data.json', 'photos/$photoId.jpg']));
+      expect(archive.findFile('photos/$photoId.jpg')!.content, [1, 2, 3]);
 
       final data = jsonDecode(
         utf8.decode(archive.findFile('data.json')!.content),
       ) as Map<String, Object?>;
       expect(data['format'], 'tancare-export');
       expect(data['format_version'], exportFormatVersion);
-      expect(data['schema_version'], 3);
+      expect(data['schema_version'], 4);
       expect(data['exported_at'], '2026-12-10T09:00:00.000Z');
       final tables = data['tables']! as Map<String, Object?>;
       expect(
@@ -235,8 +234,14 @@ void main() {
           'check_ins',
           'alerts',
           'triage_sessions',
+          'clinic_visits',
+          'medication_records',
+          'photos',
         ]),
       );
+      final photo = (tables['photos']! as List<Object?>).single! as Map;
+      expect(photo.containsKey('bytes'), isFalse);
+      expect(photo['file'], 'photos/$photoId.jpg');
       final pet = (tables['pets']! as List<Object?>).single! as Map;
       expect(pet['name'], '炭');
       expect(pet['createdAt'], '2026-12-10T09:00:00.000Z');

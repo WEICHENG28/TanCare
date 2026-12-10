@@ -48,11 +48,14 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 | 欄位 | 型別 | 說明 |
 | --- | --- | --- |
 | id, pet_id | uuid | |
-| body_part | enum | `mouth_incisors`、`eyes`、`perineum`、`tail`、`skin`、`whole_body`、`feces`、`shell`、`beak` 等 |
-| file_path | text | App 私有目錄內的加密檔 |
-| sha256 | text | |
-| quality_flags | json | W2 Q1 的結果 |
-| donated | bool | 是否已同意貢獻給資料集（預設 false） |
+| visit_id | uuid? | 屬於哪次就醫；刪除就醫紀錄時一起刪除 |
+| taken_at | datetime | |
+| bytes | blob | 照片本身，存在 SQLCipher 資料庫內，因此一併加密（S8）。存入前重新編碼為 JPEG、套用旋轉、清除全部 EXIF（含 GPS），最長邊 1600 px（ADR 0007） |
+| mime_type | text | `image/jpeg`；匯出時另存為 `photos/<id>.jpg` |
+| caption | text? | 飼主寫的說明 |
+| created_at | datetime | |
+
+Phase 1 影像模組加入時再新增：`body_part`（`mouth_incisors`、`eyes`、`perineum`、`tail`、`skin`、`whole_body`、`feces`、`shell`、`beak` 等）、`sha256`、`quality_flags`（W2 Q1 的結果）、`donated`（是否已同意貢獻給資料集，預設 false）。
 
 ### Baseline（個體基準線）
 | 欄位 | 型別 | 說明 |
@@ -93,25 +96,31 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 | outcome | json? | 之後回填：複查回覆（`improved`、`same`、`worse`、`dismissed`）；之後加上是否就醫、獸醫怎麼說 |
 
 ### Event（時間軸）
-所有可出現在時間軸上的項目用 `type` 加 `ref_id` 指向來源表：`checkin`、`photo`、`alert`、`triage`、`visit`、`medication`、`note`。
+不是資料表，而是從來源表即時組出的檢視（ADR 0007）：`checkin`、`photo`（不屬於任何就醫的照片）、`alert`、`triage`、`visit`，依時間由新到舊。處方顯示在所屬的就醫紀錄內。`note` 等之後有來源表時再加入。
 
 ### ClinicVisit
-`id, pet_id, clinic_id?, visited_at, vet_name?, reason, owner_reported_diagnosis（飼主轉述）, vet_confirmed（獸醫是否透過平台確認）, attachments`
+`id, pet_id, visited_at, clinic_id?（從醫院清單選的才有；改打醫院名稱就清除）, clinic_name?, vet_name?, reason?, vet_explanation?, owner_reported_diagnosis?（飼主照獸醫說的填）, vet_confirmed（獸醫是否透過平台確認，目前一律 false）, created_at, updated_at`
+附件就是 `Photo.visit_id` 指向這筆的照片。
 
 ### MedicationRecord（只記錄，不建議）
-`id, pet_id, visit_id?, name_as_prescribed, instructions_as_given, start, end`
+`id, pet_id, visit_id?, name_as_prescribed, instructions_as_given?, position（同一次就醫內的輸入順序）, start?, end?, created_at, updated_at`
 App 只顯示使用者輸入的內容與提醒，不提供任何藥物資訊。
 
 ### Clinic（醫院資料，隨 App 打包並可更新）
 | 欄位 | 說明 |
 | --- | --- |
-| id, name, address, lat, lng, phone | |
-| species_seen | 看哪些物種 |
-| emergency_night | 是否有夜間急診 |
-| hours | 營業時間 |
+| id, name, address, phone | id 格式 `tw.<縣市>.<代號>` |
+| county | 縣市代碼（22 個），App 依此篩選，不需要定位權限 |
+| lat, lng | 可為 null；目前導航用名稱與地址搜尋 |
+| species_seen | 看哪些物種；`rodent` 表示來源只寫「鼠類」 |
+| emergency_night | 是否有夜間急診；`null` 表示來源沒有寫 |
+| emergency_note, note | 選填，來源寫的補充說明 |
+| hours | `text`（照來源寫的文字）與 `weekly`（每週時段，用來算「現在是否營業」，台灣時間）；來源不清楚時 `weekly` 為 null |
 | source_urls | 必填，至少一個 |
 | last_verified_at | 必填 |
 | verification_status | `unverified`、`public_source_checked`、`clinic_confirmed` |
+
+原始檔在 `clinics/tw.clinics.json`，schema 在 `clinics/schema/clinics.schema.json`，CI 用 `scripts/check_clinics.py` 檢查，再由 `scripts/bundle_clinical.py` 打包進 App。
 
 ### ConsentRecord
 `id, purpose（例如 photo_donation、case_sharing、cloud_backup、llm_cloud）, granted, granted_at, revoked_at, policy_version`

@@ -1,0 +1,260 @@
+{
+  "region": "TW",
+  "version": "0.1.0",
+  "updated_at": "2026-12-10",
+  "clinics": [
+    {
+      "id": "tw.taipei.ark-nangang",
+      "name": "亞各特殊寵物醫院 南港總院",
+      "county": "taipei",
+      "address": "臺北市南港區研究院路一段101巷12號",
+      "lat": null,
+      "lng": null,
+      "phone": "02-2653-3636",
+      "species_seen": ["rabbit", "hamster", "guinea_pig", "chinchilla", "hedgehog", "bird", "reptile", "tortoise", "amphibian"],
+      "emergency_night": null,
+      "emergency_note": "官網寫「若寵物狀況較緊急，請先來電告知」，未說明夜間急診。",
+      "hours": {
+        "text": "週二至週日 10:30-13:30／15:00-21:00；週一 10:30-13:30／15:00-19:00；另有不定期小診日／院休日",
+        "weekly": {
+          "mon": [["10:30", "13:30"], ["15:00", "19:00"]],
+          "tue": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "wed": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "thu": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "fri": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "sat": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "sun": [["10:30", "13:30"], ["15:00", "21:00"]]
+        }
+      },
+      "note": null,
+      "source_urls": ["https://www.ark.vet/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.new_taipei.ark-yangming",
+      "name": "亞各特殊寵物醫院 陽明分院",
+      "county": "new_taipei",
+      "address": "新北市板橋區陽明街49號",
+      "lat": null,
+      "lng": null,
+      "phone": "02-8258-9220",
+      "species_seen": ["rabbit", "hamster", "guinea_pig", "chinchilla", "hedgehog", "bird", "reptile", "tortoise", "amphibian"],
+      "emergency_night": null,
+      "emergency_note": "官網寫「若寵物狀況較緊急，請先來電告知」，未說明夜間急診。",
+      "hours": {
+        "text": "週二至週日 10:30-13:30／15:00-21:00；週一 10:30-13:30／15:00-19:00；另有不定期小診日／院休日",
+        "weekly": {
+          "mon": [["10:30", "13:30"], ["15:00", "19:00"]],
+          "tue": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "wed": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "thu": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "fri": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "sat": [["10:30", "13:30"], ["15:00", "21:00"]],
+          "sun": [["10:30", "13:30"], ["15:00", "21:00"]]
+        }
+      },
+      "note": "官網標示為試營運中的新分院。",
+      "source_urls": ["https://www.ark.vet/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.taipei.amazonah",
+      "name": "亞馬森特寵專科醫院",
+      "county": "taipei",
+      "address": "台北市內湖區內湖路二段39-2號1樓",
+      "lat": null,
+      "lng": null,
+      "phone": "02-8792-3248",
+      "species_seen": ["rabbit", "rodent", "small_mammal", "reptile", "amphibian"],
+      "emergency_night": null,
+      "emergency_note": null,
+      "hours": {
+        "text": "周一至周日 11:00-13:00、下午至 20:30（官網下午開始時間有 14:00 與 15:00 兩種寫法）",
+        "weekly": {
+          "mon": [["11:00", "13:00"], ["15:00", "20:30"]],
+          "tue": [["11:00", "13:00"], ["15:00", "20:30"]],
+          "wed": [["11:00", "13:00"], ["15:00", "20:30"]],
+          "thu": [["11:00", "13:00"], ["15:00", "20:30"]],
+          "fri": [["11:00", "13:00"], ["15:00", "20:30"]],
+          "sat": [["11:00", "13:00"], ["15:00", "20:30"]],
+          "sun": [["11:00", "13:00"], ["15:00", "20:30"]]
+        }
+      },
+      "note": "下午時段採兩種寫法中較晚的 15:00，避免顯示營業中卻未開診。",
+      "source_urls": ["https://www.amazonah.com/index.php?lang=tw"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.taichung.jurassic",
+      "name": "侏儸紀野生動物專科醫院",
+      "county": "taichung",
+      "address": "台中市西區英才路625號",
+      "lat": null,
+      "lng": null,
+      "phone": "04-2375-7808",
+      "species_seen": ["rabbit", "rodent", "bird", "reptile"],
+      "emergency_night": false,
+      "emergency_note": "官網寫明非 24 小時醫院，無夜間及營業時間外的門診與急診。",
+      "hours": {
+        "text": "周一至周日 10:00-20:00，滿診即停止掛號；門診以電話預約為主",
+        "weekly": {
+          "mon": [["10:00", "20:00"]],
+          "tue": [["10:00", "20:00"]],
+          "wed": [["10:00", "20:00"]],
+          "thu": [["10:00", "20:00"]],
+          "fri": [["10:00", "20:00"]],
+          "sat": [["10:00", "20:00"]],
+          "sun": [["10:00", "20:00"]]
+        }
+      },
+      "note": null,
+      "source_urls": ["https://www.jurassiceah.tw/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.taichung.tcpetbird",
+      "name": "凡賽爾動物醫院",
+      "county": "taichung",
+      "address": "台中市西屯區重慶路8號",
+      "lat": null,
+      "lng": null,
+      "phone": "04-2312-1880",
+      "species_seen": ["bird", "reptile", "small_mammal"],
+      "emergency_night": null,
+      "emergency_note": null,
+      "hours": { "text": null, "weekly": null },
+      "note": "門診時間在官網以圖片公告。",
+      "source_urls": ["https://www.tcpetbird.com/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.changhua.truelove",
+      "name": "彰化築愛動物醫院",
+      "county": "changhua",
+      "address": "彰化縣彰化市民生南路51號",
+      "lat": null,
+      "lng": null,
+      "phone": "04-723-9939",
+      "species_seen": ["rabbit", "hamster", "guinea_pig", "hedgehog", "sugar_glider", "ferret", "bird"],
+      "emergency_night": null,
+      "emergency_note": null,
+      "hours": {
+        "text": "特寵門診：每週一、二、三、五 09:00-12:00",
+        "weekly": {
+          "mon": [["09:00", "12:00"]],
+          "tue": [["09:00", "12:00"]],
+          "wed": [["09:00", "12:00"]],
+          "fri": [["09:00", "12:00"]]
+        }
+      },
+      "note": "上列為特寵門診時段；犬貓門診時間不同。",
+      "source_urls": [
+        "https://truelovepethospital.com/",
+        "http://truelovepethospital.com/paper/other_page.php?id=5747"
+      ],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.tainan.coobi",
+      "name": "酷比動物醫院",
+      "county": "tainan",
+      "address": "台南市東區崇德路124號",
+      "lat": null,
+      "lng": null,
+      "phone": "06-267-6333",
+      "species_seen": ["rabbit", "hamster", "rodent", "chinchilla", "hedgehog", "sugar_glider", "reptile", "tortoise", "amphibian"],
+      "emergency_night": null,
+      "emergency_note": null,
+      "hours": { "text": null, "weekly": null },
+      "note": "門診表在官網以圖片公告；採電話預約優先制。",
+      "source_urls": ["https://www.coobihospital.com/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.kaohsiung.starfeather-sanmin",
+      "name": "星羽動物醫院 三民院",
+      "county": "kaohsiung",
+      "address": "高雄市三民區信國路20號",
+      "lat": null,
+      "lng": null,
+      "phone": "07-395-5131",
+      "species_seen": ["rabbit", "hamster", "rodent", "bird", "reptile"],
+      "emergency_night": null,
+      "emergency_note": "官網標題寫 24 小時、夜間急診，但沒有說明時段，也沒有說明是否看特寵。",
+      "hours": { "text": null, "weekly": null },
+      "note": "班表在官網以圖片公告。",
+      "source_urls": ["https://starfeather.com.tw/", "https://starfeather.com.tw/contact/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.kaohsiung.starfeather-daliao",
+      "name": "星羽動物醫院 大寮院",
+      "county": "kaohsiung",
+      "address": "高雄市大寮區鳳林路四段790之1號",
+      "lat": null,
+      "lng": null,
+      "phone": "07-641-3309",
+      "species_seen": ["rabbit", "hamster", "rodent", "bird", "reptile"],
+      "emergency_night": null,
+      "emergency_note": "官網標題寫 24 小時、夜間急診，但沒有說明時段，也沒有說明是否看特寵。",
+      "hours": { "text": null, "weekly": null },
+      "note": "班表在官網以圖片公告。",
+      "source_urls": ["https://starfeather.com.tw/", "https://starfeather.com.tw/contact/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.kaohsiung.hungli-guangfu",
+      "name": "宏力動物醫院 光復院",
+      "county": "kaohsiung",
+      "address": "高雄市鳳山區光復路一段26號",
+      "lat": null,
+      "lng": null,
+      "phone": "07-710-5150",
+      "species_seen": ["rabbit", "rodent", "chinchilla", "hedgehog", "small_mammal", "bird", "reptile", "amphibian"],
+      "emergency_night": false,
+      "emergency_note": "本院沒有夜間急診；官網寫夜間急診由明誠總院處理，但沒有說明總院急診是否看特寵。",
+      "hours": {
+        "text": "門診 09:00-21:00（全月無休診）",
+        "weekly": {
+          "mon": [["09:00", "21:00"]],
+          "tue": [["09:00", "21:00"]],
+          "wed": [["09:00", "21:00"]],
+          "thu": [["09:00", "21:00"]],
+          "fri": [["09:00", "21:00"]],
+          "sat": [["09:00", "21:00"]],
+          "sun": [["09:00", "21:00"]]
+        }
+      },
+      "note": "特寵由特定醫師看診，請先確認醫師班表。",
+      "source_urls": ["https://www.hunglivet.com/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    },
+    {
+      "id": "tw.kaohsiung.actionah",
+      "name": "亞幸動物醫院",
+      "county": "kaohsiung",
+      "address": "高雄市苓雅區光華一路12-1號",
+      "lat": null,
+      "lng": null,
+      "phone": "07-726-5577",
+      "species_seen": ["reptile", "tortoise", "amphibian"],
+      "emergency_night": null,
+      "emergency_note": null,
+      "hours": { "text": null, "weekly": null },
+      "note": "特寵以爬蟲與兩棲類為主。",
+      "source_urls": ["https://actionah2020.com/", "https://actionah2020.com/exotic-pet-care/"],
+      "last_verified_at": "2026-12-10",
+      "verification_status": "public_source_checked"
+    }
+  ]
+}

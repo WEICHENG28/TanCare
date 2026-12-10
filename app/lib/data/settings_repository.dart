@@ -129,6 +129,34 @@ class SettingsRepository {
         );
   }
 
+  static const _clinicCountyKey = 'clinic_county';
+
+  /// The county the owner picked in the clinic list, or null for all.
+  Stream<String?> watchClinicCounty() {
+    final query = _db.select(_db.appSettings)
+      ..where((t) => t.key.equals(_clinicCountyKey));
+    return query.watchSingleOrNull().map((row) => row?.value);
+  }
+
+  /// Stores the clinic-list county; null clears it.
+  Future<void> setClinicCounty(String? county) async {
+    if (county == null) {
+      await (_db.delete(
+        _db.appSettings,
+      )..where((t) => t.key.equals(_clinicCountyKey))).go();
+      return;
+    }
+    await _db
+        .into(_db.appSettings)
+        .insertOnConflictUpdate(
+          AppSettingsCompanion.insert(
+            key: _clinicCountyKey,
+            value: county,
+            updatedAt: _clock.now(),
+          ),
+        );
+  }
+
   static const _reminderKey = 'checkin_reminder';
 
   /// The check-in reminder setting.

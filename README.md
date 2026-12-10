@@ -57,3 +57,5 @@ uv run python scripts/check_licenses.py app
 ## 授權
 
 程式碼：Apache-2.0。資料集與評測集的授權會在發布時另行說明。
+
+App 打包的 Noto Sans TC 字型（用於就診摘要 PDF）採 SIL Open Font License 1.1，授權全文在 `app/assets/fonts/NotoSansTC-OFL.txt`。

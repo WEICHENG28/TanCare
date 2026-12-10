@@ -105,6 +105,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run python scripts/check_clinical.py
       - run: uv run python scripts/check_evidence.py
+      - run: uv run python scripts/check_clinics.py
 
   copy:
     name: copy (banned words, doses, drug names)

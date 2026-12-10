@@ -2,12 +2,14 @@
 
 SAFETY section 6, S2 and S9. Scans:
 - every message in app/lib/l10n/*.arb (keys starting with `@` are metadata and skipped);
-- the owner-facing fields of clinical rules: `question`, `rationale`, `owner_guidance`.
+- the owner-facing fields of clinical rules: `question`, `rationale`, `owner_guidance`;
+- the clinic list's shown text: `name`, `hours.text`, `emergency_note`, `note`.
 
 Rules live in scripts/copy_rules.json. Chinese phrases match anywhere; English phrases and
 drug names written in Latin letters match whole words only; dose patterns are regular
-expressions. An exception names the file, the key (the ARB key, or
-`{rule id}.{field}.{locale}`) and the term, with a reason, so each one is visible in review.
+expressions. An exception names the file, the key (the ARB key,
+`{rule id}.{field}.{locale}` or `{clinic id}.{field}`) and the term, with a reason, so
+each one is visible in review.
 """
 
 from __future__ import annotations
@@ -68,12 +70,27 @@ def rule_texts(repo: Path) -> Iterator[Text]:
                     yield Text(rel, f"{rule['id']}.{field}.{locale}", value)
 
 
+def clinic_texts(repo: Path) -> Iterator[Text]:
+    for path in sorted((repo / "clinics").glob("*.clinics.json")):
+        rel = path.relative_to(repo).as_posix()
+        for clinic in json.loads(path.read_text(encoding="utf-8")).get("clinics", []):
+            fields = {
+                "name": clinic.get("name"),
+                "hours.text": (clinic.get("hours") or {}).get("text"),
+                "emergency_note": clinic.get("emergency_note"),
+                "note": clinic.get("note"),
+            }
+            for field, value in fields.items():
+                if isinstance(value, str):
+                    yield Text(rel, f"{clinic['id']}.{field}", value)
+
+
 def check(repo: Path, rules_path: Path) -> list[str]:
     rules = json.loads(rules_path.read_text(encoding="utf-8"))
     matchers = build_matchers(rules)
     allowed = {(e["file"], e["key"], e["term"]) for e in rules["exceptions"]}
     problems: list[str] = []
-    for text in [*arb_texts(repo), *rule_texts(repo)]:
+    for text in [*arb_texts(repo), *rule_texts(repo), *clinic_texts(repo)]:
         for matcher in matchers:
             match = matcher.pattern.search(text.value)
             if match is None or (text.file, text.key, matcher.term) in allowed:

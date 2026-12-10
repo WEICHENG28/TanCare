@@ -55,6 +55,29 @@ class PetCheckInHeader extends ConsumerWidget {
             label: Text(l10n.redFlagAction),
           ),
         ],
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            TextButton.icon(
+              onPressed: () => context.push('/pets/${pet.id}/timeline'),
+              icon: const Icon(Icons.timeline),
+              label: Text(l10n.timelineAction),
+            ),
+            TextButton.icon(
+              onPressed: () => context.push('/pets/${pet.id}/summary'),
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              label: Text(l10n.summaryAction),
+            ),
+            TextButton.icon(
+              onPressed: () =>
+                  context.push('/clinics?species=${pet.species.code}'),
+              icon: const Icon(Icons.local_hospital_outlined),
+              label: Text(l10n.clinicsAction),
+            ),
+          ],
+        ),
         for (final s in followUps)
           if (s.followUpAt case final at?)
             if (!at.isAfter(now))

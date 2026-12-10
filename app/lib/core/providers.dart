@@ -1,17 +1,21 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show kReleaseMode;
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart'
     show FutureProviderFamily, StreamProviderFamily;
+import 'package:tancare/core/photo_picker.dart';
 import 'package:tancare/core/reminders.dart';
 import 'package:tancare/data/checkin_repository.dart';
+import 'package:tancare/data/clinics.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/export_service.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/data/settings_repository.dart';
+import 'package:tancare/data/timeline_repository.dart';
 import 'package:tancare/data/triage_repository.dart';
+import 'package:tancare/data/visit_repository.dart';
 import 'package:tancare/workflows/red_flag_workflow.dart';
 import 'package:triage_engine/triage_engine.dart';
 import 'package:uuid/uuid.dart';
@@ -182,4 +186,47 @@ final StreamProviderFamily<TriageSessionRow?, String> triageSessionProvider =
 /// Follow-ups still waiting for an answer, all pets.
 final openFollowUpsProvider = StreamProvider<List<TriageSessionRow>>(
   (ref) => ref.watch(triageRepositoryProvider).watchOpenFollowUps(),
+);
+
+/// Visits, prescriptions and photos (F0.5).
+final visitRepositoryProvider = Provider<VisitRepository>(
+  (ref) =>
+      VisitRepository(ref.watch(databaseProvider), ref.watch(idClockProvider)),
+);
+
+/// The pet timeline (F0.5 AC1).
+final timelineRepositoryProvider = Provider<TimelineRepository>(
+  (ref) => TimelineRepository(ref.watch(databaseProvider)),
+);
+
+/// A pet's timeline, newest first.
+final StreamProviderFamily<List<TimelineEvent>, String> timelineProvider =
+    StreamProvider.family<List<TimelineEvent>, String>(
+      (ref, petId) => ref.watch(timelineRepositoryProvider).watch(petId),
+    );
+
+/// Picks or takes a photo; overridden in tests.
+final photoPickerProvider = Provider<PhotoPicker>(
+  (ref) => const DevicePhotoPicker(),
+);
+
+/// The bundled clinic list (F0.6), or null when it cannot be read (the
+/// clinic page then offers only the map search, S3).
+final clinicListProvider = FutureProvider<ClinicList?>((ref) async {
+  try {
+    final text = await rootBundle.loadString('assets/clinical/tw.clinics.json');
+    return ClinicList.fromJson(jsonDecode(text) as Map<String, Object?>);
+  } on Object {
+    return null;
+  }
+});
+
+/// The county picked in the clinic list, or null for all.
+final clinicCountyProvider = StreamProvider<String?>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchClinicCounty(),
+);
+
+/// The font embedded in visit summary PDFs (Noto Sans TC, OFL).
+final pdfFontProvider = FutureProvider<ByteData>(
+  (ref) => rootBundle.load('assets/fonts/NotoSansTC-Regular.ttf'),
 );
