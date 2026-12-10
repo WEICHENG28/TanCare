@@ -17,6 +17,9 @@ import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/data/visit_repository.dart';
 import 'package:tancare/features/alerts/alert_widgets.dart';
+import 'package:tancare/features/avatar/coat_colors.dart';
+import 'package:tancare/features/avatar/coat_picker.dart';
+import 'package:tancare/features/avatar/pet_avatar.dart';
 import 'package:tancare/features/settings/settings_page.dart';
 import 'package:triage_engine/triage_engine.dart';
 
@@ -130,6 +133,8 @@ Future<void> pumpTanCare(
   FakePhotoPicker? photos,
   List<Override> overrides = const [],
   double textScale = 1,
+  bool avatarMotion = false,
+  Future<List<String>?> Function(Uint8List)? coatExtractor,
 }) async {
   // A tall phone-sized screen so whole pages are built.
   tester.view.physicalSize = const Size(1080, 2400);
@@ -155,6 +160,12 @@ Future<void> pumpTanCare(
         ),
         openUrlProvider.overrideWithValue((urls ?? UrlRecorder()).call),
         photoPickerProvider.overrideWithValue(photos ?? FakePhotoPicker()),
+        // A looping animation never lets pumpAndSettle finish.
+        avatarMotionProvider.overrideWithValue(avatarMotion),
+        // Without an isolate, so fake time is enough.
+        coatExtractorProvider.overrideWithValue(
+          coatExtractor ?? (bytes) async => extractCoatColors(bytes),
+        ),
         ...overrides,
       ],
       child: TanCareApp(initialLocation: initialLocation),
@@ -172,11 +183,22 @@ Future<void> unmount(WidgetTester tester, AppDatabase db) async {
 
 /// Scrolls the page until [finder] is built, then fully on screen.
 Future<void> scrollTo(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(
-    finder,
-    300,
-    scrollable: find.byType(Scrollable).first,
-  );
+  // `.first` on a finder with no match throws instead of finding nothing.
+  bool built() {
+    try {
+      return finder.evaluate().isNotEmpty;
+      // Thrown by `.first` with no match; flutter_test offers no other way.
+      // ignore: avoid_catching_errors
+    } on StateError {
+      return false;
+    }
+  }
+
+  final scrollable = find.byType(Scrollable).first;
+  for (var i = 0; i < 50 && !built(); i++) {
+    await tester.drag(scrollable, const Offset(0, -300));
+    await tester.pump(const Duration(milliseconds: 50));
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
 }

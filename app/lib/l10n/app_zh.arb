@@ -642,5 +642,124 @@
   "pdfMeds": "處方紀錄（飼主照處方填寫）",
   "pdfPhotos": "最近的照片",
   "pdfFooter": "由炭護 TanCare 產生。資料來自飼主的紀錄。",
-  "pdfVetSaid": "獸醫說的問題"
+  "pdfVetSaid": "獸醫說的問題",
+  "avatarAction": "化身",
+  "avatarTitle": "{name}的化身",
+  "@avatarTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarSemantics": "{name}的化身：{mood}",
+  "@avatarSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarOnlyRecords": "只反映你記錄的資料",
+  "avatarNotAGuarantee": "化身看起來很好，不代表{name}一定沒問題。覺得不對勁時，請做紅旗快篩或打電話問獸醫。",
+  "@avatarNotAGuarantee": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarMoodNormal": "沒有需要留意的紀錄",
+  "avatarMoodRecovering": "就醫後恢復中",
+  "avatarMoodAttention": "請留意",
+  "avatarMoodUnwell": "建議盡快就醫",
+  "avatarMoodEmergency": "立即就醫",
+  "avatarSourceCheck": "紅旗快篩",
+  "avatarSourceAlert": "自動提醒",
+  "avatarNormalBody": "目前的紀錄裡沒有需要留意的提醒或快篩結果。每天打卡，化身才能反映{name}的狀況。",
+  "@avatarNormalBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarRecoveringBody": "{date}看過獸醫。照獸醫說的照顧，按時回診。",
+  "@avatarRecoveringBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarAttentionCheck": "紅旗快篩的結果是居家觀察，還在等你回報複查。請留意{name}的狀況。",
+  "@avatarAttentionCheck": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarAttentionAlert": "有一則需要留意的自動提醒還沒看，詳細內容在寵物頁。請留意{name}的狀況。",
+  "@avatarAttentionAlert": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarUnwellBody": "{source}建議 24 小時內就醫。化身會維持休息的樣子，直到你記錄就醫。",
+  "@avatarUnwellBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarUnableBody": "上次紅旗快篩無法完成評估，建議諮詢會看{species}的獸醫。化身會維持休息的樣子，直到你記錄就醫。",
+  "@avatarUnableBody": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarEmergencyBody": "{source}建議立即就醫。化身先暫停，直到你記錄就醫。",
+  "@avatarEmergencyBody": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarViewResult": "看這次的結果",
+  "avatarViewVisit": "看就醫紀錄",
+  "avatarFindClinic": "找醫院",
+  "avatarChangeCoat": "改變化身的毛色",
+  "petCoatTitle": "化身毛色",
+  "petCoatHelp": "選一個主色，有斑紋的話再選斑紋顏色。也可以從照片取色。",
+  "petCoatMain": "主色",
+  "petCoatPatch": "斑紋顏色",
+  "petCoatNone": "沒有斑紋",
+  "petCoatDefault": "預設顏色",
+  "petCoatFromPhoto": "從照片取色",
+  "petCoatFromPhotoNote": "照片只用來取色，不會存下來。",
+  "petCoatPhotoColor": "照片取的顏色",
+  "petCoatPhotoFailed": "無法從這張照片取色，請換一張或手動選擇。",
+  "petCoatPreview": "預覽",
+  "coatWhite": "白色",
+  "coatCream": "奶油色",
+  "coatFawn": "淺黃褐色",
+  "coatOrange": "橘色",
+  "coatGolden": "金色",
+  "coatAgouti": "野鼠灰褐色",
+  "coatChocolate": "巧克力色",
+  "coatLilac": "淺紫灰色",
+  "coatGrey": "灰色",
+  "coatBlack": "黑色",
+  "coatGreen": "綠色",
+  "coatBlue": "藍色"
 }
