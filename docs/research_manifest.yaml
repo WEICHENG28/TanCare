@@ -44,8 +44,10 @@ epidemiology:
     pmcid: PMC12412282
     use: [rabbit_incisor_malocclusion]
   - id: vetcompass_rabbit_conformation
-    title: "Conformation-associated health in pet rabbits in the UK (infographic)"
-    url: "https://www.rvc.ac.uk/Media/Default/VetCompass/240708%20Conformation-associated%20health%20in%20pet%20rabbits%20in%20the%20UK%20(5).pdf"
+    title: "Conformation-associated health in pet rabbits in the UK: A VetCompass cohort study (paper; RVC infographic as pdf_url)"
+    venue: "Vet Rec 2024"
+    url: "https://bvajournals.onlinelibrary.wiley.com/doi/full/10.1002/vetr.4396"
+    doi: 10.1002/vetr.4396
     access: open
     pdf_url: "https://www.rvc.ac.uk/Media/Default/VetCompass/240708%20Conformation-associated%20health%20in%20pet%20rabbits%20in%20the%20UK%20(5).pdf"
     use: [breed_effects]
@@ -83,10 +85,9 @@ epidemiology:
     use: [life_stage]
   - id: ucdavis_gp_skin
     title: "Skin diseases in companion guinea pigs (Cavia porcellus): a retrospective study of 293 cases seen at the VMTH, UC Davis (1990-2015)"
-    venue: "Vet Dermatol 2016 (author-accepted version on eScholarship)"
-    url: "https://escholarship.org/uc/item/84k6226r"
-    access: open
-    pdf_url: "https://escholarship.org/content/qt84k6226r/qt84k6226r.pdf"
+    venue: "Vet Dermatol 2016 (eScholarship record has no downloadable file; full text paywalled)"
+    url: "https://doi.org/10.1111/vde.12348"
+    access: paywalled
     use: [guinea_pig_skin]
   - id: ecuniculi_survey
     title: "E. cuniculi infection in rabbits: international survey of veterinarians"

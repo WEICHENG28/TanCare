@@ -1,0 +1,208 @@
+source_id: vetcompass_rabbit_conformation
+citation: "O'Neill DG, Williams A, Brodbelt DC, Church DB, Hedley J. Conformation-associated health in pet rabbits in the UK: A VetCompass cohort study. Vet Rec 2024;195(5):e4396."
+url: https://bvajournals.onlinelibrary.wiley.com/doi/full/10.1002/vetr.4396
+doi: 10.1002/vetr.4396
+license: CC BY
+access: open
+evidence_type: cohort
+population: "UK VetCompass primary-care practices (1224 clinics, six veterinary groups), 2019. Study population n=162,017 rabbits; random subset n=3933 reviewed for disorders; 613-614 deaths in the subset, formal cause recorded for 377."
+uses: [breed_effects, prior_probabilities, sex_effects, life_stage]
+caveats:
+  - "Skull shape and ear carriage were assigned from the recorded breed/type, not measured on each animal; breed was unrecorded for 32.35% of the population, so conformation was known for only about half of the rabbits."
+  - "The RVC infographic (manifest pdf_url) summarises this paper; facts here are taken from the paper's tables, which are authoritative where the infographic's bar charts are ambiguous."
+  - "Lop-eared and brachycephalic conformations overlap heavily in this population; the paper treats them as separate risk factors but did not test a lop-eared non-brachycephalic group."
+  - "Odds ratios are adjusted for sex, neuter status, age and veterinary group. Mesaticephalic n=367 and dolichocephalic n=74, so confidence intervals are wide."
+  - "The paper reports 614 deaths in one place and 613 in another; proportional mortality uses 613."
+facts:
+  # Demography
+  - id: rabbit.demog2019.median_adult_bodyweight_kg
+    statement: "Median adult (>9 months) bodyweight, all rabbits (IQR 1.85-2.73; range 0.50-9.80)"
+    value: 2.26
+    unit: kg
+    location: "Results, Demographics"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.demog2019.brachycephalic_share
+    statement: "Brachycephalic skull shape, among rabbits whose breed/type allowed classification (n=88,693)"
+    value: 79.69
+    unit: percent
+    location: "Results, Demographics; Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.demog2019.lop_eared_share
+    statement: "Lop-eared carriage, among rabbits whose breed/type allowed classification (n=83,821)"
+    value: 57.05
+    unit: percent
+    location: "Results, Demographics; Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.demog2019.neutered_share
+    statement: "Recorded as neutered, among rabbits with sex and neuter status recorded"
+    value: 24.08
+    unit: percent
+    location: "Results, Demographics"
+    extracted_by: agent
+    checked_by: null
+
+  # Disorder prevalence (precise level, Table 2)
+  - id: rabbit.prev2019.any_disorder
+    statement: "Rabbits with at least one disorder recorded (2723/3933)"
+    value: 69.23
+    unit: percent
+    location: "Results, Disorder prevalence"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.overgrown_nails
+    statement: "Prevalence of overgrown nail(s)"
+    value: 28.19
+    unit: percent
+    ci95: [26.79, 29.63]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.overgrown_molars
+    statement: "Prevalence of overgrown molar(s); higher in males (16.08%) than females (13.03%), p=0.009"
+    value: 14.90
+    unit: percent
+    ci95: [13.80, 16.05]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.obesity
+    statement: "Prevalence of obesity; higher in females (10.51%) than males (7.44%), p=0.001"
+    value: 8.82
+    unit: percent
+    ci95: [7.95, 9.75]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.perineal_faecal_impaction
+    statement: "Prevalence of perineal faecal impaction"
+    value: 7.40
+    unit: percent
+    ci95: [6.60, 8.26]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.anorexia
+    statement: "Prevalence of anorexia"
+    value: 5.77
+    unit: percent
+    ci95: [5.06, 6.55]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.gi_stasis
+    statement: "Prevalence of gastrointestinal stasis (not specifically recorded as ileus)"
+    value: 5.52
+    unit: percent
+    ci95: [4.82, 6.28]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.tear_duct_abnormality
+    statement: "Prevalence of tear duct abnormality; higher in males (4.35%) than females (2.28%), p=0.001"
+    value: 3.48
+    unit: percent
+    ci95: [2.93, 4.10]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev2019.dental_disorder_group
+    statement: "Prevalence of dental disorder (grouped level); higher in males (19.93%) than females (15.83%), p=0.001"
+    value: 18.23
+    unit: percent
+    ci95: [17.03, 19.47]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+
+  # Conformation risk factors (Table 3, adjusted odds ratios)
+  - id: rabbit.conformation.lop_vs_erect.perineal_faecal_impaction_or
+    statement: "Odds ratio for perineal faecal impaction, lop-eared vs erect-eared (p<0.001)"
+    value: 2.35
+    unit: odds_ratio
+    ci95: [1.65, 3.35]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.conformation.lop_vs_erect.tear_duct_abnormality_or
+    statement: "Odds ratio for tear duct abnormality, lop-eared vs erect-eared (p=0.008)"
+    value: 1.97
+    unit: odds_ratio
+    ci95: [1.19, 3.24]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.conformation.lop_vs_erect.overgrown_molars_or
+    statement: "Odds ratio for overgrown molar(s), lop-eared vs erect-eared; not significant (p=0.074)"
+    value: 1.25
+    unit: odds_ratio
+    ci95: [0.98, 1.60]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.conformation.lop_vs_erect.ear_disorder_or
+    statement: "Odds ratio for ear disorder (grouped), lop-eared vs erect-eared; not significant (p=0.054)"
+    value: 1.77
+    unit: odds_ratio
+    ci95: [0.99, 3.15]
+    location: "Table 5"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.conformation.brachy_vs_meso.perineal_faecal_impaction_or
+    statement: "Odds ratio for perineal faecal impaction, brachycephalic vs mesaticephalic (p=0.001)"
+    value: 2.57
+    unit: odds_ratio
+    ci95: [1.49, 4.42]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.conformation.brachy_vs_meso.tear_duct_abnormality_or
+    statement: "Odds ratio for tear duct abnormality, brachycephalic vs mesaticephalic (p=0.008)"
+    value: 3.51
+    unit: odds_ratio
+    ci95: [1.39, 8.87]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.conformation.brachy_vs_meso.gi_stasis_or
+    statement: "Odds ratio for gastrointestinal stasis, brachycephalic vs mesaticephalic (p=0.001)"
+    value: 0.49
+    unit: odds_ratio
+    ci95: [0.32, 0.74]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+
+  # Mortality
+  - id: rabbit.mortality2019.median_age_at_death_years
+    statement: "Median age at death, all rabbits (IQR 2.34-7.74; range 0.00-14.86)"
+    value: 5.00
+    unit: years
+    location: "Results, Mortality"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality2019.median_age_at_death_erect_years
+    statement: "Median age at death, erect-eared rabbits (n=131); older than lop-eared (4.29 years, n=177), p=0.006"
+    value: 5.44
+    unit: years
+    location: "Results, Mortality"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality2019.collapse_share_of_ascribed
+    statement: "Collapse as cause of death, among deaths with a formal recorded cause (n=377); most common grouped cause"
+    value: 14.06
+    unit: percent
+    ci95: [10.71, 17.98]
+    location: "Table 6"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality2019.enteropathy_share_of_ascribed
+    statement: "Enteropathy as cause of death, among deaths with a formal recorded cause (n=377)"
+    value: 8.22
+    unit: percent
+    ci95: [5.66, 11.47]
+    location: "Table 6"
+    extracted_by: agent
+    checked_by: null
