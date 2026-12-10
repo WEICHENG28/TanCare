@@ -1,0 +1,73 @@
+{
+  "file_id": "rabbit.anomaly",
+  "species": "rabbit",
+  "kind": "anomaly",
+  "description": "兔子每日異常偵測規則草稿（W4）。絕對值規則在基準線建立前就可使用；相對規則需要至少 14 天的基準線。所有數值待審核。",
+  "rules": [
+    {
+      "id": "an.rabbit.food_zero",
+      "version": "0.1.0",
+      "condition": { "type": "absolute_zero_for_hours", "metric": "food_intake", "params": { "hours": null } },
+      "level": "emergency",
+      "rationale": { "zh-TW": "完全不進食是兔子的高風險警訊。", "en": "Complete anorexia is a high-risk sign in rabbits." },
+      "owner_guidance": { "zh-TW": "請立即聯絡會看兔子的醫院。", "en": "Contact a rabbit-savvy clinic now." },
+      "evidence": ["oneill2020_rabbit", "oparil2019_rabbit_gi", "expert_opinion_required"],
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+    },
+    {
+      "id": "an.rabbit.feces_zero",
+      "version": "0.1.0",
+      "condition": { "type": "absolute_zero_for_hours", "metric": "feces_count", "params": { "hours": null } },
+      "level": "emergency",
+      "rationale": { "zh-TW": "完全沒有排便可能代表腸胃停滯。", "en": "No droppings may indicate gastrointestinal stasis." },
+      "owner_guidance": { "zh-TW": "請立即聯絡會看兔子的醫院。", "en": "Contact a rabbit-savvy clinic now." },
+      "evidence": ["oparil2019_rabbit_gi", "expert_opinion_required"],
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+    },
+    {
+      "id": "an.rabbit.food_drop",
+      "version": "0.1.0",
+      "condition": { "type": "relative_drop_vs_baseline", "metric": "food_intake", "params": { "drop_percent": null, "consecutive_checkins": null } },
+      "level": "urgent",
+      "rationale": { "zh-TW": "食量比這隻兔子平常明顯減少。", "en": "Food intake is clearly below this rabbit's usual level." },
+      "owner_guidance": { "zh-TW": "建議 24 小時內就醫，並密切觀察排便。", "en": "See a vet within 24 hours and monitor droppings closely." },
+      "evidence": ["expert_opinion_required"],
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+    },
+    {
+      "id": "an.rabbit.feces_drop",
+      "version": "0.1.0",
+      "condition": { "type": "relative_drop_vs_baseline", "metric": "feces_count", "params": { "drop_percent": null, "consecutive_checkins": null } },
+      "level": "urgent",
+      "rationale": { "zh-TW": "排便量比這隻兔子平常明顯減少。", "en": "Dropping output is clearly below this rabbit's usual level." },
+      "owner_guidance": { "zh-TW": "建議 24 小時內就醫。", "en": "See a vet within 24 hours." },
+      "evidence": ["expert_opinion_required"],
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+    },
+    {
+      "id": "an.rabbit.weight_loss",
+      "version": "0.1.0",
+      "condition": { "type": "weight_loss_over_days", "metric": "weight_g", "params": { "loss_percent": null, "days": null } },
+      "level": "urgent",
+      "rationale": { "zh-TW": "體重持續下降常是慢性疾病（例如牙病）的早期徵兆。", "en": "Ongoing weight loss is often an early sign of chronic disease such as dental disease." },
+      "owner_guidance": { "zh-TW": "建議預約獸醫做牙齒與全身檢查。", "en": "Book a vet check including the teeth." },
+      "evidence": ["vetcompass2025_rabbit_dental", "expert_opinion_required"],
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+    }
+  ]
+}
