@@ -45,7 +45,7 @@ enum ConsentPurpose {
 
 /// Version of the privacy text shown on the consent page. Bump it whenever
 /// that text changes so older consents can be told apart.
-const String privacyPolicyVersion = '0.1.0-draft';
+const String privacyPolicyVersion = '0.2.0-draft';
 
 /// Daily check-in reminder (F0.2 AC4). Off until the owner turns it on.
 @immutable

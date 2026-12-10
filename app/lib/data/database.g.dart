@@ -7209,6 +7209,693 @@ class PhotosCompanion extends UpdateCompanion<PhotoRow> {
   }
 }
 
+class $PhotoContributionsTable extends PhotoContributions
+    with TableInfo<$PhotoContributionsTable, PhotoContributionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PhotoContributionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _photoIdMeta = const VerificationMeta(
+    'photoId',
+  );
+  @override
+  late final GeneratedColumn<String> photoId = GeneratedColumn<String>(
+    'photo_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'UNIQUE REFERENCES photos (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _visitIdMeta = const VerificationMeta(
+    'visitId',
+  );
+  @override
+  late final GeneratedColumn<String> visitId = GeneratedColumn<String>(
+    'visit_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES clinic_visits (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _vetSaidMeta = const VerificationMeta(
+    'vetSaid',
+  );
+  @override
+  late final GeneratedColumn<String> vetSaid = GeneratedColumn<String>(
+    'vet_said',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _labelQualityMeta = const VerificationMeta(
+    'labelQuality',
+  );
+  @override
+  late final GeneratedColumn<String> labelQuality = GeneratedColumn<String>(
+    'label_quality',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('weak_label'),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('queued'),
+  );
+  static const VerificationMeta _packageIdMeta = const VerificationMeta(
+    'packageId',
+  );
+  @override
+  late final GeneratedColumn<String> packageId = GeneratedColumn<String>(
+    'package_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sentAtMeta = const VerificationMeta('sentAt');
+  @override
+  late final GeneratedColumn<DateTime> sentAt = GeneratedColumn<DateTime>(
+    'sent_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    photoId,
+    petId,
+    visitId,
+    vetSaid,
+    labelQuality,
+    status,
+    packageId,
+    sentAt,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'photo_contributions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PhotoContributionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('photo_id')) {
+      context.handle(
+        _photoIdMeta,
+        photoId.isAcceptableOrUnknown(data['photo_id']!, _photoIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_photoIdMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('visit_id')) {
+      context.handle(
+        _visitIdMeta,
+        visitId.isAcceptableOrUnknown(data['visit_id']!, _visitIdMeta),
+      );
+    }
+    if (data.containsKey('vet_said')) {
+      context.handle(
+        _vetSaidMeta,
+        vetSaid.isAcceptableOrUnknown(data['vet_said']!, _vetSaidMeta),
+      );
+    }
+    if (data.containsKey('label_quality')) {
+      context.handle(
+        _labelQualityMeta,
+        labelQuality.isAcceptableOrUnknown(
+          data['label_quality']!,
+          _labelQualityMeta,
+        ),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('package_id')) {
+      context.handle(
+        _packageIdMeta,
+        packageId.isAcceptableOrUnknown(data['package_id']!, _packageIdMeta),
+      );
+    }
+    if (data.containsKey('sent_at')) {
+      context.handle(
+        _sentAtMeta,
+        sentAt.isAcceptableOrUnknown(data['sent_at']!, _sentAtMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PhotoContributionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PhotoContributionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      photoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      visitId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}visit_id'],
+      ),
+      vetSaid: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}vet_said'],
+      ),
+      labelQuality: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label_quality'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      packageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}package_id'],
+      ),
+      sentAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}sent_at'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PhotoContributionsTable createAlias(String alias) {
+    return $PhotoContributionsTable(attachedDatabase, alias);
+  }
+}
+
+class PhotoContributionRow extends DataClass
+    implements Insertable<PhotoContributionRow> {
+  /// UUID v7. Also the photo's file name inside the package.
+  final String id;
+
+  /// The photo. Deleting the photo removes the contribution.
+  final String photoId;
+
+  /// The pet.
+  final String petId;
+
+  /// The visit the vet statement comes from, if any.
+  final String? visitId;
+
+  /// What the owner says the vet said, with contact details removed.
+  final String? vetSaid;
+
+  /// Always `weak_label` in this version (ADR 0010).
+  final String labelQuality;
+
+  /// `queued` or `sent`.
+  final String status;
+
+  /// The package it was sent in.
+  final String? packageId;
+
+  /// When it was packed and shared (UTC).
+  final DateTime? sentAt;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+
+  /// Last update time (UTC).
+  final DateTime updatedAt;
+  const PhotoContributionRow({
+    required this.id,
+    required this.photoId,
+    required this.petId,
+    this.visitId,
+    this.vetSaid,
+    required this.labelQuality,
+    required this.status,
+    this.packageId,
+    this.sentAt,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['photo_id'] = Variable<String>(photoId);
+    map['pet_id'] = Variable<String>(petId);
+    if (!nullToAbsent || visitId != null) {
+      map['visit_id'] = Variable<String>(visitId);
+    }
+    if (!nullToAbsent || vetSaid != null) {
+      map['vet_said'] = Variable<String>(vetSaid);
+    }
+    map['label_quality'] = Variable<String>(labelQuality);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || packageId != null) {
+      map['package_id'] = Variable<String>(packageId);
+    }
+    if (!nullToAbsent || sentAt != null) {
+      map['sent_at'] = Variable<DateTime>(sentAt);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  PhotoContributionsCompanion toCompanion(bool nullToAbsent) {
+    return PhotoContributionsCompanion(
+      id: Value(id),
+      photoId: Value(photoId),
+      petId: Value(petId),
+      visitId: visitId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(visitId),
+      vetSaid: vetSaid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(vetSaid),
+      labelQuality: Value(labelQuality),
+      status: Value(status),
+      packageId: packageId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(packageId),
+      sentAt: sentAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sentAt),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory PhotoContributionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PhotoContributionRow(
+      id: serializer.fromJson<String>(json['id']),
+      photoId: serializer.fromJson<String>(json['photoId']),
+      petId: serializer.fromJson<String>(json['petId']),
+      visitId: serializer.fromJson<String?>(json['visitId']),
+      vetSaid: serializer.fromJson<String?>(json['vetSaid']),
+      labelQuality: serializer.fromJson<String>(json['labelQuality']),
+      status: serializer.fromJson<String>(json['status']),
+      packageId: serializer.fromJson<String?>(json['packageId']),
+      sentAt: serializer.fromJson<DateTime?>(json['sentAt']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'photoId': serializer.toJson<String>(photoId),
+      'petId': serializer.toJson<String>(petId),
+      'visitId': serializer.toJson<String?>(visitId),
+      'vetSaid': serializer.toJson<String?>(vetSaid),
+      'labelQuality': serializer.toJson<String>(labelQuality),
+      'status': serializer.toJson<String>(status),
+      'packageId': serializer.toJson<String?>(packageId),
+      'sentAt': serializer.toJson<DateTime?>(sentAt),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  PhotoContributionRow copyWith({
+    String? id,
+    String? photoId,
+    String? petId,
+    Value<String?> visitId = const Value.absent(),
+    Value<String?> vetSaid = const Value.absent(),
+    String? labelQuality,
+    String? status,
+    Value<String?> packageId = const Value.absent(),
+    Value<DateTime?> sentAt = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => PhotoContributionRow(
+    id: id ?? this.id,
+    photoId: photoId ?? this.photoId,
+    petId: petId ?? this.petId,
+    visitId: visitId.present ? visitId.value : this.visitId,
+    vetSaid: vetSaid.present ? vetSaid.value : this.vetSaid,
+    labelQuality: labelQuality ?? this.labelQuality,
+    status: status ?? this.status,
+    packageId: packageId.present ? packageId.value : this.packageId,
+    sentAt: sentAt.present ? sentAt.value : this.sentAt,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  PhotoContributionRow copyWithCompanion(PhotoContributionsCompanion data) {
+    return PhotoContributionRow(
+      id: data.id.present ? data.id.value : this.id,
+      photoId: data.photoId.present ? data.photoId.value : this.photoId,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      visitId: data.visitId.present ? data.visitId.value : this.visitId,
+      vetSaid: data.vetSaid.present ? data.vetSaid.value : this.vetSaid,
+      labelQuality: data.labelQuality.present
+          ? data.labelQuality.value
+          : this.labelQuality,
+      status: data.status.present ? data.status.value : this.status,
+      packageId: data.packageId.present ? data.packageId.value : this.packageId,
+      sentAt: data.sentAt.present ? data.sentAt.value : this.sentAt,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotoContributionRow(')
+          ..write('id: $id, ')
+          ..write('photoId: $photoId, ')
+          ..write('petId: $petId, ')
+          ..write('visitId: $visitId, ')
+          ..write('vetSaid: $vetSaid, ')
+          ..write('labelQuality: $labelQuality, ')
+          ..write('status: $status, ')
+          ..write('packageId: $packageId, ')
+          ..write('sentAt: $sentAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    photoId,
+    petId,
+    visitId,
+    vetSaid,
+    labelQuality,
+    status,
+    packageId,
+    sentAt,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PhotoContributionRow &&
+          other.id == this.id &&
+          other.photoId == this.photoId &&
+          other.petId == this.petId &&
+          other.visitId == this.visitId &&
+          other.vetSaid == this.vetSaid &&
+          other.labelQuality == this.labelQuality &&
+          other.status == this.status &&
+          other.packageId == this.packageId &&
+          other.sentAt == this.sentAt &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class PhotoContributionsCompanion
+    extends UpdateCompanion<PhotoContributionRow> {
+  final Value<String> id;
+  final Value<String> photoId;
+  final Value<String> petId;
+  final Value<String?> visitId;
+  final Value<String?> vetSaid;
+  final Value<String> labelQuality;
+  final Value<String> status;
+  final Value<String?> packageId;
+  final Value<DateTime?> sentAt;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const PhotoContributionsCompanion({
+    this.id = const Value.absent(),
+    this.photoId = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.visitId = const Value.absent(),
+    this.vetSaid = const Value.absent(),
+    this.labelQuality = const Value.absent(),
+    this.status = const Value.absent(),
+    this.packageId = const Value.absent(),
+    this.sentAt = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PhotoContributionsCompanion.insert({
+    required String id,
+    required String photoId,
+    required String petId,
+    this.visitId = const Value.absent(),
+    this.vetSaid = const Value.absent(),
+    this.labelQuality = const Value.absent(),
+    this.status = const Value.absent(),
+    this.packageId = const Value.absent(),
+    this.sentAt = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       photoId = Value(photoId),
+       petId = Value(petId),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<PhotoContributionRow> custom({
+    Expression<String>? id,
+    Expression<String>? photoId,
+    Expression<String>? petId,
+    Expression<String>? visitId,
+    Expression<String>? vetSaid,
+    Expression<String>? labelQuality,
+    Expression<String>? status,
+    Expression<String>? packageId,
+    Expression<DateTime>? sentAt,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (photoId != null) 'photo_id': photoId,
+      if (petId != null) 'pet_id': petId,
+      if (visitId != null) 'visit_id': visitId,
+      if (vetSaid != null) 'vet_said': vetSaid,
+      if (labelQuality != null) 'label_quality': labelQuality,
+      if (status != null) 'status': status,
+      if (packageId != null) 'package_id': packageId,
+      if (sentAt != null) 'sent_at': sentAt,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PhotoContributionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? photoId,
+    Value<String>? petId,
+    Value<String?>? visitId,
+    Value<String?>? vetSaid,
+    Value<String>? labelQuality,
+    Value<String>? status,
+    Value<String?>? packageId,
+    Value<DateTime?>? sentAt,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return PhotoContributionsCompanion(
+      id: id ?? this.id,
+      photoId: photoId ?? this.photoId,
+      petId: petId ?? this.petId,
+      visitId: visitId ?? this.visitId,
+      vetSaid: vetSaid ?? this.vetSaid,
+      labelQuality: labelQuality ?? this.labelQuality,
+      status: status ?? this.status,
+      packageId: packageId ?? this.packageId,
+      sentAt: sentAt ?? this.sentAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (photoId.present) {
+      map['photo_id'] = Variable<String>(photoId.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (visitId.present) {
+      map['visit_id'] = Variable<String>(visitId.value);
+    }
+    if (vetSaid.present) {
+      map['vet_said'] = Variable<String>(vetSaid.value);
+    }
+    if (labelQuality.present) {
+      map['label_quality'] = Variable<String>(labelQuality.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (packageId.present) {
+      map['package_id'] = Variable<String>(packageId.value);
+    }
+    if (sentAt.present) {
+      map['sent_at'] = Variable<DateTime>(sentAt.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotoContributionsCompanion(')
+          ..write('id: $id, ')
+          ..write('photoId: $photoId, ')
+          ..write('petId: $petId, ')
+          ..write('visitId: $visitId, ')
+          ..write('vetSaid: $vetSaid, ')
+          ..write('labelQuality: $labelQuality, ')
+          ..write('status: $status, ')
+          ..write('packageId: $packageId, ')
+          ..write('sentAt: $sentAt, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7224,6 +7911,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MedicationRecordsTable medicationRecords =
       $MedicationRecordsTable(this);
   late final $PhotosTable photos = $PhotosTable(this);
+  late final $PhotoContributionsTable photoContributions =
+      $PhotoContributionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7240,6 +7929,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     clinicVisits,
     medicationRecords,
     photos,
+    photoContributions,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7319,6 +8009,27 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('photos', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'photos',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photo_contributions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photo_contributions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'clinic_visits',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('photo_contributions', kind: UpdateKind.update)],
     ),
   ]);
   @override
@@ -7515,6 +8226,30 @@ final class $$PetsTableReferences
     ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_photosRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $PhotoContributionsTable,
+    List<PhotoContributionRow>
+  >
+  _photoContributionsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.photoContributions,
+        aliasName: 'pets__id__photo_contributions__pet_id',
+      );
+
+  $$PhotoContributionsTableProcessedTableManager get photoContributionsRefs {
+    final manager = $$PhotoContributionsTableTableManager(
+      $_db,
+      $_db.photoContributions,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _photoContributionsRefsTable($_db),
+    );
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -7805,6 +8540,31 @@ class $$PetsTableFilterComposer extends Composer<_$AppDatabase, $PetsTable> {
           }) => $$PhotosTableFilterComposer(
             $db: $db,
             $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> photoContributionsRefs(
+    Expression<bool> Function($$PhotoContributionsTableFilterComposer f) f,
+  ) {
+    final $$PhotoContributionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photoContributions,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotoContributionsTableFilterComposer(
+            $db: $db,
+            $table: $db.photoContributions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8179,6 +8939,32 @@ class $$PetsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> photoContributionsRefs<T extends Object>(
+    Expression<T> Function($$PhotoContributionsTableAnnotationComposer a) f,
+  ) {
+    final $$PhotoContributionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.photoContributions,
+          getReferencedColumn: (t) => t.petId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PhotoContributionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.photoContributions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$PetsTableTableManager
@@ -8203,6 +8989,7 @@ class $$PetsTableTableManager
             bool clinicVisitsRefs,
             bool medicationRecordsRefs,
             bool photosRefs,
+            bool photoContributionsRefs,
           })
         > {
   $$PetsTableTableManager(_$AppDatabase db, $PetsTable table)
@@ -8314,6 +9101,7 @@ class $$PetsTableTableManager
                 clinicVisitsRefs = false,
                 medicationRecordsRefs = false,
                 photosRefs = false,
+                photoContributionsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -8326,6 +9114,7 @@ class $$PetsTableTableManager
                     if (clinicVisitsRefs) db.clinicVisits,
                     if (medicationRecordsRefs) db.medicationRecords,
                     if (photosRefs) db.photos,
+                    if (photoContributionsRefs) db.photoContributions,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -8473,6 +9262,25 @@ class $$PetsTableTableManager
                           referencedColumn: 'pet_id',
                           typedResults: items,
                         ),
+                      if (photoContributionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          PhotoContributionRow,
+                          $PhotoContributionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._photoContributionsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$PetsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).photoContributionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -8502,6 +9310,7 @@ typedef $$PetsTableProcessedTableManager =
         bool clinicVisitsRefs,
         bool medicationRecordsRefs,
         bool photosRefs,
+        bool photoContributionsRefs,
       })
     >;
 typedef $$ConsentRecordsTableCreateCompanionBuilder =
@@ -11397,6 +12206,30 @@ final class $$ClinicVisitsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<
+    $PhotoContributionsTable,
+    List<PhotoContributionRow>
+  >
+  _photoContributionsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.photoContributions,
+        aliasName: 'clinic_visits__id__photo_contributions__visit_id',
+      );
+
+  $$PhotoContributionsTableProcessedTableManager get photoContributionsRefs {
+    final manager = $$PhotoContributionsTableTableManager(
+      $_db,
+      $_db.photoContributions,
+    ).filter((f) => f.visitId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _photoContributionsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ClinicVisitsTableFilterComposer
@@ -11527,6 +12360,31 @@ class $$ClinicVisitsTableFilterComposer
           }) => $$PhotosTableFilterComposer(
             $db: $db,
             $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> photoContributionsRefs(
+    Expression<bool> Function($$PhotoContributionsTableFilterComposer f) f,
+  ) {
+    final $$PhotoContributionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photoContributions,
+      getReferencedColumn: (t) => t.visitId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotoContributionsTableFilterComposer(
+            $db: $db,
+            $table: $db.photoContributions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -11748,6 +12606,32 @@ class $$ClinicVisitsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> photoContributionsRefs<T extends Object>(
+    Expression<T> Function($$PhotoContributionsTableAnnotationComposer a) f,
+  ) {
+    final $$PhotoContributionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.photoContributions,
+          getReferencedColumn: (t) => t.visitId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PhotoContributionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.photoContributions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$ClinicVisitsTableTableManager
@@ -11767,6 +12651,7 @@ class $$ClinicVisitsTableTableManager
             bool petId,
             bool medicationRecordsRefs,
             bool photosRefs,
+            bool photoContributionsRefs,
           })
         > {
   $$ClinicVisitsTableTableManager(_$AppDatabase db, $ClinicVisitsTable table)
@@ -11853,12 +12738,14 @@ class $$ClinicVisitsTableTableManager
                 petId = false,
                 medicationRecordsRefs = false,
                 photosRefs = false,
+                photoContributionsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (medicationRecordsRefs) db.medicationRecords,
                     if (photosRefs) db.photos,
+                    if (photoContributionsRefs) db.photoContributions,
                   ],
                   addJoins:
                       <
@@ -11932,6 +12819,26 @@ class $$ClinicVisitsTableTableManager
                           referencedColumn: 'visit_id',
                           typedResults: items,
                         ),
+                      if (photoContributionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ClinicVisitRow,
+                          $ClinicVisitsTable,
+                          PhotoContributionRow,
+                          $PhotoContributionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ClinicVisitsTableReferences
+                              ._photoContributionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ClinicVisitsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).photoContributionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'visit_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -11956,6 +12863,7 @@ typedef $$ClinicVisitsTableProcessedTableManager =
         bool petId,
         bool medicationRecordsRefs,
         bool photosRefs,
+        bool photoContributionsRefs,
       })
     >;
 typedef $$MedicationRecordsTableCreateCompanionBuilder =
@@ -12526,6 +13434,30 @@ final class $$PhotosTableReferences
       manager.$state.copyWith(prefetchedData: [item]),
     );
   }
+
+  static MultiTypedResultKey<
+    $PhotoContributionsTable,
+    List<PhotoContributionRow>
+  >
+  _photoContributionsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.photoContributions,
+        aliasName: 'photos__id__photo_contributions__photo_id',
+      );
+
+  $$PhotoContributionsTableProcessedTableManager get photoContributionsRefs {
+    final manager = $$PhotoContributionsTableTableManager(
+      $_db,
+      $_db.photoContributions,
+    ).filter((f) => f.photoId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _photoContributionsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$PhotosTableFilterComposer
@@ -12611,6 +13543,31 @@ class $$PhotosTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> photoContributionsRefs(
+    Expression<bool> Function($$PhotoContributionsTableFilterComposer f) f,
+  ) {
+    final $$PhotoContributionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.photoContributions,
+      getReferencedColumn: (t) => t.photoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotoContributionsTableFilterComposer(
+            $db: $db,
+            $table: $db.photoContributions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -12772,6 +13729,32 @@ class $$PhotosTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> photoContributionsRefs<T extends Object>(
+    Expression<T> Function($$PhotoContributionsTableAnnotationComposer a) f,
+  ) {
+    final $$PhotoContributionsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.photoContributions,
+          getReferencedColumn: (t) => t.photoId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$PhotoContributionsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.photoContributions,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$PhotosTableTableManager
@@ -12787,7 +13770,11 @@ class $$PhotosTableTableManager
           $$PhotosTableUpdateCompanionBuilder,
           (PhotoRow, $$PhotosTableReferences),
           PhotoRow,
-          PrefetchHooks Function({bool petId, bool visitId})
+          PrefetchHooks Function({
+            bool petId,
+            bool visitId,
+            bool photoContributionsRefs,
+          })
         > {
   $$PhotosTableTableManager(_$AppDatabase db, $PhotosTable table)
     : super(
@@ -12852,58 +13839,84 @@ class $$PhotosTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({petId = false, visitId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (petId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.petId,
-                        referencedTable: $$PhotosTableReferences._petIdTable(
-                          db,
-                        ),
-                        referencedColumn: $$PhotosTableReferences
-                            ._petIdTable(db)
-                            .id,
-                      ) as T;
-                    }
-                    if (visitId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.visitId,
-                        referencedTable: $$PhotosTableReferences._visitIdTable(
-                          db,
-                        ),
-                        referencedColumn: $$PhotosTableReferences
-                            ._visitIdTable(db)
-                            .id,
-                      ) as T;
-                    }
+          prefetchHooksCallback:
+              ({
+                petId = false,
+                visitId = false,
+                photoContributionsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (photoContributionsRefs) db.photoContributions,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (petId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.petId,
+                            referencedTable: $$PhotosTableReferences
+                                ._petIdTable(db),
+                            referencedColumn: $$PhotosTableReferences
+                                ._petIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (visitId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.visitId,
+                            referencedTable: $$PhotosTableReferences
+                                ._visitIdTable(db),
+                            referencedColumn: $$PhotosTableReferences
+                                ._visitIdTable(db)
+                                .id,
+                          ) as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (photoContributionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PhotoRow,
+                          $PhotosTable,
+                          PhotoContributionRow,
+                          $PhotoContributionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PhotosTableReferences
+                              ._photoContributionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PhotosTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).photoContributionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'photo_id',
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -12920,7 +13933,630 @@ typedef $$PhotosTableProcessedTableManager =
       $$PhotosTableUpdateCompanionBuilder,
       (PhotoRow, $$PhotosTableReferences),
       PhotoRow,
-      PrefetchHooks Function({bool petId, bool visitId})
+      PrefetchHooks Function({
+        bool petId,
+        bool visitId,
+        bool photoContributionsRefs,
+      })
+    >;
+typedef $$PhotoContributionsTableCreateCompanionBuilder =
+    PhotoContributionsCompanion Function({
+      required String id,
+      required String photoId,
+      required String petId,
+      Value<String?> visitId,
+      Value<String?> vetSaid,
+      Value<String> labelQuality,
+      Value<String> status,
+      Value<String?> packageId,
+      Value<DateTime?> sentAt,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$PhotoContributionsTableUpdateCompanionBuilder =
+    PhotoContributionsCompanion Function({
+      Value<String> id,
+      Value<String> photoId,
+      Value<String> petId,
+      Value<String?> visitId,
+      Value<String?> vetSaid,
+      Value<String> labelQuality,
+      Value<String> status,
+      Value<String?> packageId,
+      Value<DateTime?> sentAt,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$PhotoContributionsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $PhotoContributionsTable,
+          PhotoContributionRow
+        > {
+  $$PhotoContributionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $PhotosTable _photoIdTable(_$AppDatabase db) =>
+      db.photos.createAlias('photo_contributions__photo_id__photos__id');
+
+  $$PhotosTableProcessedTableManager get photoId {
+    final $_column = $_itemColumn<String>('photo_id')!;
+
+    final manager = $$PhotosTableTableManager(
+      $_db,
+      $_db.photos,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_photoIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('photo_contributions__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ClinicVisitsTable _visitIdTable(_$AppDatabase db) => db.clinicVisits
+      .createAlias('photo_contributions__visit_id__clinic_visits__id');
+
+  $$ClinicVisitsTableProcessedTableManager? get visitId {
+    final $_column = $_itemColumn<String>('visit_id');
+    if ($_column == null) return null;
+    final manager = $$ClinicVisitsTableTableManager(
+      $_db,
+      $_db.clinicVisits,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_visitIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PhotoContributionsTableFilterComposer
+    extends Composer<_$AppDatabase, $PhotoContributionsTable> {
+  $$PhotoContributionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get vetSaid => $composableBuilder(
+    column: $table.vetSaid,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get labelQuality => $composableBuilder(
+    column: $table.labelQuality,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get packageId => $composableBuilder(
+    column: $table.packageId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get sentAt => $composableBuilder(
+    column: $table.sentAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PhotosTableFilterComposer get photoId {
+    final $$PhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.photoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableFilterComposer get visitId {
+    final $$ClinicVisitsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableFilterComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotoContributionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PhotoContributionsTable> {
+  $$PhotoContributionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get vetSaid => $composableBuilder(
+    column: $table.vetSaid,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get labelQuality => $composableBuilder(
+    column: $table.labelQuality,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get packageId => $composableBuilder(
+    column: $table.packageId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get sentAt => $composableBuilder(
+    column: $table.sentAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PhotosTableOrderingComposer get photoId {
+    final $$PhotosTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.photoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableOrderingComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableOrderingComposer get visitId {
+    final $$ClinicVisitsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableOrderingComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotoContributionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PhotoContributionsTable> {
+  $$PhotoContributionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get vetSaid =>
+      $composableBuilder(column: $table.vetSaid, builder: (column) => column);
+
+  GeneratedColumn<String> get labelQuality => $composableBuilder(
+    column: $table.labelQuality,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get packageId =>
+      $composableBuilder(column: $table.packageId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get sentAt =>
+      $composableBuilder(column: $table.sentAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$PhotosTableAnnotationComposer get photoId {
+    final $$PhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.photoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ClinicVisitsTableAnnotationComposer get visitId {
+    final $$ClinicVisitsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.visitId,
+      referencedTable: $db.clinicVisits,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ClinicVisitsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.clinicVisits,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PhotoContributionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PhotoContributionsTable,
+          PhotoContributionRow,
+          $$PhotoContributionsTableFilterComposer,
+          $$PhotoContributionsTableOrderingComposer,
+          $$PhotoContributionsTableAnnotationComposer,
+          $$PhotoContributionsTableCreateCompanionBuilder,
+          $$PhotoContributionsTableUpdateCompanionBuilder,
+          (PhotoContributionRow, $$PhotoContributionsTableReferences),
+          PhotoContributionRow,
+          PrefetchHooks Function({bool photoId, bool petId, bool visitId})
+        > {
+  $$PhotoContributionsTableTableManager(
+    _$AppDatabase db,
+    $PhotoContributionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PhotoContributionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PhotoContributionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PhotoContributionsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> photoId = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<String?> visitId = const Value.absent(),
+                Value<String?> vetSaid = const Value.absent(),
+                Value<String> labelQuality = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> packageId = const Value.absent(),
+                Value<DateTime?> sentAt = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PhotoContributionsCompanion(
+                id: id,
+                photoId: photoId,
+                petId: petId,
+                visitId: visitId,
+                vetSaid: vetSaid,
+                labelQuality: labelQuality,
+                status: status,
+                packageId: packageId,
+                sentAt: sentAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String photoId,
+                required String petId,
+                Value<String?> visitId = const Value.absent(),
+                Value<String?> vetSaid = const Value.absent(),
+                Value<String> labelQuality = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> packageId = const Value.absent(),
+                Value<DateTime?> sentAt = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PhotoContributionsCompanion.insert(
+                id: id,
+                photoId: photoId,
+                petId: petId,
+                visitId: visitId,
+                vetSaid: vetSaid,
+                labelQuality: labelQuality,
+                status: status,
+                packageId: packageId,
+                sentAt: sentAt,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PhotoContributionsTable, PhotoContributionRow>(
+                    table,
+                  ),
+                  $$PhotoContributionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({photoId = false, petId = false, visitId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (photoId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.photoId,
+                            referencedTable: $$PhotoContributionsTableReferences
+                                ._photoIdTable(db),
+                            referencedColumn:
+                                $$PhotoContributionsTableReferences
+                                    ._photoIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+                        if (petId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.petId,
+                            referencedTable: $$PhotoContributionsTableReferences
+                                ._petIdTable(db),
+                            referencedColumn:
+                                $$PhotoContributionsTableReferences
+                                    ._petIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+                        if (visitId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.visitId,
+                            referencedTable: $$PhotoContributionsTableReferences
+                                ._visitIdTable(db),
+                            referencedColumn:
+                                $$PhotoContributionsTableReferences
+                                    ._visitIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PhotoContributionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PhotoContributionsTable,
+      PhotoContributionRow,
+      $$PhotoContributionsTableFilterComposer,
+      $$PhotoContributionsTableOrderingComposer,
+      $$PhotoContributionsTableAnnotationComposer,
+      $$PhotoContributionsTableCreateCompanionBuilder,
+      $$PhotoContributionsTableUpdateCompanionBuilder,
+      (PhotoContributionRow, $$PhotoContributionsTableReferences),
+      PhotoContributionRow,
+      PrefetchHooks Function({bool photoId, bool petId, bool visitId})
     >;
 
 class $AppDatabaseManager {
@@ -12947,4 +14583,6 @@ class $AppDatabaseManager {
       $$MedicationRecordsTableTableManager(_db, _db.medicationRecords);
   $$PhotosTableTableManager get photos =>
       $$PhotosTableTableManager(_db, _db.photos);
+  $$PhotoContributionsTableTableManager get photoContributions =>
+      $$PhotoContributionsTableTableManager(_db, _db.photoContributions);
 }
