@@ -50,6 +50,9 @@ flutter:
     - assets/clinical/
     # Noto Sans TC (SIL OFL 1.1, see NotoSansTC-OFL.txt), embedded in visit summary PDFs.
     - assets/fonts/NotoSansTC-Regular.ttf
+    - assets/fonts/NotoSansTC-OFL.txt
+    # Licence texts of bundled native code, shown on the licence page.
+    - assets/licenses/
 
 # Encrypted local database (S8, ADR 0004): package:sqlite3 bundles a SQLCipher
 # build through Dart hooks. The app checks `PRAGMA cipher_version` on open.

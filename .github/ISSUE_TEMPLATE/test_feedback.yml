@@ -1,0 +1,38 @@
+name: 測試版回報 / Test build feedback
+description: 使用炭護測試版時遇到的問題、看不懂的地方或建議。
+title: "[測試回報] "
+labels: ["test-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        謝謝你幫忙測試炭護！這裡是公開頁面，請不要寫你或寵物的個人資料（姓名、電話、地址、病歷）。
+        如果寵物現在不舒服，請直接聯絡獸醫，不要等這裡的回覆。
+        Thanks for testing TanCare. This page is public: leave out personal details. If your pet is unwell now, contact a vet instead of waiting for a reply here.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 回報類型 / Kind
+      options:
+        - App 出錯或當掉 / A bug or crash
+        - 看不懂或不好用 / Confusing or hard to use
+        - 建議 / A suggestion
+        - 其他 / Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App 版本 / App version
+      description: 在「設定 → 關於炭護」可以看到，例如「版本 0.1.0 測試版」。
+  - type: input
+    id: phone
+    attributes:
+      label: 手機型號與 Android 版本 / Phone and Android version
+  - type: textarea
+    id: what
+    attributes:
+      label: 發生了什麼 / What happened
+      description: 你做了什麼、預期看到什麼、實際看到什麼。可以附截圖，但請先遮掉個人資料。
+    validations:
+      required: true

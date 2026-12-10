@@ -7,10 +7,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:tancare/core/app_info.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/settings_repository.dart';
+import 'package:tancare/features/alerts/alert_widgets.dart'
+    show openUrlProvider;
 import 'package:tancare/l10n/gen/app_localizations.dart';
 import 'package:tancare/widgets/confirm.dart';
+import 'package:triage_engine/triage_engine.dart' show ContentMode;
 
 /// Folder for export archives (inside the app's temporary directory, which
 /// "delete all data" also empties).
@@ -140,6 +144,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final internal = ref.watch(contentModeProvider) == ContentMode.debug;
     final reminder = ref.watch(reminderProvider).value ?? ReminderSetting.off;
     final choice = ref.watch(languageProvider).value ?? LanguageChoice.system;
     final labels = {
@@ -233,6 +238,32 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               subtitle: Text(l10n.deleteAllHelp),
               enabled: !_busy,
               onTap: _deleteAll,
+            ),
+            const Divider(),
+            _Header(l10n.aboutTitle),
+            ListTile(
+              leading: const Icon(Icons.info_outline),
+              title: Text(l10n.aboutVersion(appVersion)),
+              subtitle: Text(
+                internal ? l10n.aboutBuildInternal : l10n.aboutBuildTest,
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.feedback_outlined),
+              title: Text(l10n.feedbackTitle),
+              subtitle: Text(l10n.feedbackHelp),
+              onTap: () => ref.read(openUrlProvider)(feedbackUri),
+            ),
+            ListTile(
+              leading: const Icon(Icons.description_outlined),
+              title: Text(l10n.licensesTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: l10n.appTitle,
+                applicationVersion: appVersion,
+                applicationLegalese: l10n.licensesLegalese,
+              ),
             ),
           ],
         ),

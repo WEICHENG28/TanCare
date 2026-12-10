@@ -5,6 +5,7 @@ import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/data/triage_repository.dart';
 import 'package:tancare/features/alerts/alert_widgets.dart';
+import 'package:tancare/features/pets/pet_labels.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 import 'package:triage_engine/triage_engine.dart';
 
@@ -153,7 +154,14 @@ class _ChecklistState extends ConsumerState<_Checklist> {
                   }),
                 ),
             ] else
-              Text(l10n.redFlagUnavailable, style: textTheme.titleMedium),
+              Text(
+                // The test build ships approved content only (S6): before
+                // vet review there is no list, by design, not by error.
+                ref.watch(contentModeProvider) == ContentMode.release
+                    ? l10n.redFlagPendingReview(l10n.species(pet.species))
+                    : l10n.redFlagUnavailable,
+                style: textTheme.titleMedium,
+              ),
             const SizedBox(height: 16),
             FilledButton(
               style: FilledButton.styleFrom(

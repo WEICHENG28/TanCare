@@ -761,5 +761,29 @@
   "coatGrey": "灰色",
   "coatBlack": "黑色",
   "coatGreen": "綠色",
-  "coatBlue": "藍色"
+  "coatBlue": "藍色",
+  "aboutTitle": "關於炭護",
+  "aboutVersion": "版本 {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutBuildInternal": "內部版：含待獸醫審核的內容，只給開發與內部測試使用。",
+  "aboutBuildTest": "測試版：只使用獸醫審核通過的內容。",
+  "feedbackTitle": "回報問題或建議",
+  "feedbackHelp": "會開啟 GitHub 表單。請不要寫你或寵物的個人資料。",
+  "licensesTitle": "授權聲明",
+  "licensesLegalese": "炭護是開源軟體，程式碼以 Apache-2.0 授權。",
+  "internalBuildBanner": "內部版：含待獸醫審核的內容，請勿提供給一般飼主。",
+  "redFlagPendingReview": "紅旗快篩還在等獸醫審核，目前無法提供評估。覺得不對勁，請直接聯絡會看{species}的獸醫。",
+  "@redFlagPendingReview": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      }
+    }
+  }
 }
