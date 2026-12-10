@@ -48,7 +48,11 @@ SIGNATURES: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 def classify(text: str) -> str:
     """Identify a license from its full text."""
-    t = re.sub(r"\s+", " ", text).lower()
+    t = re.sub(r"\s+", " ", text).lower().strip()
+    # The MPL-2.0 text names the GPL, LGPL and AGPL as "Secondary Licenses",
+    # so it is recognised by its title before the copyleft signatures run.
+    if t.startswith("mozilla public license"):
+        return "MPL-2.0" if t.startswith("mozilla public license version 2.0") else "MPL"
     for license_id, phrases in SIGNATURES:
         if all(p in t for p in phrases):
             if license_id == "BSD":

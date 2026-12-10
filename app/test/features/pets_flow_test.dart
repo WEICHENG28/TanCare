@@ -206,12 +206,13 @@ void main() {
 
     await tester.tap(find.text('豆豆'));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.text('封存這個檔案'));
     await tester.tap(find.text('封存這個檔案'));
     await tester.pumpAndSettle();
     expect((await db.select(db.pets).getSingle()).archived, isTrue);
 
     final delete = find.text('刪除寵物與所有紀錄');
-    await tester.ensureVisible(delete);
+    await scrollTo(tester, delete);
 
     // Cancel at the first step.
     await tester.tap(delete);

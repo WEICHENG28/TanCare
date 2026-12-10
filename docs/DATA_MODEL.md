@@ -57,8 +57,10 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 ### Baseline（個體基準線）
 | 欄位 | 型別 | 說明 |
 | --- | --- | --- |
-| pet_id, kind | 複合鍵 | |
-| median, low, high | real | |
+| pet_id, kind, unit | 複合鍵 | 不同單位不混算（ADR 0005）；沒有單位時存空字串 |
+| status | enum | `building`、`ready` |
+| median, low, high | real? | 建立中為 null；low、high 為第 10、90 百分位 |
+| latest_sample_at | datetime? | 用到的最新資料時間，判斷基準線是否過舊 |
 | window_days, sample_count | int | |
 | computed_at | datetime | |
 | algorithm_version | text | |
@@ -68,6 +70,7 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 | --- | --- | --- |
 | id, pet_id | uuid | |
 | rule_id, rule_version | text | S7 |
+| engine_version | text | 評估這條規則的引擎版本（S7） |
 | level | enum | `emergency`、`urgent`、`monitor` |
 | triggered_at | datetime | |
 | acknowledged_at | datetime? | |

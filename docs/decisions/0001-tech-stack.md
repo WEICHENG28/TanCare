@@ -47,7 +47,11 @@ Flutter 3.50 的 Android 範本要求：AGP 9.3.1、Gradle 9.5.0、Kotlin 2.4.20
 | uuid | 4.7.0 | MIT | UUID v7 主鍵 |
 | archive | 4.7.1 | MIT | 匯出 zip（F0.8 AC1） |
 | share_plus | 13.3.1 | BSD-3-Clause | 把匯出檔交給系統分享 |
-| triage_engine | path | Apache-2.0（本 repo） | 生命階段與分級邏輯 |
+| flutter_local_notifications | 23.0.4 | BSD-3-Clause | 每日打卡提醒（M0.5，ADR 0005）；Linux 桌面版會帶入 MPL-2.0 的 `dbus`（見 ADR 0005） |
+| timezone | 0.11.2 | BSD-2-Clause | 依裝置時區排定每日提醒 |
+| flutter_timezone | 5.1.1 | Apache-2.0 | 取得裝置時區名稱 |
+| url_launcher | 6.3.3 | BSD-3-Clause | 立即就醫畫面開啟地圖搜尋醫院（S5） |
+| triage_engine | path | Apache-2.0（本 repo） | 生命階段、基準線、異常規則與分級邏輯 |
 | drift_dev、build_runner | 2.36.0、2.17.1（dev） | MIT、BSD-3-Clause | 產生 drift 程式碼與 schema 快照 |
 
 ### triage_engine 相依套件（`packages/triage_engine/pubspec.lock` 為準，M0.3 加入）
@@ -58,7 +62,7 @@ Flutter 3.50 的 Android 範本要求：AGP 9.3.1、Gradle 9.5.0、Kotlin 2.4.20
 | test | 1.34.0（dev） | BSD-3-Clause | 純 Dart 測試與覆蓋率（`--coverage-path`） |
 | very_good_analysis | 11.1.0（dev） | MIT | 同 App |
 
-ARCHITECTURE 中的其他套件（fl_chart、pdf、url_launcher）會在第一個用到它們的里程碑加入，加入時把版本補進本表。這樣做是為了遵守「一次只做一個里程碑」，不先引入還沒用到的相依套件。
+ARCHITECTURE 中的其他套件（fl_chart、pdf）會在第一個用到它們的里程碑加入，加入時把版本補進本表。這樣做是為了遵守「一次只做一個里程碑」，不先引入還沒用到的相依套件。
 
 ### Python 工具（`uv.lock` 為準）
 

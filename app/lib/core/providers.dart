@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show StreamProviderFamily;
+import 'package:flutter_riverpod/misc.dart'
+    show FutureProviderFamily, StreamProviderFamily;
+import 'package:tancare/core/reminders.dart';
+import 'package:tancare/data/checkin_repository.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/export_service.dart';
 import 'package:tancare/data/pet_repository.dart';
@@ -92,3 +95,63 @@ final lifeStageTableProvider = FutureProvider<LifeStageTable?>((ref) async {
     return null;
   }
 });
+
+/// Check-ins, baselines and alerts.
+final checkInRepositoryProvider = Provider<CheckInRepository>(
+  (ref) => CheckInRepository(
+    ref.watch(databaseProvider),
+    ref.watch(idClockProvider),
+  ),
+);
+
+/// The newest check-ins of one pet.
+final StreamProviderFamily<List<CheckIn>, String> recentCheckInsProvider =
+    StreamProvider.family<List<CheckIn>, String>(
+      (ref, petId) => ref.watch(checkInRepositoryProvider).watchRecent(petId),
+    );
+
+/// Stored baselines of one pet.
+final StreamProviderFamily<List<BaselineRow>, String> baselinesProvider =
+    StreamProvider.family<List<BaselineRow>, String>(
+      (ref, petId) =>
+          ref.watch(checkInRepositoryProvider).watchBaselines(petId),
+    );
+
+/// Unacknowledged alerts of one pet.
+final StreamProviderFamily<List<AlertRow>, String> openAlertsProvider =
+    StreamProvider.family<List<AlertRow>, String>(
+      (ref, petId) =>
+          ref.watch(checkInRepositoryProvider).watchOpenAlerts(petId),
+    );
+
+/// One alert by ID.
+final StreamProviderFamily<AlertRow?, String> alertProvider =
+    StreamProvider.family<AlertRow?, String>(
+      (ref, id) => ref.watch(checkInRepositoryProvider).watchAlert(id),
+    );
+
+/// Bundled clinical rules of one file, e.g. `rabbit.anomaly`. `null` when
+/// the file does not exist or cannot be read: the app then says automatic
+/// alerts are unavailable (S3).
+final FutureProviderFamily<RuleSet?, String> ruleSetProvider =
+    FutureProvider.family<RuleSet?, String>((ref, fileId) async {
+      final mode = ref.watch(contentModeProvider);
+      try {
+        final text = await rootBundle.loadString(
+          'assets/clinical/$fileId.json',
+        );
+        return RuleSet.fromJson(jsonDecode(text), mode: mode);
+      } on Object {
+        return null;
+      }
+    });
+
+/// The check-in reminder setting.
+final reminderProvider = StreamProvider<ReminderSetting>(
+  (ref) => ref.watch(settingsRepositoryProvider).watchReminder(),
+);
+
+/// The device reminder scheduler. Overridden in tests.
+final reminderSchedulerProvider = Provider<ReminderScheduler>(
+  (ref) => LocalNotificationScheduler(),
+);

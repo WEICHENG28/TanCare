@@ -93,7 +93,13 @@ class _PetTile extends StatelessWidget {
         leading: const Icon(Icons.pets),
         title: Text(pet.name),
         subtitle: Text(detail),
-        trailing: const Icon(Icons.chevron_right),
+        trailing: pet.archived
+            ? const Icon(Icons.chevron_right)
+            : IconButton(
+                icon: const Icon(Icons.edit_note),
+                tooltip: l10n.checkInTitle(pet.name),
+                onPressed: () => context.go('/pets/${pet.id}/checkin'),
+              ),
         onTap: () => context.go('/pets/${pet.id}'),
       ),
     );

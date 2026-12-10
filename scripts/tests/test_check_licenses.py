@@ -20,12 +20,23 @@ APACHE = "Apache License\n   Version 2.0, January 2004"
         ("GNU GENERAL PUBLIC LICENSE Version 3", "GPL"),
         ("GNU LESSER GENERAL PUBLIC LICENSE", "LGPL"),
         ("GNU AFFERO GENERAL PUBLIC LICENSE", "AGPL"),
-        ("Mozilla Public License Version 2.0", "MPL"),
+        ("Mozilla Public License Version 2.0", "MPL-2.0"),
         ("All rights reserved.", "UNKNOWN"),
     ],
 )
 def test_classify(text: str, expected: str) -> None:
     assert cl.classify(text) == expected
+
+
+def test_mpl2_is_not_mistaken_for_agpl() -> None:
+    mpl = (
+        "Mozilla Public License Version 2.0\n==================================\n"
+        '1.13. "Secondary License" means either the GNU General Public License, '
+        "Version 2.0, the GNU Lesser General Public License, Version 2.1, the GNU "
+        "Affero General Public License, Version 3.0, or any later versions."
+    )
+    assert cl.classify(mpl) == "MPL-2.0"
+    assert cl.classify("Mozilla Public License, version 1.1") == "MPL"
 
 
 def test_copyleft_wins_over_permissive_text() -> None:

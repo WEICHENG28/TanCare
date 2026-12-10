@@ -69,6 +69,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     await ref.read(databaseProvider).deleteEverything();
+    try {
+      await ref.read(reminderSchedulerProvider).cancel();
+    } on Object {
+      // The setting is gone either way; a stale reminder only says "check in".
+    }
     final dir = await ref.read(exportDirProvider.future);
     for (final entry in dir.listSync()) {
       entry.deleteSync(recursive: true);
@@ -77,10 +82,65 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     if (mounted) context.go('/');
   }
 
+  Future<void> _setReminder(ReminderSetting setting) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final scheduler = ref.read(reminderSchedulerProvider);
+    var next = setting;
+    try {
+      if (setting.enabled) {
+        if (!await scheduler.requestPermission()) {
+          messenger.showSnackBar(
+            SnackBar(content: Text(l10n.reminderPermissionDenied)),
+          );
+          next = ReminderSetting(
+            enabled: false,
+            hour: setting.hour,
+            minute: setting.minute,
+          );
+        } else {
+          await scheduler.scheduleDaily(
+            hour: setting.hour,
+            minute: setting.minute,
+            title: l10n.reminderNotificationTitle,
+            body: l10n.reminderNotificationBody,
+          );
+        }
+      }
+      if (!next.enabled) await scheduler.cancel();
+    } on Object {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.reminderPermissionDenied)),
+      );
+      next = ReminderSetting(
+        enabled: false,
+        hour: setting.hour,
+        minute: setting.minute,
+      );
+    }
+    await ref.read(settingsRepositoryProvider).setReminder(next);
+  }
+
+  Future<void> _pickReminderTime(ReminderSetting current) async {
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
+    );
+    if (time == null || !mounted) return;
+    await _setReminder(
+      ReminderSetting(
+        enabled: current.enabled,
+        hour: time.hour,
+        minute: time.minute,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final reminder = ref.watch(reminderProvider).value ?? ReminderSetting.off;
     final choice = ref.watch(languageProvider).value ?? LanguageChoice.system;
     final labels = {
       LanguageChoice.system: l10n.languageSystem,
@@ -117,6 +177,31 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               leading: const Icon(Icons.format_size),
               title: Text(l10n.textSizeTitle),
               subtitle: Text(l10n.textSizeFollowsSystem),
+            ),
+            const Divider(),
+            _Header(l10n.reminderTitle),
+            SwitchListTile(
+              secondary: const Icon(Icons.notifications_outlined),
+              title: Text(l10n.reminderTitle),
+              subtitle: Text(l10n.reminderHelp),
+              value: reminder.enabled,
+              onChanged: (on) => _setReminder(
+                ReminderSetting(
+                  enabled: on,
+                  hour: reminder.hour,
+                  minute: reminder.minute,
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.schedule),
+              title: Text(l10n.reminderTime),
+              subtitle: Text(
+                MaterialLocalizations.of(context).formatTimeOfDay(
+                  TimeOfDay(hour: reminder.hour, minute: reminder.minute),
+                ),
+              ),
+              onTap: () => _pickReminderTime(reminder),
             ),
             const Divider(),
             _Header(l10n.privacyTitle),

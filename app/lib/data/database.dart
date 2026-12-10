@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:tancare/data/database.steps.dart';
 
 part 'database.g.dart';
 
@@ -110,20 +111,194 @@ class AppSettings extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
+/// One check-in (DATA_MODEL `CheckIn`, F0.2). Its values are
+/// [Observations] rows.
+@DataClassName('CheckInRow')
+class CheckIns extends Table {
+  /// UUID v7.
+  TextColumn get id => text()();
+
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// When the owner observed it (UTC).
+  DateTimeColumn get observedAt => dateTime()();
+
+  /// Entered later for a past time (F0.2 AC3). Never raises alerts (W4).
+  BoolColumn get isBackfilled => boolean().withDefault(const Constant(false))();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Last update time (UTC).
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// One recorded value (DATA_MODEL `Observation`).
+@DataClassName('ObservationRow')
+class Observations extends Table {
+  /// UUID v7.
+  TextColumn get id => text()();
+
+  /// The check-in it belongs to.
+  TextColumn get checkinId =>
+      text().references(CheckIns, #id, onDelete: KeyAction.cascade)();
+
+  /// The pet (denormalised for queries).
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// `food_intake`, `feces_count`, `feces_form`, `activity`, `weight_g`, ...
+  TextColumn get kind => text()();
+
+  /// Numeric value, in [unit].
+  RealColumn get valueNum => real().nullable()();
+
+  /// Reference-picture code, e.g. `rabbit_feces.small_dry`.
+  TextColumn get valueCode => text().nullable()();
+
+  /// `scale3` (0 none, 1 less than usual, 2 usual), `yes_no` or `g`.
+  TextColumn get unit => text().nullable()();
+
+  /// Photo (later milestones).
+  TextColumn get photoId => text().nullable()();
+
+  /// Free text.
+  TextColumn get note => text().nullable()();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Last update time (UTC).
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// A pet's usual range for one metric (DATA_MODEL `Baseline`), recomputed
+/// after every check-in.
+@DataClassName('BaselineRow')
+class Baselines extends Table {
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// Metric code.
+  TextColumn get kind => text()();
+
+  /// Unit or scale; empty when none. Part of the key because values in
+  /// different units are never mixed.
+  TextColumn get unit => text().withDefault(const Constant(''))();
+
+  /// `building` or `ready`.
+  TextColumn get status => text()();
+
+  /// Median of the daily values; null while building.
+  RealColumn get median => real().nullable()();
+
+  /// Low end of the usual range; null while building.
+  RealColumn get low => real().nullable()();
+
+  /// High end of the usual range; null while building.
+  RealColumn get high => real().nullable()();
+
+  /// Window length in days.
+  IntColumn get windowDays => integer()();
+
+  /// Days with data in the window.
+  IntColumn get sampleCount => integer()();
+
+  /// Newest data point used (UTC).
+  DateTimeColumn get latestSampleAt => dateTime().nullable()();
+
+  /// When it was computed (UTC).
+  DateTimeColumn get computedAt => dateTime()();
+
+  /// Baseline algorithm version.
+  TextColumn get algorithmVersion => text()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {petId, kind, unit};
+}
+
+/// An anomaly alert (DATA_MODEL `Alert`, F0.3 AC3).
+@DataClassName('AlertRow')
+class Alerts extends Table {
+  /// UUID v7.
+  TextColumn get id => text()();
+
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// Rule ID (S7).
+  TextColumn get ruleId => text()();
+
+  /// Rule version (S7).
+  TextColumn get ruleVersion => text()();
+
+  /// Engine version that evaluated the rule (S7).
+  TextColumn get engineVersion => text()();
+
+  /// `emergency`, `urgent` or `monitor`.
+  TextColumn get level => text()();
+
+  /// When it was raised (UTC).
+  DateTimeColumn get triggeredAt => dateTime()();
+
+  /// When the owner acknowledged it (UTC).
+  DateTimeColumn get acknowledgedAt => dateTime().nullable()();
+
+  /// Triage session started from it (M0.6).
+  TextColumn get triageSessionId => text().nullable()();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Last update time (UTC).
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 /// The app's local database (drift + SQLCipher, DATA_MODEL).
 ///
 /// Later milestones add tables; every schema change bumps [schemaVersion],
 /// adds a migration step and a migration test (DATA_MODEL).
-@DriftDatabase(tables: [Pets, ConsentRecords, AppSettings])
+@DriftDatabase(
+  tables: [
+    Pets,
+    ConsentRecords,
+    AppSettings,
+    CheckIns,
+    Observations,
+    Baselines,
+    Alerts,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   /// Opens the database on the query executor [e].
   new(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        await m.createTable(schema.checkIns);
+        await m.createTable(schema.observations);
+        await m.createTable(schema.baselines);
+        await m.createTable(schema.alerts);
+      },
+    ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

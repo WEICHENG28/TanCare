@@ -1,0 +1,49 @@
+{
+  "file_id": "fixture.anomaly.vignettes",
+  "rules_file": "fixture.anomaly",
+  "description": "Runner self-test only.",
+  "cases": [
+    {
+      "id": "zero_today",
+      "description": "Only a zero in the last 12 hours",
+      "now": "2026-12-31T20:00",
+      "observations": [
+        {
+          "metric": "food_intake",
+          "value": 2,
+          "unit": "scale3",
+          "at": "2026-12-30T09:00"
+        },
+        {
+          "metric": "food_intake",
+          "value": 0,
+          "unit": "scale3",
+          "at": "2026-12-31T19:00"
+        }
+      ],
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "an.rabbit.fixture_zero"
+        ]
+      }
+    },
+    {
+      "id": "ate_today",
+      "description": "Ate in the last 12 hours",
+      "now": "2026-12-31T20:00",
+      "observations": [
+        {
+          "metric": "food_intake",
+          "value": 2,
+          "unit": "scale3",
+          "at": "2026-12-31T19:00"
+        }
+      ],
+      "expect": {
+        "level": "none",
+        "triggered": []
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart' show immutable;
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_repository.dart';
 
@@ -46,6 +47,53 @@ enum ConsentPurpose {
 /// that text changes so older consents can be told apart.
 const String privacyPolicyVersion = '0.1.0-draft';
 
+/// Daily check-in reminder (F0.2 AC4). Off until the owner turns it on.
+@immutable
+class ReminderSetting {
+  /// Creates a setting.
+  const new({required this.enabled, required this.hour, required this.minute});
+
+  /// Parses [code]; anything malformed is [off].
+  factory parse(String? code) {
+    final match = RegExp(r'^(on|off) ([01]\d|2[0-3]):([0-5]\d)$')
+        .firstMatch(code ?? '');
+    if (match == null) return off;
+    return ReminderSetting(
+      enabled: match[1] == 'on',
+      hour: int.parse(match[2]!),
+      minute: int.parse(match[3]!),
+    );
+  }
+
+  /// Off, at 20:00 when turned on.
+  static const ReminderSetting off = ReminderSetting(
+    enabled: false,
+    hour: 20,
+    minute: 0,
+  );
+
+  /// Whether the reminder is on.
+  final bool enabled;
+
+  /// Local hour, 0–23.
+  final int hour;
+
+  /// Local minute, 0–59.
+  final int minute;
+
+  /// Stored form, e.g. `on 20:00`.
+  String get code =>
+      '${enabled ? 'on' : 'off'} '
+      '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+
+  @override
+  bool operator ==(Object other) =>
+      other is ReminderSetting && other.code == code;
+
+  @override
+  int get hashCode => code.hashCode;
+}
+
 /// Reads and writes settings and consent records (F0.8).
 class SettingsRepository {
   /// Creates the repository.
@@ -76,6 +124,37 @@ class SettingsRepository {
           AppSettingsCompanion.insert(
             key: _languageKey,
             value: choice.code,
+            updatedAt: _clock.now(),
+          ),
+        );
+  }
+
+  static const _reminderKey = 'checkin_reminder';
+
+  /// The check-in reminder setting.
+  Stream<ReminderSetting> watchReminder() {
+    final query = _db.select(_db.appSettings)
+      ..where((t) => t.key.equals(_reminderKey));
+    return query.watchSingleOrNull().map(
+      (row) => ReminderSetting.parse(row?.value),
+    );
+  }
+
+  /// The check-in reminder setting, read once.
+  Future<ReminderSetting> reminder() async {
+    final query = _db.select(_db.appSettings)
+      ..where((t) => t.key.equals(_reminderKey));
+    return ReminderSetting.parse((await query.getSingleOrNull())?.value);
+  }
+
+  /// Stores the check-in reminder setting.
+  Future<void> setReminder(ReminderSetting setting) async {
+    await _db
+        .into(_db.appSettings)
+        .insertOnConflictUpdate(
+          AppSettingsCompanion.insert(
+            key: _reminderKey,
+            value: setting.code,
             updatedAt: _clock.now(),
           ),
         );

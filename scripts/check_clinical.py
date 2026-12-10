@@ -127,11 +127,22 @@ def check_vignettes(
         if case["id"] in case_ids:
             report.problems.append(f"{name}: duplicate case id {case['id']}")
         case_ids.add(case["id"])
-        for rid in [*case["answers"], *case["expect"]["triggered"]]:
+        answers: dict[str, bool] = case.get("answers", {})
+        kind = rule_files[target]["kind"]
+        if (kind == "red_flags") != ("answers" in case):
+            report.problems.append(
+                f"{name}: {case['id']} must use "
+                + ("answers" if kind == "red_flags" else "now and observations")
+            )
+        for rid in [*answers, *case["expect"]["triggered"]]:
             if rid not in known:
                 report.problems.append(f"{name}: {case['id']} names unknown rule {rid}")
-        coverage.triggered |= set(case["expect"]["triggered"])
-        coverage.answered_no |= {rid for rid, yes in case["answers"].items() if not yes}
+        triggered = set(case["expect"]["triggered"])
+        coverage.triggered |= triggered
+        if kind == "red_flags":
+            coverage.answered_no |= {rid for rid, yes in answers.items() if not yes}
+        else:
+            coverage.answered_no |= known - triggered
     return target, coverage
 
 
