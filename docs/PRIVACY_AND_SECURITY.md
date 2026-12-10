@@ -22,7 +22,7 @@
 ## 3. 技術措施
 
 - 資料庫：SQLCipher 整庫加密；金鑰由 `flutter_secure_storage` 產生並保存。
-- 照片：存在加密資料庫內（SQLCipher BLOB，ADR 0007）；存入前就移除全部 EXIF（含 GPS），所以匯出或分享的也是乾淨的照片。
+- 照片：存在加密資料庫內（SQLCipher BLOB，ADR 0007）；存入前就移除全部 EXIF（含 GPS），所以匯出或分享的也是乾淨的照片。化身「從照片取色」用的照片只在記憶體中讀取顏色，不存檔。
 - 去識別（上傳前）：移除 EXIF 與 GPS、模糊照片中的人臉與文字、移除自由文字中的電話與地址（正則加人工抽查）。
 - 傳輸：TLS 1.2 以上；Phase 2 後端採最小權限、存取紀錄、靜態加密。
 - 秘密資訊：不進 Git；CI 用 GitHub Secrets；gitleaks 掃描。

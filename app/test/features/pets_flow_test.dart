@@ -62,11 +62,12 @@ void main() {
     expect(find.text('小型'), findsOneWidget);
     expect(find.text('垂耳'), findsOneWidget);
     expect(find.text('母'), findsOneWidget);
-    expect(find.text('牙齒過長'), findsOneWidget);
     // Thresholds are still null in the draft table → not determined, and
     // debug builds tag draft content (F0.1 AC3).
     expect(find.text('尚未判定'), findsOneWidget);
     expect(find.text('待獸醫審核'), findsOneWidget);
+    await scrollTo(tester, find.text('牙齒過長'));
+    expect(find.text('牙齒過長'), findsOneWidget);
 
     final saved = await db.select(db.pets).getSingle();
     expect(saved.birthDateEstimated, isTrue);

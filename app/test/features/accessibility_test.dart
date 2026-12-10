@@ -24,6 +24,7 @@ void main() {
   final sessions = <String, String>{};
   late String visitId;
   late String photoId;
+  late String calmPetId;
 
   setUp(() async {
     db = memoryDatabase();
@@ -138,6 +139,14 @@ void main() {
     );
     photoId = (await db.select(db.photos).getSingle()).id;
     await SettingsRepository(db, clock).setClinicCounty('taipei');
+    // A pet with nothing recorded, so its avatar is drawn, with patches.
+    calmPetId = await PetRepository(db, clock).create(
+      const PetDraft(
+        name: '另一隻名字也很長很長的天竺鼠',
+        species: Species.guineaPig,
+        coatColors: ['#EFE0C2', '#D98C4A'],
+      ),
+    );
   });
 
   final routes = {
@@ -155,6 +164,9 @@ void main() {
     'visit record': (String id) => '/pets/$id/visits/$visitId',
     'photo': (String id) => '/pets/$id/photos/$photoId',
     'visit summary': (String id) => '/pets/$id/summary',
+    'avatar, see a vet now': (String id) => '/pets/$id/avatar',
+    'avatar, nothing to watch': (String id) => '/pets/$calmPetId/avatar',
+    'calm pet profile': (String id) => '/pets/$calmPetId',
     'clinics': (String id) => '/clinics',
     'clinics for a rabbit': (String id) => '/clinics?species=rabbit',
     'new pet form': (String id) => '/pets/new',
