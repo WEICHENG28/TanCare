@@ -41,6 +41,8 @@ export 'src/engine.dart'
         TriageResult,
         engineVersion,
         guardedTriage,
+        provisionalFollowUp,
+        screenRedFlagChecklist,
         screenRedFlags;
 export 'src/level.dart' show TriageLevel;
 export 'src/life_stage.dart'

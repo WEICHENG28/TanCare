@@ -4366,6 +4366,911 @@ class AlertsCompanion extends UpdateCompanion<AlertRow> {
   }
 }
 
+class $TriageSessionsTable extends TriageSessions
+    with TableInfo<$TriageSessionsTable, TriageSessionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TriageSessionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _workflowVersionMeta = const VerificationMeta(
+    'workflowVersion',
+  );
+  @override
+  late final GeneratedColumn<String> workflowVersion = GeneratedColumn<String>(
+    'workflow_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _engineVersionMeta = const VerificationMeta(
+    'engineVersion',
+  );
+  @override
+  late final GeneratedColumn<String> engineVersion = GeneratedColumn<String>(
+    'engine_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entryMeta = const VerificationMeta('entry');
+  @override
+  late final GeneratedColumn<String> entry = GeneratedColumn<String>(
+    'entry',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _stepsMeta = const VerificationMeta('steps');
+  @override
+  late final GeneratedColumn<String> steps = GeneratedColumn<String>(
+    'steps',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _resultLevelMeta = const VerificationMeta(
+    'resultLevel',
+  );
+  @override
+  late final GeneratedColumn<String> resultLevel = GeneratedColumn<String>(
+    'result_level',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _candidatesMeta = const VerificationMeta(
+    'candidates',
+  );
+  @override
+  late final GeneratedColumn<String> candidates = GeneratedColumn<String>(
+    'candidates',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _ruleRefsMeta = const VerificationMeta(
+    'ruleRefs',
+  );
+  @override
+  late final GeneratedColumn<String> ruleRefs = GeneratedColumn<String>(
+    'rule_refs',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _moduleRefsMeta = const VerificationMeta(
+    'moduleRefs',
+  );
+  @override
+  late final GeneratedColumn<String> moduleRefs = GeneratedColumn<String>(
+    'module_refs',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _followUpAtMeta = const VerificationMeta(
+    'followUpAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> followUpAt = GeneratedColumn<DateTime>(
+    'follow_up_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _followUpProvisionalMeta =
+      const VerificationMeta('followUpProvisional');
+  @override
+  late final GeneratedColumn<bool> followUpProvisional = GeneratedColumn<bool>(
+    'follow_up_provisional',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("follow_up_provisional" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _outcomeMeta = const VerificationMeta(
+    'outcome',
+  );
+  @override
+  late final GeneratedColumn<String> outcome = GeneratedColumn<String>(
+    'outcome',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    petId,
+    workflowVersion,
+    engineVersion,
+    entry,
+    steps,
+    resultLevel,
+    candidates,
+    ruleRefs,
+    moduleRefs,
+    followUpAt,
+    followUpProvisional,
+    outcome,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'triage_sessions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TriageSessionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('workflow_version')) {
+      context.handle(
+        _workflowVersionMeta,
+        workflowVersion.isAcceptableOrUnknown(
+          data['workflow_version']!,
+          _workflowVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workflowVersionMeta);
+    }
+    if (data.containsKey('engine_version')) {
+      context.handle(
+        _engineVersionMeta,
+        engineVersion.isAcceptableOrUnknown(
+          data['engine_version']!,
+          _engineVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_engineVersionMeta);
+    }
+    if (data.containsKey('entry')) {
+      context.handle(
+        _entryMeta,
+        entry.isAcceptableOrUnknown(data['entry']!, _entryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entryMeta);
+    }
+    if (data.containsKey('steps')) {
+      context.handle(
+        _stepsMeta,
+        steps.isAcceptableOrUnknown(data['steps']!, _stepsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stepsMeta);
+    }
+    if (data.containsKey('result_level')) {
+      context.handle(
+        _resultLevelMeta,
+        resultLevel.isAcceptableOrUnknown(
+          data['result_level']!,
+          _resultLevelMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_resultLevelMeta);
+    }
+    if (data.containsKey('candidates')) {
+      context.handle(
+        _candidatesMeta,
+        candidates.isAcceptableOrUnknown(data['candidates']!, _candidatesMeta),
+      );
+    }
+    if (data.containsKey('rule_refs')) {
+      context.handle(
+        _ruleRefsMeta,
+        ruleRefs.isAcceptableOrUnknown(data['rule_refs']!, _ruleRefsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ruleRefsMeta);
+    }
+    if (data.containsKey('module_refs')) {
+      context.handle(
+        _moduleRefsMeta,
+        moduleRefs.isAcceptableOrUnknown(data['module_refs']!, _moduleRefsMeta),
+      );
+    }
+    if (data.containsKey('follow_up_at')) {
+      context.handle(
+        _followUpAtMeta,
+        followUpAt.isAcceptableOrUnknown(
+          data['follow_up_at']!,
+          _followUpAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('follow_up_provisional')) {
+      context.handle(
+        _followUpProvisionalMeta,
+        followUpProvisional.isAcceptableOrUnknown(
+          data['follow_up_provisional']!,
+          _followUpProvisionalMeta,
+        ),
+      );
+    }
+    if (data.containsKey('outcome')) {
+      context.handle(
+        _outcomeMeta,
+        outcome.isAcceptableOrUnknown(data['outcome']!, _outcomeMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TriageSessionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TriageSessionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      workflowVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workflow_version'],
+      )!,
+      engineVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}engine_version'],
+      )!,
+      entry: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entry'],
+      )!,
+      steps: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}steps'],
+      )!,
+      resultLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}result_level'],
+      )!,
+      candidates: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}candidates'],
+      )!,
+      ruleRefs: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rule_refs'],
+      )!,
+      moduleRefs: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}module_refs'],
+      )!,
+      followUpAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}follow_up_at'],
+      ),
+      followUpProvisional: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}follow_up_provisional'],
+      )!,
+      outcome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outcome'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $TriageSessionsTable createAlias(String alias) {
+    return $TriageSessionsTable(attachedDatabase, alias);
+  }
+}
+
+class TriageSessionRow extends DataClass
+    implements Insertable<TriageSessionRow> {
+  /// UUID v7.
+  final String id;
+
+  /// The pet.
+  final String petId;
+
+  /// Workflow name and version, e.g. `w1.red_flags@0.1.0`.
+  final String workflowVersion;
+
+  /// Engine version (S7).
+  final String engineVersion;
+
+  /// `red_flag`, `alert`, `manual` or `follow_up`.
+  final String entry;
+
+  /// JSON: each step's inputs and outputs (answers, reasons).
+  final String steps;
+
+  /// `emergency`, `urgent`, `unable` or `monitor`.
+  final String resultLevel;
+
+  /// JSON list of candidates; empty until validated modules exist (S4).
+  final String candidates;
+
+  /// JSON list of `{id, version}` for every rule consulted (S7).
+  final String ruleRefs;
+
+  /// JSON list of `{id, version}` for every module consulted (S7).
+  final String moduleRefs;
+
+  /// When to check again (UTC). Required for `monitor`.
+  final DateTime? followUpAt;
+
+  /// Whether [followUpAt] is provisional (interval not yet reviewed).
+  final bool followUpProvisional;
+
+  /// JSON outcome reported later, e.g. `{"follow_up": "improved"}`.
+  final String? outcome;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+
+  /// Last update time (UTC).
+  final DateTime updatedAt;
+  const TriageSessionRow({
+    required this.id,
+    required this.petId,
+    required this.workflowVersion,
+    required this.engineVersion,
+    required this.entry,
+    required this.steps,
+    required this.resultLevel,
+    required this.candidates,
+    required this.ruleRefs,
+    required this.moduleRefs,
+    this.followUpAt,
+    required this.followUpProvisional,
+    this.outcome,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pet_id'] = Variable<String>(petId);
+    map['workflow_version'] = Variable<String>(workflowVersion);
+    map['engine_version'] = Variable<String>(engineVersion);
+    map['entry'] = Variable<String>(entry);
+    map['steps'] = Variable<String>(steps);
+    map['result_level'] = Variable<String>(resultLevel);
+    map['candidates'] = Variable<String>(candidates);
+    map['rule_refs'] = Variable<String>(ruleRefs);
+    map['module_refs'] = Variable<String>(moduleRefs);
+    if (!nullToAbsent || followUpAt != null) {
+      map['follow_up_at'] = Variable<DateTime>(followUpAt);
+    }
+    map['follow_up_provisional'] = Variable<bool>(followUpProvisional);
+    if (!nullToAbsent || outcome != null) {
+      map['outcome'] = Variable<String>(outcome);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  TriageSessionsCompanion toCompanion(bool nullToAbsent) {
+    return TriageSessionsCompanion(
+      id: Value(id),
+      petId: Value(petId),
+      workflowVersion: Value(workflowVersion),
+      engineVersion: Value(engineVersion),
+      entry: Value(entry),
+      steps: Value(steps),
+      resultLevel: Value(resultLevel),
+      candidates: Value(candidates),
+      ruleRefs: Value(ruleRefs),
+      moduleRefs: Value(moduleRefs),
+      followUpAt: followUpAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(followUpAt),
+      followUpProvisional: Value(followUpProvisional),
+      outcome: outcome == null && nullToAbsent
+          ? const Value.absent()
+          : Value(outcome),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory TriageSessionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TriageSessionRow(
+      id: serializer.fromJson<String>(json['id']),
+      petId: serializer.fromJson<String>(json['petId']),
+      workflowVersion: serializer.fromJson<String>(json['workflowVersion']),
+      engineVersion: serializer.fromJson<String>(json['engineVersion']),
+      entry: serializer.fromJson<String>(json['entry']),
+      steps: serializer.fromJson<String>(json['steps']),
+      resultLevel: serializer.fromJson<String>(json['resultLevel']),
+      candidates: serializer.fromJson<String>(json['candidates']),
+      ruleRefs: serializer.fromJson<String>(json['ruleRefs']),
+      moduleRefs: serializer.fromJson<String>(json['moduleRefs']),
+      followUpAt: serializer.fromJson<DateTime?>(json['followUpAt']),
+      followUpProvisional: serializer.fromJson<bool>(
+        json['followUpProvisional'],
+      ),
+      outcome: serializer.fromJson<String?>(json['outcome']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'petId': serializer.toJson<String>(petId),
+      'workflowVersion': serializer.toJson<String>(workflowVersion),
+      'engineVersion': serializer.toJson<String>(engineVersion),
+      'entry': serializer.toJson<String>(entry),
+      'steps': serializer.toJson<String>(steps),
+      'resultLevel': serializer.toJson<String>(resultLevel),
+      'candidates': serializer.toJson<String>(candidates),
+      'ruleRefs': serializer.toJson<String>(ruleRefs),
+      'moduleRefs': serializer.toJson<String>(moduleRefs),
+      'followUpAt': serializer.toJson<DateTime?>(followUpAt),
+      'followUpProvisional': serializer.toJson<bool>(followUpProvisional),
+      'outcome': serializer.toJson<String?>(outcome),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  TriageSessionRow copyWith({
+    String? id,
+    String? petId,
+    String? workflowVersion,
+    String? engineVersion,
+    String? entry,
+    String? steps,
+    String? resultLevel,
+    String? candidates,
+    String? ruleRefs,
+    String? moduleRefs,
+    Value<DateTime?> followUpAt = const Value.absent(),
+    bool? followUpProvisional,
+    Value<String?> outcome = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => TriageSessionRow(
+    id: id ?? this.id,
+    petId: petId ?? this.petId,
+    workflowVersion: workflowVersion ?? this.workflowVersion,
+    engineVersion: engineVersion ?? this.engineVersion,
+    entry: entry ?? this.entry,
+    steps: steps ?? this.steps,
+    resultLevel: resultLevel ?? this.resultLevel,
+    candidates: candidates ?? this.candidates,
+    ruleRefs: ruleRefs ?? this.ruleRefs,
+    moduleRefs: moduleRefs ?? this.moduleRefs,
+    followUpAt: followUpAt.present ? followUpAt.value : this.followUpAt,
+    followUpProvisional: followUpProvisional ?? this.followUpProvisional,
+    outcome: outcome.present ? outcome.value : this.outcome,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  TriageSessionRow copyWithCompanion(TriageSessionsCompanion data) {
+    return TriageSessionRow(
+      id: data.id.present ? data.id.value : this.id,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      workflowVersion: data.workflowVersion.present
+          ? data.workflowVersion.value
+          : this.workflowVersion,
+      engineVersion: data.engineVersion.present
+          ? data.engineVersion.value
+          : this.engineVersion,
+      entry: data.entry.present ? data.entry.value : this.entry,
+      steps: data.steps.present ? data.steps.value : this.steps,
+      resultLevel: data.resultLevel.present
+          ? data.resultLevel.value
+          : this.resultLevel,
+      candidates: data.candidates.present
+          ? data.candidates.value
+          : this.candidates,
+      ruleRefs: data.ruleRefs.present ? data.ruleRefs.value : this.ruleRefs,
+      moduleRefs: data.moduleRefs.present
+          ? data.moduleRefs.value
+          : this.moduleRefs,
+      followUpAt: data.followUpAt.present
+          ? data.followUpAt.value
+          : this.followUpAt,
+      followUpProvisional: data.followUpProvisional.present
+          ? data.followUpProvisional.value
+          : this.followUpProvisional,
+      outcome: data.outcome.present ? data.outcome.value : this.outcome,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TriageSessionRow(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('workflowVersion: $workflowVersion, ')
+          ..write('engineVersion: $engineVersion, ')
+          ..write('entry: $entry, ')
+          ..write('steps: $steps, ')
+          ..write('resultLevel: $resultLevel, ')
+          ..write('candidates: $candidates, ')
+          ..write('ruleRefs: $ruleRefs, ')
+          ..write('moduleRefs: $moduleRefs, ')
+          ..write('followUpAt: $followUpAt, ')
+          ..write('followUpProvisional: $followUpProvisional, ')
+          ..write('outcome: $outcome, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    petId,
+    workflowVersion,
+    engineVersion,
+    entry,
+    steps,
+    resultLevel,
+    candidates,
+    ruleRefs,
+    moduleRefs,
+    followUpAt,
+    followUpProvisional,
+    outcome,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TriageSessionRow &&
+          other.id == this.id &&
+          other.petId == this.petId &&
+          other.workflowVersion == this.workflowVersion &&
+          other.engineVersion == this.engineVersion &&
+          other.entry == this.entry &&
+          other.steps == this.steps &&
+          other.resultLevel == this.resultLevel &&
+          other.candidates == this.candidates &&
+          other.ruleRefs == this.ruleRefs &&
+          other.moduleRefs == this.moduleRefs &&
+          other.followUpAt == this.followUpAt &&
+          other.followUpProvisional == this.followUpProvisional &&
+          other.outcome == this.outcome &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class TriageSessionsCompanion extends UpdateCompanion<TriageSessionRow> {
+  final Value<String> id;
+  final Value<String> petId;
+  final Value<String> workflowVersion;
+  final Value<String> engineVersion;
+  final Value<String> entry;
+  final Value<String> steps;
+  final Value<String> resultLevel;
+  final Value<String> candidates;
+  final Value<String> ruleRefs;
+  final Value<String> moduleRefs;
+  final Value<DateTime?> followUpAt;
+  final Value<bool> followUpProvisional;
+  final Value<String?> outcome;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const TriageSessionsCompanion({
+    this.id = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.workflowVersion = const Value.absent(),
+    this.engineVersion = const Value.absent(),
+    this.entry = const Value.absent(),
+    this.steps = const Value.absent(),
+    this.resultLevel = const Value.absent(),
+    this.candidates = const Value.absent(),
+    this.ruleRefs = const Value.absent(),
+    this.moduleRefs = const Value.absent(),
+    this.followUpAt = const Value.absent(),
+    this.followUpProvisional = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TriageSessionsCompanion.insert({
+    required String id,
+    required String petId,
+    required String workflowVersion,
+    required String engineVersion,
+    required String entry,
+    required String steps,
+    required String resultLevel,
+    this.candidates = const Value.absent(),
+    required String ruleRefs,
+    this.moduleRefs = const Value.absent(),
+    this.followUpAt = const Value.absent(),
+    this.followUpProvisional = const Value.absent(),
+    this.outcome = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       petId = Value(petId),
+       workflowVersion = Value(workflowVersion),
+       engineVersion = Value(engineVersion),
+       entry = Value(entry),
+       steps = Value(steps),
+       resultLevel = Value(resultLevel),
+       ruleRefs = Value(ruleRefs),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<TriageSessionRow> custom({
+    Expression<String>? id,
+    Expression<String>? petId,
+    Expression<String>? workflowVersion,
+    Expression<String>? engineVersion,
+    Expression<String>? entry,
+    Expression<String>? steps,
+    Expression<String>? resultLevel,
+    Expression<String>? candidates,
+    Expression<String>? ruleRefs,
+    Expression<String>? moduleRefs,
+    Expression<DateTime>? followUpAt,
+    Expression<bool>? followUpProvisional,
+    Expression<String>? outcome,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (petId != null) 'pet_id': petId,
+      if (workflowVersion != null) 'workflow_version': workflowVersion,
+      if (engineVersion != null) 'engine_version': engineVersion,
+      if (entry != null) 'entry': entry,
+      if (steps != null) 'steps': steps,
+      if (resultLevel != null) 'result_level': resultLevel,
+      if (candidates != null) 'candidates': candidates,
+      if (ruleRefs != null) 'rule_refs': ruleRefs,
+      if (moduleRefs != null) 'module_refs': moduleRefs,
+      if (followUpAt != null) 'follow_up_at': followUpAt,
+      if (followUpProvisional != null)
+        'follow_up_provisional': followUpProvisional,
+      if (outcome != null) 'outcome': outcome,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TriageSessionsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? petId,
+    Value<String>? workflowVersion,
+    Value<String>? engineVersion,
+    Value<String>? entry,
+    Value<String>? steps,
+    Value<String>? resultLevel,
+    Value<String>? candidates,
+    Value<String>? ruleRefs,
+    Value<String>? moduleRefs,
+    Value<DateTime?>? followUpAt,
+    Value<bool>? followUpProvisional,
+    Value<String?>? outcome,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return TriageSessionsCompanion(
+      id: id ?? this.id,
+      petId: petId ?? this.petId,
+      workflowVersion: workflowVersion ?? this.workflowVersion,
+      engineVersion: engineVersion ?? this.engineVersion,
+      entry: entry ?? this.entry,
+      steps: steps ?? this.steps,
+      resultLevel: resultLevel ?? this.resultLevel,
+      candidates: candidates ?? this.candidates,
+      ruleRefs: ruleRefs ?? this.ruleRefs,
+      moduleRefs: moduleRefs ?? this.moduleRefs,
+      followUpAt: followUpAt ?? this.followUpAt,
+      followUpProvisional: followUpProvisional ?? this.followUpProvisional,
+      outcome: outcome ?? this.outcome,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (workflowVersion.present) {
+      map['workflow_version'] = Variable<String>(workflowVersion.value);
+    }
+    if (engineVersion.present) {
+      map['engine_version'] = Variable<String>(engineVersion.value);
+    }
+    if (entry.present) {
+      map['entry'] = Variable<String>(entry.value);
+    }
+    if (steps.present) {
+      map['steps'] = Variable<String>(steps.value);
+    }
+    if (resultLevel.present) {
+      map['result_level'] = Variable<String>(resultLevel.value);
+    }
+    if (candidates.present) {
+      map['candidates'] = Variable<String>(candidates.value);
+    }
+    if (ruleRefs.present) {
+      map['rule_refs'] = Variable<String>(ruleRefs.value);
+    }
+    if (moduleRefs.present) {
+      map['module_refs'] = Variable<String>(moduleRefs.value);
+    }
+    if (followUpAt.present) {
+      map['follow_up_at'] = Variable<DateTime>(followUpAt.value);
+    }
+    if (followUpProvisional.present) {
+      map['follow_up_provisional'] = Variable<bool>(followUpProvisional.value);
+    }
+    if (outcome.present) {
+      map['outcome'] = Variable<String>(outcome.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TriageSessionsCompanion(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('workflowVersion: $workflowVersion, ')
+          ..write('engineVersion: $engineVersion, ')
+          ..write('entry: $entry, ')
+          ..write('steps: $steps, ')
+          ..write('resultLevel: $resultLevel, ')
+          ..write('candidates: $candidates, ')
+          ..write('ruleRefs: $ruleRefs, ')
+          ..write('moduleRefs: $moduleRefs, ')
+          ..write('followUpAt: $followUpAt, ')
+          ..write('followUpProvisional: $followUpProvisional, ')
+          ..write('outcome: $outcome, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4376,6 +5281,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ObservationsTable observations = $ObservationsTable(this);
   late final $BaselinesTable baselines = $BaselinesTable(this);
   late final $AlertsTable alerts = $AlertsTable(this);
+  late final $TriageSessionsTable triageSessions = $TriageSessionsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4388,6 +5294,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     observations,
     baselines,
     alerts,
+    triageSessions,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -4425,6 +5332,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('alerts', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('triage_sessions', kind: UpdateKind.delete)],
     ),
   ]);
   @override
@@ -4545,6 +5459,24 @@ final class $$PetsTableReferences
     ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_alertsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$TriageSessionsTable, List<TriageSessionRow>>
+  _triageSessionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.triageSessions,
+    aliasName: 'pets__id__triage_sessions__pet_id',
+  );
+
+  $$TriageSessionsTableProcessedTableManager get triageSessionsRefs {
+    final manager = $$TriageSessionsTableTableManager(
+      $_db,
+      $_db.triageSessions,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_triageSessionsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -4735,6 +5667,31 @@ class $$PetsTableFilterComposer extends Composer<_$AppDatabase, $PetsTable> {
           }) => $$AlertsTableFilterComposer(
             $db: $db,
             $table: $db.alerts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> triageSessionsRefs(
+    Expression<bool> Function($$TriageSessionsTableFilterComposer f) f,
+  ) {
+    final $$TriageSessionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.triageSessions,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TriageSessionsTableFilterComposer(
+            $db: $db,
+            $table: $db.triageSessions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5008,6 +5965,31 @@ class $$PetsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> triageSessionsRefs<T extends Object>(
+    Expression<T> Function($$TriageSessionsTableAnnotationComposer a) f,
+  ) {
+    final $$TriageSessionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.triageSessions,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TriageSessionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.triageSessions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PetsTableTableManager
@@ -5028,6 +6010,7 @@ class $$PetsTableTableManager
             bool observationsRefs,
             bool baselinesRefs,
             bool alertsRefs,
+            bool triageSessionsRefs,
           })
         > {
   $$PetsTableTableManager(_$AppDatabase db, $PetsTable table)
@@ -5135,6 +6118,7 @@ class $$PetsTableTableManager
                 observationsRefs = false,
                 baselinesRefs = false,
                 alertsRefs = false,
+                triageSessionsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -5143,6 +6127,7 @@ class $$PetsTableTableManager
                     if (observationsRefs) db.observations,
                     if (baselinesRefs) db.baselines,
                     if (alertsRefs) db.alerts,
+                    if (triageSessionsRefs) db.triageSessions,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -5217,6 +6202,25 @@ class $$PetsTableTableManager
                           referencedColumn: 'pet_id',
                           typedResults: items,
                         ),
+                      if (triageSessionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          TriageSessionRow,
+                          $TriageSessionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._triageSessionsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$PetsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).triageSessionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -5242,6 +6246,7 @@ typedef $$PetsTableProcessedTableManager =
         bool observationsRefs,
         bool baselinesRefs,
         bool alertsRefs,
+        bool triageSessionsRefs,
       })
     >;
 typedef $$ConsentRecordsTableCreateCompanionBuilder =
@@ -7518,6 +8523,532 @@ typedef $$AlertsTableProcessedTableManager =
       AlertRow,
       PrefetchHooks Function({bool petId})
     >;
+typedef $$TriageSessionsTableCreateCompanionBuilder =
+    TriageSessionsCompanion Function({
+      required String id,
+      required String petId,
+      required String workflowVersion,
+      required String engineVersion,
+      required String entry,
+      required String steps,
+      required String resultLevel,
+      Value<String> candidates,
+      required String ruleRefs,
+      Value<String> moduleRefs,
+      Value<DateTime?> followUpAt,
+      Value<bool> followUpProvisional,
+      Value<String?> outcome,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$TriageSessionsTableUpdateCompanionBuilder =
+    TriageSessionsCompanion Function({
+      Value<String> id,
+      Value<String> petId,
+      Value<String> workflowVersion,
+      Value<String> engineVersion,
+      Value<String> entry,
+      Value<String> steps,
+      Value<String> resultLevel,
+      Value<String> candidates,
+      Value<String> ruleRefs,
+      Value<String> moduleRefs,
+      Value<DateTime?> followUpAt,
+      Value<bool> followUpProvisional,
+      Value<String?> outcome,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$TriageSessionsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $TriageSessionsTable, TriageSessionRow> {
+  $$TriageSessionsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('triage_sessions__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TriageSessionsTableFilterComposer
+    extends Composer<_$AppDatabase, $TriageSessionsTable> {
+  $$TriageSessionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workflowVersion => $composableBuilder(
+    column: $table.workflowVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get engineVersion => $composableBuilder(
+    column: $table.engineVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entry => $composableBuilder(
+    column: $table.entry,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get steps => $composableBuilder(
+    column: $table.steps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resultLevel => $composableBuilder(
+    column: $table.resultLevel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get candidates => $composableBuilder(
+    column: $table.candidates,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ruleRefs => $composableBuilder(
+    column: $table.ruleRefs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get moduleRefs => $composableBuilder(
+    column: $table.moduleRefs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get followUpAt => $composableBuilder(
+    column: $table.followUpAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get followUpProvisional => $composableBuilder(
+    column: $table.followUpProvisional,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TriageSessionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TriageSessionsTable> {
+  $$TriageSessionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workflowVersion => $composableBuilder(
+    column: $table.workflowVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get engineVersion => $composableBuilder(
+    column: $table.engineVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entry => $composableBuilder(
+    column: $table.entry,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get steps => $composableBuilder(
+    column: $table.steps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resultLevel => $composableBuilder(
+    column: $table.resultLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get candidates => $composableBuilder(
+    column: $table.candidates,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ruleRefs => $composableBuilder(
+    column: $table.ruleRefs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get moduleRefs => $composableBuilder(
+    column: $table.moduleRefs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get followUpAt => $composableBuilder(
+    column: $table.followUpAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get followUpProvisional => $composableBuilder(
+    column: $table.followUpProvisional,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TriageSessionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TriageSessionsTable> {
+  $$TriageSessionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get workflowVersion => $composableBuilder(
+    column: $table.workflowVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get engineVersion => $composableBuilder(
+    column: $table.engineVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entry =>
+      $composableBuilder(column: $table.entry, builder: (column) => column);
+
+  GeneratedColumn<String> get steps =>
+      $composableBuilder(column: $table.steps, builder: (column) => column);
+
+  GeneratedColumn<String> get resultLevel => $composableBuilder(
+    column: $table.resultLevel,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get candidates => $composableBuilder(
+    column: $table.candidates,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get ruleRefs =>
+      $composableBuilder(column: $table.ruleRefs, builder: (column) => column);
+
+  GeneratedColumn<String> get moduleRefs => $composableBuilder(
+    column: $table.moduleRefs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get followUpAt => $composableBuilder(
+    column: $table.followUpAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get followUpProvisional => $composableBuilder(
+    column: $table.followUpProvisional,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get outcome =>
+      $composableBuilder(column: $table.outcome, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TriageSessionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TriageSessionsTable,
+          TriageSessionRow,
+          $$TriageSessionsTableFilterComposer,
+          $$TriageSessionsTableOrderingComposer,
+          $$TriageSessionsTableAnnotationComposer,
+          $$TriageSessionsTableCreateCompanionBuilder,
+          $$TriageSessionsTableUpdateCompanionBuilder,
+          (TriageSessionRow, $$TriageSessionsTableReferences),
+          TriageSessionRow,
+          PrefetchHooks Function({bool petId})
+        > {
+  $$TriageSessionsTableTableManager(
+    _$AppDatabase db,
+    $TriageSessionsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TriageSessionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TriageSessionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TriageSessionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<String> workflowVersion = const Value.absent(),
+                Value<String> engineVersion = const Value.absent(),
+                Value<String> entry = const Value.absent(),
+                Value<String> steps = const Value.absent(),
+                Value<String> resultLevel = const Value.absent(),
+                Value<String> candidates = const Value.absent(),
+                Value<String> ruleRefs = const Value.absent(),
+                Value<String> moduleRefs = const Value.absent(),
+                Value<DateTime?> followUpAt = const Value.absent(),
+                Value<bool> followUpProvisional = const Value.absent(),
+                Value<String?> outcome = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TriageSessionsCompanion(
+                id: id,
+                petId: petId,
+                workflowVersion: workflowVersion,
+                engineVersion: engineVersion,
+                entry: entry,
+                steps: steps,
+                resultLevel: resultLevel,
+                candidates: candidates,
+                ruleRefs: ruleRefs,
+                moduleRefs: moduleRefs,
+                followUpAt: followUpAt,
+                followUpProvisional: followUpProvisional,
+                outcome: outcome,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String petId,
+                required String workflowVersion,
+                required String engineVersion,
+                required String entry,
+                required String steps,
+                required String resultLevel,
+                Value<String> candidates = const Value.absent(),
+                required String ruleRefs,
+                Value<String> moduleRefs = const Value.absent(),
+                Value<DateTime?> followUpAt = const Value.absent(),
+                Value<bool> followUpProvisional = const Value.absent(),
+                Value<String?> outcome = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => TriageSessionsCompanion.insert(
+                id: id,
+                petId: petId,
+                workflowVersion: workflowVersion,
+                engineVersion: engineVersion,
+                entry: entry,
+                steps: steps,
+                resultLevel: resultLevel,
+                candidates: candidates,
+                ruleRefs: ruleRefs,
+                moduleRefs: moduleRefs,
+                followUpAt: followUpAt,
+                followUpProvisional: followUpProvisional,
+                outcome: outcome,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TriageSessionsTable, TriageSessionRow>(table),
+                  $$TriageSessionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({petId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (petId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.petId,
+                        referencedTable: $$TriageSessionsTableReferences
+                            ._petIdTable(db),
+                        referencedColumn: $$TriageSessionsTableReferences
+                            ._petIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TriageSessionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TriageSessionsTable,
+      TriageSessionRow,
+      $$TriageSessionsTableFilterComposer,
+      $$TriageSessionsTableOrderingComposer,
+      $$TriageSessionsTableAnnotationComposer,
+      $$TriageSessionsTableCreateCompanionBuilder,
+      $$TriageSessionsTableUpdateCompanionBuilder,
+      (TriageSessionRow, $$TriageSessionsTableReferences),
+      TriageSessionRow,
+      PrefetchHooks Function({bool petId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7535,4 +9066,6 @@ class $AppDatabaseManager {
       $$BaselinesTableTableManager(_db, _db.baselines);
   $$AlertsTableTableManager get alerts =>
       $$AlertsTableTableManager(_db, _db.alerts);
+  $$TriageSessionsTableTableManager get triageSessions =>
+      $$TriageSessionsTableTableManager(_db, _db.triageSessions);
 }

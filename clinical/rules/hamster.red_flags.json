@@ -3,78 +3,196 @@
   "species": "hamster",
   "kind": "red_flags",
   "description": "倉鼠紅旗快篩草稿。全部為 draft，數值為 null 者必須由獸醫審核小組決定。倉鼠壽命短、病程快，審核時請特別注意門檻是否夠早。",
+  "follow_up": {
+    "hours": null,
+    "note": {
+      "zh-TW": "倉鼠紅旗快篩全部不成立時，多久後提醒飼主再檢查一次。",
+      "en": "When no red flag is ticked for a hamster, how many hours until the owner is reminded to check again."
+    },
+    "evidence": [
+      "expert_opinion_required"
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "changelog": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-10",
+        "note": "初稿，待審核（B3）"
+      }
+    ]
+  },
   "rules": [
     {
       "id": "rf.hamster.wet_tail",
       "version": "0.1.0",
-      "question": { "zh-TW": "屁股周圍濕黏或腹瀉，而且精神變差？", "en": "Is the area around its tail wet or soiled with diarrhoea, and is it less active than usual?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "屁股周圍濕黏或腹瀉，而且精神變差？",
+        "en": "Is the area around its tail wet or soiled with diarrhoea, and is it less active than usual?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "濕尾症是英國研究中倉鼠最常見的疾病與死因。", "en": "Wet tail was the most common disorder and cause of death in a large UK hamster study." },
-      "owner_guidance": { "zh-TW": "請今天就帶去會看倉鼠的醫院，並與其他倉鼠隔離。", "en": "Take it to a hamster-savvy clinic today and separate it from other hamsters." },
-      "evidence": ["oneill2022_hamster"],
+      "rationale": {
+        "zh-TW": "濕尾症是英國研究中倉鼠最常見的疾病與死因。",
+        "en": "Wet tail was the most common disorder and cause of death in a large UK hamster study."
+      },
+      "owner_guidance": {
+        "zh-TW": "請今天就帶去會看倉鼠的醫院，並與其他倉鼠隔離。",
+        "en": "Take it to a hamster-savvy clinic today and separate it from other hamsters."
+      },
+      "evidence": [
+        "oneill2022_hamster"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.hamster.no_food_water",
       "version": "0.1.0",
-      "question": { "zh-TW": "超過 {hours} 小時沒有吃東西，也沒有喝水？", "en": "Has it not eaten or drunk for more than {hours} hours?" },
-      "condition": { "type": "owner_answer_yes", "params": { "hours": null } },
+      "question": {
+        "zh-TW": "超過 {hours} 小時沒有吃東西，也沒有喝水？",
+        "en": "Has it not eaten or drunk for more than {hours} hours?"
+      },
+      "condition": {
+        "type": "owner_answer_yes",
+        "params": {
+          "hours": null
+        }
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "倉鼠體型小、代謝快，長時間不進食很快就會危及生命。", "en": "Hamsters are small with a fast metabolism; prolonged anorexia becomes dangerous quickly." },
-      "owner_guidance": { "zh-TW": "請立即聯絡會看倉鼠的醫院。", "en": "Contact a hamster-savvy clinic now." },
-      "evidence": ["expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "倉鼠體型小、代謝快，長時間不進食很快就會危及生命。",
+        "en": "Hamsters are small with a fast metabolism; prolonged anorexia becomes dangerous quickly."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即聯絡會看倉鼠的醫院。",
+        "en": "Contact a hamster-savvy clinic now."
+      },
+      "evidence": [
+        "expert_opinion_required"
+      ],
       "review_notes": "倉鼠會囤食，飼主可能誤判有沒有進食；題目與 hours 請審核小組確認。",
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.hamster.respiratory_distress",
       "version": "0.1.0",
-      "question": { "zh-TW": "呼吸急促、呼吸時有聲音，或張口呼吸？", "en": "Is it breathing fast, noisily, or with its mouth open?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "呼吸急促、呼吸時有聲音，或張口呼吸？",
+        "en": "Is it breathing fast, noisily, or with its mouth open?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "呼吸困難是倉鼠的主要死因之一。", "en": "Breathing difficulty was among the leading causes of death in a large UK hamster study." },
-      "owner_guidance": { "zh-TW": "請立即就醫。", "en": "Seek care immediately." },
-      "evidence": ["oneill2022_hamster"],
+      "rationale": {
+        "zh-TW": "呼吸困難是倉鼠的主要死因之一。",
+        "en": "Breathing difficulty was among the leading causes of death in a large UK hamster study."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫。",
+        "en": "Seek care immediately."
+      },
+      "evidence": [
+        "oneill2022_hamster"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.hamster.collapse",
       "version": "0.1.0",
-      "question": { "zh-TW": "牠側躺不動、叫不醒，或身體冰冷？", "en": "Is it lying still on its side, unresponsive, or cold?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "牠側躺不動、叫不醒，或身體冰冷？",
+        "en": "Is it lying still on its side, unresponsive, or cold?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "需要立即評估。", "en": "Needs immediate assessment." },
-      "owner_guidance": { "zh-TW": "請立即就醫，途中慢慢保暖。", "en": "Seek care now and warm it gradually on the way." },
-      "evidence": ["expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "需要立即評估。",
+        "en": "Needs immediate assessment."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫，途中慢慢保暖。",
+        "en": "Seek care now and warm it gradually on the way."
+      },
+      "evidence": [
+        "expert_opinion_required"
+      ],
       "review_notes": "倉鼠在低溫下可能進入蟄眠（torpor），外觀與虛脫相似。請審核小組提供給飼主的分辨說明，以及是否仍一律列為 emergency。",
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.hamster.prolapse_bleeding",
       "version": "0.1.0",
-      "question": { "zh-TW": "肛門或生殖器有組織脫出，或有大量出血？", "en": "Is tissue protruding from its bottom or genitals, or is there heavy bleeding?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "肛門或生殖器有組織脫出，或有大量出血？",
+        "en": "Is tissue protruding from its bottom or genitals, or is there heavy bleeding?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "脫出與大量出血需要立即處理。", "en": "Prolapse and heavy bleeding need immediate treatment." },
-      "owner_guidance": { "zh-TW": "請立即就醫，保持脫出組織濕潤、乾淨，不要自行推回。", "en": "Seek care now; keep any protruding tissue clean and moist and do not push it back." },
-      "evidence": ["expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "脫出與大量出血需要立即處理。",
+        "en": "Prolapse and heavy bleeding need immediate treatment."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫，保持脫出組織濕潤、乾淨，不要自行推回。",
+        "en": "Seek care now; keep any protruding tissue clean and moist and do not push it back."
+      },
+      "evidence": [
+        "expert_opinion_required"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     }
   ]
 }

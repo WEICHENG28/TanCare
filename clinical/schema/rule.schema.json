@@ -3,89 +3,414 @@
   "$id": "https://github.com/WEICHENG28/TanCare/clinical/schema/rule.schema.json",
   "title": "TanCare clinical rule file",
   "type": "object",
-  "required": ["file_id", "species", "kind", "rules"],
+  "required": [
+    "file_id",
+    "species",
+    "kind",
+    "rules"
+  ],
   "additionalProperties": false,
   "properties": {
-    "file_id": { "type": "string", "pattern": "^[a-z0-9_.]+$" },
-    "species": { "enum": ["rabbit", "hamster", "guinea_pig", "tortoise", "parrot"] },
-    "kind": { "enum": ["red_flags", "anomaly"] },
-    "description": { "type": "string" },
-    "rules": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/rule" } }
+    "file_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.]+$"
+    },
+    "species": {
+      "enum": [
+        "rabbit",
+        "hamster",
+        "guinea_pig",
+        "tortoise",
+        "parrot"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "red_flags",
+        "anomaly"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "follow_up": {
+      "$ref": "#/$defs/followUp"
+    }
   },
   "$defs": {
     "i18nText": {
       "type": "object",
-      "required": ["zh-TW", "en"],
+      "required": [
+        "zh-TW",
+        "en"
+      ],
       "additionalProperties": false,
-      "properties": { "zh-TW": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }
+      "properties": {
+        "zh-TW": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     },
     "condition": {
       "type": "object",
-      "required": ["type"],
+      "required": [
+        "type"
+      ],
       "properties": {
-        "type": { "enum": ["owner_answer_yes", "absolute_zero_for_hours", "relative_drop_vs_baseline", "weight_loss_over_days"] },
-        "metric": { "enum": ["food_intake", "feces_count", "water", "weight_g", "activity", "urine"] },
+        "type": {
+          "enum": [
+            "owner_answer_yes",
+            "absolute_zero_for_hours",
+            "relative_drop_vs_baseline",
+            "weight_loss_over_days"
+          ]
+        },
+        "metric": {
+          "enum": [
+            "food_intake",
+            "feces_count",
+            "water",
+            "weight_g",
+            "activity",
+            "urine"
+          ]
+        },
         "params": {
           "type": "object",
           "description": "Clinical numbers. null means 'to be set by veterinary reviewers'. Agents must never invent these values.",
-          "additionalProperties": { "type": ["number", "null"] }
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "type": { "not": { "const": "owner_answer_yes" } } } },
-          "then": { "required": ["metric", "params"] }
+          "if": {
+            "properties": {
+              "type": {
+                "not": {
+                  "const": "owner_answer_yes"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "metric",
+              "params"
+            ]
+          }
         }
       ]
     },
     "rule": {
       "type": "object",
-      "required": ["id", "version", "condition", "level", "rationale", "evidence", "review_status", "reviewed_by", "reviewed_at", "changelog"],
+      "required": [
+        "id",
+        "version",
+        "condition",
+        "level",
+        "rationale",
+        "evidence",
+        "review_status",
+        "reviewed_by",
+        "reviewed_at",
+        "changelog"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^(rf|an)\\.[a-z_]+\\.[a-z0-9_]+$" },
-        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-        "question": { "$ref": "#/$defs/i18nText", "description": "Required for red_flags. May contain {param} placeholders filled from condition.params." },
-        "condition": { "$ref": "#/$defs/condition" },
-        "level": { "enum": ["emergency", "urgent", "monitor"] },
+        "id": {
+          "type": "string",
+          "pattern": "^(rf|an)\\.[a-z_]+\\.[a-z0-9_]+$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "question": {
+          "$ref": "#/$defs/i18nText",
+          "description": "Required for red_flags. May contain {param} placeholders filled from condition.params."
+        },
+        "condition": {
+          "$ref": "#/$defs/condition"
+        },
+        "level": {
+          "enum": [
+            "emergency",
+            "urgent",
+            "monitor"
+          ]
+        },
         "applies_to": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "subspecies": { "type": "array", "items": { "type": "string" } },
-            "life_stage": { "type": "array", "items": { "enum": ["juvenile", "adult", "senior"] } },
-            "sex": { "type": "array", "items": { "enum": ["male", "female", "unknown"] } }
+            "subspecies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "life_stage": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "juvenile",
+                  "adult",
+                  "senior"
+                ]
+              }
+            },
+            "sex": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "male",
+                  "female",
+                  "unknown"
+                ]
+              }
+            }
           }
         },
-        "rationale": { "$ref": "#/$defs/i18nText" },
-        "owner_guidance": { "$ref": "#/$defs/i18nText", "description": "What to tell the owner. Must not contain drug names, doses or home treatment steps (S2)." },
-        "evidence": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-        "review_notes": { "type": "string" },
-        "review_status": { "enum": ["draft", "vet_approved", "deprecated"] },
-        "reviewed_by": { "type": ["array", "null"], "items": { "type": "string" } },
-        "reviewed_at": { "type": ["string", "null"], "format": "date" },
+        "rationale": {
+          "$ref": "#/$defs/i18nText"
+        },
+        "owner_guidance": {
+          "$ref": "#/$defs/i18nText",
+          "description": "What to tell the owner. Must not contain drug names, doses or home treatment steps (S2)."
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_notes": {
+          "type": "string"
+        },
+        "review_status": {
+          "enum": [
+            "draft",
+            "vet_approved",
+            "deprecated"
+          ]
+        },
+        "reviewed_by": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
         "changelog": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["version", "date", "note"],
-            "properties": { "version": { "type": "string" }, "date": { "type": "string", "format": "date" }, "note": { "type": "string" } }
+            "required": [
+              "version",
+              "date",
+              "note"
+            ],
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
           }
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "review_status": { "const": "vet_approved" } } },
+          "if": {
+            "properties": {
+              "review_status": {
+                "const": "vet_approved"
+              }
+            }
+          },
           "then": {
             "properties": {
-              "reviewed_by": { "type": "array", "minItems": 1 },
-              "reviewed_at": { "type": "string" },
-              "condition": { "properties": { "params": { "additionalProperties": { "type": "number" } } } }
+              "reviewed_by": {
+                "type": "array",
+                "minItems": 1
+              },
+              "reviewed_at": {
+                "type": "string"
+              },
+              "condition": {
+                "properties": {
+                  "params": {
+                    "additionalProperties": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "followUp": {
+      "type": "object",
+      "description": "Red-flag files: hours until the owner is reminded to check again when nothing is ticked (W3). null until the review panel sets it.",
+      "required": [
+        "hours",
+        "evidence",
+        "review_status",
+        "reviewed_by",
+        "reviewed_at",
+        "changelog"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hours": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "note": {
+          "$ref": "#/$defs/i18nText"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_status": {
+          "enum": [
+            "draft",
+            "vet_approved",
+            "deprecated"
+          ]
+        },
+        "reviewed_by": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "changelog": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "version",
+              "date",
+              "note"
+            ],
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "review_status": {
+                "const": "vet_approved"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "hours": {
+                "type": "number"
+              },
+              "reviewed_by": {
+                "type": "array",
+                "minItems": 1
+              },
+              "reviewed_at": {
+                "type": "string"
+              }
             }
           }
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "red_flags"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "follow_up"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "follow_up"
+          ]
+        }
+      }
+    }
+  ]
 }

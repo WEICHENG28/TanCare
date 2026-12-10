@@ -224,12 +224,18 @@ void main() {
       ) as Map<String, Object?>;
       expect(data['format'], 'tancare-export');
       expect(data['format_version'], exportFormatVersion);
-      expect(data['schema_version'], 2);
+      expect(data['schema_version'], 3);
       expect(data['exported_at'], '2026-12-10T09:00:00.000Z');
       final tables = data['tables']! as Map<String, Object?>;
       expect(
         tables.keys,
-        containsAll(['pets', 'consent_records', 'check_ins', 'alerts']),
+        containsAll([
+          'pets',
+          'consent_records',
+          'check_ins',
+          'alerts',
+          'triage_sessions',
+        ]),
       );
       final pet = (tables['pets']! as List<Object?>).single! as Map;
       expect(pet['name'], '炭');

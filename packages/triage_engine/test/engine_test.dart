@@ -358,4 +358,114 @@ void main() {
       expect(r.reasons, [const TriageReason(ReasonCode.contentUnavailable)]);
     });
   });
+
+  group('screenRedFlagChecklist (follow-up interval from content)', () {
+    final now = DateTime.utc(2026, 12, 10, 9);
+    Map<String, Object?> withFollowUp(Object? hours, String status) => {
+      ...file([rule('rf.rabbit.a', status: 'vet_approved')]),
+      'follow_up': {'hours': hours, 'review_status': status},
+    };
+
+    test('an approved interval sets the re-check time', () {
+      final rules = RuleSet.fromJson(
+        withFollowUp(6.5, 'vet_approved'),
+        mode: ContentMode.release,
+      );
+      expect(rules.followUpHours, 6.5);
+      final r = screenRedFlagChecklist(rules, {'rf.rabbit.a': false}, now: now);
+      expect(r.level, TriageLevel.monitor);
+      expect(r.followUpAt, now.add(const Duration(hours: 6, minutes: 30)));
+      expect(r.followUpProvisional, isFalse);
+    });
+
+    test('debug builds use the provisional interval, marked as such', () {
+      for (final json in [
+        withFollowUp(null, 'draft'),
+        file([rule('rf.rabbit.a')]),
+      ]) {
+        final rules = RuleSet.fromJson(json, mode: ContentMode.debug);
+        expect(rules.followUpHours, isNull);
+        final r = screenRedFlagChecklist(rules, {
+          'rf.rabbit.a': false,
+        }, now: now);
+        expect(r.level, TriageLevel.monitor);
+        expect(r.followUpAt, now.add(provisionalFollowUp));
+        expect(r.followUpProvisional, isTrue);
+      }
+    });
+
+    test('a ticked red flag needs no re-check time', () {
+      final rules = RuleSet.fromJson(
+        withFollowUp(null, 'draft'),
+        mode: ContentMode.debug,
+      );
+      final r = screenRedFlagChecklist(rules, {'rf.rabbit.a': true}, now: now);
+      expect(r.level, TriageLevel.emergency);
+      expect(r.followUpAt, isNull);
+      expect(r.followUpProvisional, isFalse);
+    });
+
+    test('release without an approved interval → unable (S3, S6)', () {
+      for (final json in [
+        withFollowUp(12, 'draft'),
+        withFollowUp(12, 'deprecated'),
+        {
+          ...file([rule('rf.rabbit.a', status: 'vet_approved')]),
+        },
+      ]) {
+        final rules = RuleSet.fromJson(json, mode: ContentMode.release);
+        expect(rules.followUpHours, isNull);
+        final r = screenRedFlagChecklist(rules, {
+          'rf.rabbit.a': false,
+        }, now: now);
+        expect(r.level, TriageLevel.unable);
+        expect(r.reasons.single.code, ReasonCode.contentUnavailable);
+      }
+      expect(
+        screenRedFlagChecklist(null, const {}, now: now).level,
+        TriageLevel.unable,
+      );
+    });
+
+    test('"worse" at a follow-up makes the result at least urgent (W3)', () {
+      final rules = RuleSet.fromJson(
+        withFollowUp(null, 'draft'),
+        mode: ContentMode.debug,
+      );
+      final calm = screenRedFlagChecklist(
+        rules,
+        {'rf.rabbit.a': false},
+        now: now,
+        ownerReportedWorse: true,
+      );
+      expect(calm.level, TriageLevel.urgent);
+      expect(calm.followUpAt, isNull);
+      expect(calm.reasons, [const TriageReason(ReasonCode.ownerReportedWorse)]);
+      expect(calm.ruleRefs, [const RuleRef('rf.rabbit.a', '0.1.0')]);
+
+      final ticked = screenRedFlagChecklist(
+        rules,
+        {'rf.rabbit.a': true},
+        now: now,
+        ownerReportedWorse: true,
+      );
+      expect(ticked.level, TriageLevel.emergency);
+      expect(ticked.reasons.map((r) => r.code), [
+        ReasonCode.redFlagTriggered,
+        ReasonCode.ownerReportedWorse,
+      ]);
+    });
+
+    test('a malformed interval is a format error', () {
+      for (final bad in [0, -1, 'six']) {
+        expect(
+          () => RuleSet.fromJson(
+            withFollowUp(bad, 'vet_approved'),
+            mode: ContentMode.debug,
+          ),
+          throwsA(isA<ContentFormatException>()),
+        );
+      }
+    });
+  });
 }

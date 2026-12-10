@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
@@ -67,6 +68,35 @@ class FakeReminderScheduler implements ReminderScheduler {
 
   @override
   Future<void> cancel() async => cancels++;
+
+  /// One-off notifications by ID: (time, title, body).
+  final Map<int, (DateTime, String, String)> once = {};
+
+  /// Number of cancelAll calls.
+  int cancelAlls = 0;
+
+  /// Makes scheduling throw.
+  bool fail = false;
+
+  @override
+  Future<void> scheduleOnce({
+    required int id,
+    required DateTime at,
+    required String title,
+    required String body,
+  }) async {
+    if (fail) throw StateError('no notifications');
+    once[id] = (at, title, body);
+  }
+
+  @override
+  Future<void> cancelOnce(int id) async => once.remove(id);
+
+  @override
+  Future<void> cancelAll() async {
+    cancelAlls++;
+    once.clear();
+  }
 }
 
 /// Records URLs instead of opening them.
@@ -104,6 +134,9 @@ Future<void> pumpTanCare(
   tester.platformDispatcher.textScaleFactorTestValue = textScale;
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  // rootBundle caches loads; a future cached by an earlier test never
+  // completes in this test's fake-async zone.
+  rootBundle.clear();
   final dir = exportDir ?? Directory.systemTemp.createTempSync('tancare_x_');
   await tester.pumpWidget(
     ProviderScope(

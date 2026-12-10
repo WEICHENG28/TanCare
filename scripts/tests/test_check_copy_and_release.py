@@ -145,6 +145,19 @@ def test_release_gate_blocks_unapproved_content(tmp_path: Path, status: str) -> 
     ]
 
 
+def test_release_gate_blocks_a_draft_follow_up_interval(tmp_path: Path) -> None:
+    repo = gate_repo(tmp_path, "vet_approved")
+    write(
+        repo / "clinical/rules/rabbit.red_flags.json",
+        {
+            "file_id": "rabbit.red_flags",
+            "follow_up": {"hours": None, "review_status": "draft"},
+            "rules": [{"id": "rf.rabbit.a", "review_status": "vet_approved"}],
+        },
+    )
+    assert rel.check(repo) == ["clinical/rules/rabbit.red_flags.json: follow_up is draft"]
+
+
 def test_release_gate_blocks_placeholder_reviewers(tmp_path: Path) -> None:
     owners = "# comment with @vet-reviewers is fine\n/clinical/ @vet-reviewers\n"
     assert rel.check(gate_repo(tmp_path, "vet_approved", owners)) == [

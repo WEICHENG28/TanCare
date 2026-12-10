@@ -19,6 +19,33 @@ abstract interface class ReminderScheduler {
 
   /// Stops the reminder.
   Future<void> cancel();
+
+  /// Shows [title] and [body] once at [at] (follow-ups, W3). [id] must
+  /// not be 1, which the daily reminder uses.
+  Future<void> scheduleOnce({
+    required int id,
+    required DateTime at,
+    required String title,
+    required String body,
+  });
+
+  /// Cancels a one-off notification.
+  Future<void> cancelOnce(int id);
+
+  /// Cancels every scheduled notification (delete all data).
+  Future<void> cancelAll();
+}
+
+/// Two notification IDs for a session's follow-up: at the follow-up time,
+/// and 2 hours later if there is still no answer (W3). Stable across
+/// runs (FNV-1a over the session ID); never 1.
+(int, int) followUpNotificationIds(String sessionId) {
+  var hash = 0x811c9dc5;
+  for (final unit in sessionId.codeUnits) {
+    hash = ((hash ^ unit) * 0x01000193) & 0xffffffff;
+  }
+  final first = (hash & 0x0fffffff) * 2 + 2;
+  return (first, first + 1);
 }
 
 /// [ReminderScheduler] on the device's notification system. Reminders are
@@ -106,4 +133,41 @@ class LocalNotificationScheduler implements ReminderScheduler {
     await _init();
     await _plugin.cancel(id: _id);
   }
+
+  @override
+  Future<void> scheduleOnce({
+    required int id,
+    required DateTime at,
+    required String title,
+    required String body,
+  }) async {
+    await _init();
+    final when = tz.TZDateTime.from(at, tz.local);
+    if (!when.isAfter(tz.TZDateTime.now(tz.local))) return;
+    await _plugin.zonedSchedule(
+      id: id,
+      scheduledDate: when,
+      title: title,
+      body: body,
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(_followUpChannelId, title),
+        iOS: const DarwinNotificationDetails(),
+      ),
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
+
+  @override
+  Future<void> cancelOnce(int id) async {
+    await _init();
+    await _plugin.cancel(id: id);
+  }
+
+  @override
+  Future<void> cancelAll() async {
+    await _init();
+    await _plugin.cancelAll();
+  }
+
+  static const _followUpChannelId = 'follow_up';
 }

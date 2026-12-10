@@ -85,13 +85,20 @@ class AlertCard extends ConsumerWidget {
                         context.go('/pets/${pet.id}/alerts/${alert.id}'),
                     child: Text(l10n.alertOpen),
                   )
-                else
+                else ...[
+                  FilledButton.tonal(
+                    onPressed: () => context.go(
+                      '/pets/${pet.id}/redflags?entry=alert&alert=${alert.id}',
+                    ),
+                    child: Text(l10n.alertDoRedFlag),
+                  ),
                   OutlinedButton(
                     onPressed: () => ref
                         .read(checkInRepositoryProvider)
                         .acknowledge(alert.id),
                     child: Text(l10n.alertAcknowledge),
                   ),
+                ],
               ],
             ),
           ],

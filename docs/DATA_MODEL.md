@@ -81,6 +81,7 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 | --- | --- | --- |
 | id, pet_id | uuid | |
 | workflow_version | text | |
+| engine_version | text | 產生等級的 `triage_engine` 版本（S7） |
 | entry | enum | `red_flag`、`alert`、`manual`、`follow_up` |
 | steps | json | 每步的輸入與輸出摘要 |
 | result_level | enum | 含 `unable` |
@@ -88,7 +89,8 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 | rule_refs | json | `[{id, version}]`，必填 |
 | module_refs | json | `[{id, version}]` |
 | follow_up_at | datetime? | `monitor` 時必填（資料庫約束） |
-| outcome | json? | 之後回填：是否就醫、獸醫怎麼說 |
+| follow_up_provisional | bool | 複查間隔是暫定值（獸醫尚未核可，只會出現在 debug build；ADR 0006） |
+| outcome | json? | 之後回填：複查回覆（`improved`、`same`、`worse`、`dismissed`）；之後加上是否就醫、獸醫怎麼說 |
 
 ### Event（時間軸）
 所有可出現在時間軸上的項目用 `type` 加 `ref_id` 指向來源表：`checkin`、`photo`、`alert`、`triage`、`visit`、`medication`、`note`。

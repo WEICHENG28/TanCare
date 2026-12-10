@@ -38,8 +38,27 @@ def anomaly(rid: str, params: dict[str, Any], evidence: list[str] | None = None)
     return rule
 
 
+def follow_up(hours: float | None = None, evidence: list[str] | None = None) -> dict[str, Any]:
+    return {
+        "hours": hours,
+        "evidence": evidence or ["expert_opinion_required"],
+        "review_status": "draft",
+        "reviewed_by": None,
+        "reviewed_at": None,
+        "changelog": [{"version": "0.1.0", "date": "2026-12-10", "note": "draft"}],
+    }
+
+
 def rule_file(species: str, kind: str, rules: list[dict[str, Any]]) -> dict[str, Any]:
-    return {"file_id": f"{species}.{kind}", "species": species, "kind": kind, "rules": rules}
+    data: dict[str, Any] = {
+        "file_id": f"{species}.{kind}",
+        "species": species,
+        "kind": kind,
+        "rules": rules,
+    }
+    if kind == "red_flags":
+        data["follow_up"] = follow_up()
+    return data
 
 
 def vignettes(rules_file: str, cases: list[dict[str, Any]]) -> dict[str, Any]:
@@ -258,6 +277,29 @@ def test_anomaly_vignettes(tmp_path: Path) -> None:
         anomaly_case("obs", [])
     )
     assert "rabbit.red_flags.vignettes.json: obs must use answers" in problems_for(tmp_path, files)
+
+
+def test_follow_up_entry(tmp_path: Path) -> None:
+    files = good_files()
+    report = cc.check(make_repo(tmp_path, files))
+    assert report.problems == []
+    assert "rabbit.red_flags.json: follow_up hours pending review" in report.info
+
+    files["clinical/rules/rabbit.red_flags.json"]["follow_up"] = follow_up(24)
+    assert problems_for(tmp_path, files) == [
+        "rabbit.red_flags.json: follow_up has hours but its only evidence is "
+        "expert_opinion_required; leave it null for the review panel"
+    ]
+    files["clinical/rules/rabbit.red_flags.json"]["follow_up"] = follow_up(24, ["src_a"])
+    assert problems_for(tmp_path, files) == []
+
+    # Required for red flags, refused elsewhere.
+    del files["clinical/rules/rabbit.red_flags.json"]["follow_up"]
+    assert any("follow_up" in p for p in problems_for(tmp_path, files))
+    anomaly_file = rule_file("rabbit", "anomaly", [anomaly("an.rabbit.a", {"hours": None})])
+    anomaly_file["follow_up"] = follow_up()
+    files = good_files() | {"clinical/rules/rabbit.anomaly.json": anomaly_file}
+    assert any("rabbit.anomaly.json" in p for p in problems_for(tmp_path, files))
 
 
 def test_rules_without_any_vignette_file(tmp_path: Path) -> None:

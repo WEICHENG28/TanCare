@@ -3,120 +3,300 @@
   "species": "rabbit",
   "kind": "red_flags",
   "description": "兔子紅旗快篩草稿。全部為 draft，數值為 null 者必須由獸醫審核小組決定。題目以一頁勾選清單呈現，任一成立即為 emergency。",
+  "follow_up": {
+    "hours": null,
+    "note": {
+      "zh-TW": "兔子紅旗快篩全部不成立時，多久後提醒飼主再檢查一次。",
+      "en": "When no red flag is ticked for a rabbit, how many hours until the owner is reminded to check again."
+    },
+    "evidence": [
+      "expert_opinion_required"
+    ],
+    "review_status": "draft",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "changelog": [
+      {
+        "version": "0.1.0",
+        "date": "2026-12-10",
+        "note": "初稿，待審核（B3）"
+      }
+    ]
+  },
   "rules": [
     {
       "id": "rf.rabbit.no_food_or_feces",
       "version": "0.1.0",
-      "question": { "zh-TW": "過去 {hours} 小時內，牠完全沒有吃東西，或完全沒有排便？", "en": "In the last {hours} hours, has it eaten nothing at all, or passed no droppings at all?" },
-      "condition": { "type": "owner_answer_yes", "params": { "hours": null } },
+      "question": {
+        "zh-TW": "過去 {hours} 小時內，牠完全沒有吃東西，或完全沒有排便？",
+        "en": "In the last {hours} hours, has it eaten nothing at all, or passed no droppings at all?"
+      },
+      "condition": {
+        "type": "owner_answer_yes",
+        "params": {
+          "hours": null
+        }
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "厭食與腸胃停滯是兔子的主要死因之一，延誤就醫會快速惡化。", "en": "Anorexia and gastrointestinal stasis are leading causes of death in pet rabbits and can deteriorate quickly." },
-      "owner_guidance": { "zh-TW": "請立即聯絡會看兔子的醫院。前往時注意保暖，並帶著最近的便便樣本或照片。", "en": "Contact a rabbit-savvy clinic now. Keep the rabbit warm on the way and bring recent droppings or photos." },
-      "evidence": ["oneill2020_rabbit", "oparil2019_rabbit_gi", "expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "厭食與腸胃停滯是兔子的主要死因之一，延誤就醫會快速惡化。",
+        "en": "Anorexia and gastrointestinal stasis are leading causes of death in pet rabbits and can deteriorate quickly."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即聯絡會看兔子的醫院。前往時注意保暖，並帶著最近的便便樣本或照片。",
+        "en": "Contact a rabbit-savvy clinic now. Keep the rabbit warm on the way and bring recent droppings or photos."
+      },
+      "evidence": [
+        "oneill2020_rabbit",
+        "oparil2019_rabbit_gi",
+        "expert_opinion_required"
+      ],
       "review_notes": "請審核小組決定 hours 的數值，並確認是否需要依幼年、老年分別設定。",
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，由規格作者起草，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，由規格作者起草，待審核"
+        }
+      ]
     },
     {
       "id": "rf.rabbit.respiratory_distress",
       "version": "0.1.0",
-      "question": { "zh-TW": "牠張口呼吸，或呼吸看起來非常吃力？", "en": "Is it breathing with its mouth open, or breathing with obvious effort?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "牠張口呼吸，或呼吸看起來非常吃力？",
+        "en": "Is it breathing with its mouth open, or breathing with obvious effort?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "兔子主要用鼻子呼吸，張口呼吸通常代表嚴重的呼吸困難。", "en": "Rabbits breathe mainly through the nose; open-mouth breathing usually indicates severe respiratory distress." },
-      "owner_guidance": { "zh-TW": "請立即就醫，移動時盡量減少驚嚇。", "en": "Seek care now and keep handling and stress to a minimum." },
-      "evidence": ["expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "兔子主要用鼻子呼吸，張口呼吸通常代表嚴重的呼吸困難。",
+        "en": "Rabbits breathe mainly through the nose; open-mouth breathing usually indicates severe respiratory distress."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫，移動時盡量減少驚嚇。",
+        "en": "Seek care now and keep handling and stress to a minimum."
+      },
+      "evidence": [
+        "expert_opinion_required"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.rabbit.neuro",
       "version": "0.1.0",
-      "question": { "zh-TW": "牠頭歪而且站不穩、在地上翻滾，或出現抽搐？", "en": "Does it have a head tilt with inability to stand, rolling, or seizures?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "牠頭歪而且站不穩、在地上翻滾，或出現抽搐？",
+        "en": "Does it have a head tilt with inability to stand, rolling, or seizures?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "急性神經症狀可能與中耳炎、E. cuniculi 等相關，需要盡快評估。", "en": "Acute neurological signs may relate to otitis, E. cuniculi and other causes and need prompt assessment." },
-      "owner_guidance": { "zh-TW": "請立即就醫，並用軟墊圍住，避免牠翻滾受傷。", "en": "Seek care now; pad the carrier to prevent injury from rolling." },
-      "evidence": ["oneill2020_rabbit", "ecuniculi_survey", "expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "急性神經症狀可能與中耳炎、E. cuniculi 等相關，需要盡快評估。",
+        "en": "Acute neurological signs may relate to otitis, E. cuniculi and other causes and need prompt assessment."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫，並用軟墊圍住，避免牠翻滾受傷。",
+        "en": "Seek care now; pad the carrier to prevent injury from rolling."
+      },
+      "evidence": [
+        "oneill2020_rabbit",
+        "ecuniculi_survey",
+        "expert_opinion_required"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.rabbit.bloat",
       "version": "0.1.0",
-      "question": { "zh-TW": "牠的肚子明顯脹大或摸起來很硬，而且精神很差？", "en": "Is its belly clearly swollen or hard, and is it very dull?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "牠的肚子明顯脹大或摸起來很硬，而且精神很差？",
+        "en": "Is its belly clearly swollen or hard, and is it very dull?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "腹部脹大加上精神差，可能代表胃擴張等急症。", "en": "A distended abdomen with depression may indicate gastric dilation or other emergencies." },
-      "owner_guidance": { "zh-TW": "請立即就醫，不要自行按摩肚子或餵食。", "en": "Seek care now; do not massage the belly or force-feed." },
-      "evidence": ["clauss2025_rabbit_xray", "expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "腹部脹大加上精神差，可能代表胃擴張等急症。",
+        "en": "A distended abdomen with depression may indicate gastric dilation or other emergencies."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫，不要自行按摩肚子或餵食。",
+        "en": "Seek care now; do not massage the belly or force-feed."
+      },
+      "evidence": [
+        "clauss2025_rabbit_xray",
+        "expert_opinion_required"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.rabbit.flystrike",
       "version": "0.1.0",
-      "question": { "zh-TW": "在屁股周圍或身上看到蛆、蟲卵？", "en": "Can you see maggots or fly eggs around its bottom or on its body?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "在屁股周圍或身上看到蛆、蟲卵？",
+        "en": "Can you see maggots or fly eggs around its bottom or on its body?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "蠅蛆症在英國研究中是兔子最常見的記錄死因。", "en": "Myiasis (flystrike) was the most common recorded cause of death in a large UK study." },
-      "owner_guidance": { "zh-TW": "請立即就醫。", "en": "Seek care immediately." },
-      "evidence": ["oneill2020_rabbit"],
+      "rationale": {
+        "zh-TW": "蠅蛆症在英國研究中是兔子最常見的記錄死因。",
+        "en": "Myiasis (flystrike) was the most common recorded cause of death in a large UK study."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫。",
+        "en": "Seek care immediately."
+      },
+      "evidence": [
+        "oneill2020_rabbit"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.rabbit.collapse",
       "version": "0.1.0",
-      "question": { "zh-TW": "牠側躺起不來、對呼喚沒有反應，或身體摸起來冰冷？", "en": "Is it lying on its side unable to get up, unresponsive, or cold to the touch?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "牠側躺起不來、對呼喚沒有反應，或身體摸起來冰冷？",
+        "en": "Is it lying on its side unable to get up, unresponsive, or cold to the touch?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "虛脫是兔子常見的記錄死因之一。", "en": "Recumbency or collapse is among the common recorded causes of death." },
-      "owner_guidance": { "zh-TW": "請立即就醫，途中注意保暖。", "en": "Seek care now and keep it warm on the way." },
-      "evidence": ["oneill2020_rabbit"],
+      "rationale": {
+        "zh-TW": "虛脫是兔子常見的記錄死因之一。",
+        "en": "Recumbency or collapse is among the common recorded causes of death."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫，途中注意保暖。",
+        "en": "Seek care now and keep it warm on the way."
+      },
+      "evidence": [
+        "oneill2020_rabbit"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.rabbit.urinary_obstruction",
       "version": "0.1.0",
-      "question": { "zh-TW": "牠一直用力想尿卻尿不出來，或尿中有明顯的血？", "en": "Is it straining to urinate with little or no urine, or is there obvious blood in the urine?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "牠一直用力想尿卻尿不出來，或尿中有明顯的血？",
+        "en": "Is it straining to urinate with little or no urine, or is there obvious blood in the urine?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "排尿困難可能代表尿路阻塞。", "en": "Straining without urine may indicate urinary obstruction." },
-      "owner_guidance": { "zh-TW": "請立即就醫。", "en": "Seek care immediately." },
-      "evidence": ["expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "排尿困難可能代表尿路阻塞。",
+        "en": "Straining without urine may indicate urinary obstruction."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫。",
+        "en": "Seek care immediately."
+      },
+      "evidence": [
+        "expert_opinion_required"
+      ],
       "review_notes": "兔子尿液本來就可能呈紅褐色（色素尿），題目措辭與分級請審核小組確認。",
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     },
     {
       "id": "rf.rabbit.trauma",
       "version": "0.1.0",
-      "question": { "zh-TW": "牠大量出血、疑似骨折，或被其他動物咬傷？", "en": "Is there heavy bleeding, a suspected fracture, or a bite from another animal?" },
-      "condition": { "type": "owner_answer_yes" },
+      "question": {
+        "zh-TW": "牠大量出血、疑似骨折，或被其他動物咬傷？",
+        "en": "Is there heavy bleeding, a suspected fracture, or a bite from another animal?"
+      },
+      "condition": {
+        "type": "owner_answer_yes"
+      },
       "level": "emergency",
-      "rationale": { "zh-TW": "外傷與動物咬傷需要盡快處理。", "en": "Trauma and animal bites need prompt treatment." },
-      "owner_guidance": { "zh-TW": "請立即就醫。", "en": "Seek care immediately." },
-      "evidence": ["expert_opinion_required"],
+      "rationale": {
+        "zh-TW": "外傷與動物咬傷需要盡快處理。",
+        "en": "Trauma and animal bites need prompt treatment."
+      },
+      "owner_guidance": {
+        "zh-TW": "請立即就醫。",
+        "en": "Seek care immediately."
+      },
+      "evidence": [
+        "expert_opinion_required"
+      ],
       "review_status": "draft",
       "reviewed_by": null,
       "reviewed_at": null,
-      "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，待審核" }]
+      "changelog": [
+        {
+          "version": "0.1.0",
+          "date": "2026-12-10",
+          "note": "初稿，待審核"
+        }
+      ]
     }
   ]
 }

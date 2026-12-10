@@ -267,6 +267,66 @@ class Alerts extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// One triage run (DATA_MODEL `TriageSession`, S7). Phase 0 only has the
+/// red-flag check (W1 step S1).
+@DataClassName('TriageSessionRow')
+class TriageSessions extends Table {
+  /// UUID v7.
+  TextColumn get id => text()();
+
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// Workflow name and version, e.g. `w1.red_flags@0.1.0`.
+  TextColumn get workflowVersion => text()();
+
+  /// Engine version (S7).
+  TextColumn get engineVersion => text()();
+
+  /// `red_flag`, `alert`, `manual` or `follow_up`.
+  TextColumn get entry => text()();
+
+  /// JSON: each step's inputs and outputs (answers, reasons).
+  TextColumn get steps => text()();
+
+  /// `emergency`, `urgent`, `unable` or `monitor`.
+  TextColumn get resultLevel => text()();
+
+  /// JSON list of candidates; empty until validated modules exist (S4).
+  TextColumn get candidates => text().withDefault(const Constant('[]'))();
+
+  /// JSON list of `{id, version}` for every rule consulted (S7).
+  TextColumn get ruleRefs => text()();
+
+  /// JSON list of `{id, version}` for every module consulted (S7).
+  TextColumn get moduleRefs => text().withDefault(const Constant('[]'))();
+
+  /// When to check again (UTC). Required for `monitor`.
+  DateTimeColumn get followUpAt => dateTime().nullable()();
+
+  /// Whether [followUpAt] is provisional (interval not yet reviewed).
+  BoolColumn get followUpProvisional =>
+      boolean().withDefault(const Constant(false))();
+
+  /// JSON outcome reported later, e.g. `{"follow_up": "improved"}`.
+  TextColumn get outcome => text().nullable()();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Last update time (UTC).
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => [
+    "CHECK (result_level <> 'monitor' OR follow_up_at IS NOT NULL)",
+  ];
+}
+
 /// The app's local database (drift + SQLCipher, DATA_MODEL).
 ///
 /// Later milestones add tables; every schema change bumps [schemaVersion],
@@ -280,6 +340,7 @@ class Alerts extends Table {
     Observations,
     Baselines,
     Alerts,
+    TriageSessions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -287,7 +348,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -297,6 +358,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.observations);
         await m.createTable(schema.baselines);
         await m.createTable(schema.alerts);
+      },
+      from2To3: (m, schema) async {
+        await m.createTable(schema.triageSessions);
       },
     ),
     beforeOpen: (details) async {

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Locale;
 import 'package:tancare/data/checkin_items.dart';
@@ -5,6 +8,9 @@ import 'package:tancare/data/checkin_repository.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/data/triage_repository.dart';
+import 'package:tancare/workflows/red_flag_workflow.dart';
+import 'package:triage_engine/triage_engine.dart';
 
 import '../helpers.dart';
 
@@ -13,6 +19,7 @@ import '../helpers.dart';
 void main() {
   late AppDatabase db;
   late String petId;
+  final sessions = <String, String>{};
 
   setUp(() async {
     db = memoryDatabase();
@@ -71,6 +78,40 @@ void main() {
             ),
           );
     }
+    // Red-flag results of every kind, and one follow-up already due so the
+    // home and profile pages pin the follow-up card.
+    final rules = RuleSet.fromJson(
+      jsonDecode(
+        File('assets/clinical/rabbit.red_flags.json').readAsStringSync(),
+      ),
+      mode: ContentMode.debug,
+    );
+    final triageClock = FakeIdClock(DateTime.utc(2026, 12, 8));
+    final workflow = RedFlagWorkflow(
+      TriageRepository(db, triageClock),
+      FakeReminderScheduler(),
+      triageClock,
+    );
+    Future<String> run({
+      bool ticked = false,
+      bool worse = false,
+      bool noRules = false,
+    }) async => (await workflow.run(
+      petId: petId,
+      rules: noRules ? null : rules,
+      answers: {
+        for (final (i, rule) in rules.rules.indexed) rule.id: ticked && i == 1,
+      },
+      entry: TriageEntry.redFlag,
+      texts: (title: 'T', body: 'B'),
+      ownerReportedWorse: worse,
+    )).session.id;
+    await run();
+    triageClock.time = clock.now();
+    sessions['monitor'] = await run();
+    sessions['emergency'] = await run(ticked: true);
+    sessions['urgent'] = await run(worse: true);
+    sessions['unable'] = await run(noRules: true);
   });
 
   final routes = {
@@ -79,6 +120,10 @@ void main() {
     'pet form': (String id) => '/pets/$id/edit',
     'check-in': (String id) => '/pets/$id/checkin',
     'emergency warning': (String id) => '/pets/$id/alerts/alert-1',
+    'red-flag check': (String id) => '/pets/$id/redflags?worse=1',
+    for (final kind in ['monitor', 'emergency', 'urgent', 'unable'])
+      'red-flag result, $kind': (String id) =>
+          '/pets/$id/triage/${sessions[kind]}?notified=1',
     'new pet form': (String id) => '/pets/new',
     'settings': (String id) => '/settings',
     'consent': (String id) => '/settings/consent',

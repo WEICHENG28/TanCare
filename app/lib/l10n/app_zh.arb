@@ -310,5 +310,86 @@
         "type": "String"
       }
     }
-  }
+  },
+  "redFlagAction": "紅旗快篩",
+  "redFlagTitle": "{name}的紅旗快篩",
+  "@redFlagTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "redFlagIntro": "現在有下面任何一項嗎？有的請打勾，沒有就直接按「完成」。",
+  "redFlagDone": "完成",
+  "redFlagParamPending": "（待獸醫設定）",
+  "redFlagUnavailable": "紅旗清單暫時無法載入。",
+  "redFlagUnavailableAction": "查看建議",
+  "redFlagYouTicked": "你勾選了：{item}",
+  "@redFlagYouTicked": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyRedFlagIntro": "{name}出現需要立即就醫的警訊。",
+  "@emergencyRedFlagIntro": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resultNoRedFlagsTitle": "目前沒有緊急警訊",
+  "resultNoRedFlagsBody": "你沒有勾選任何紅旗。這不代表一定沒有問題，請繼續觀察。",
+  "resultWatchTitle": "觀察重點",
+  "resultWatchIntro": "出現下面任何一項，請立刻再做一次快篩或就醫：",
+  "resultWatchCheckIn": "繼續每天打卡，記錄食量與便便。",
+  "resultNextCheck": "下次檢查時間：{time}",
+  "@resultNextCheck": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resultNextCheckProvisional": "這個時間是暫定的，正式的間隔還在等獸醫設定。",
+  "resultNextCheckNotified": "到時會通知你。",
+  "resultNextCheckSelf": "通知沒有開啟，請自己記得在這個時間再檢查。",
+  "resultUnableBody": "這次無法完成評估（快篩內容暫時無法使用）。為了安全，建議在 24 小時內諮詢會看這個物種的獸醫。",
+  "resultWorseBody": "你回報情況變差了。建議在 24 小時內就醫。",
+  "backToProfile": "回到寵物頁",
+  "followUpDueTitle": "該再檢查{name}一次了",
+  "@followUpDueTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "followUpDueBody": "上次快篩：{time}。現在情況如何？",
+  "@followUpDueBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "followUpBetter": "變好了",
+  "followUpSame": "差不多",
+  "followUpWorse": "變差了",
+  "followUpDismiss": "關閉提醒",
+  "followUpScheduledFor": "下次檢查：{time}",
+  "@followUpScheduledFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "followUpClosed": "已記錄，這次追蹤結束。",
+  "followUpNotificationTitle": "炭護",
+  "followUpNotificationBody": "該再做一次紅旗快篩了。",
+  "alertDoRedFlag": "做紅旗快篩"
 }

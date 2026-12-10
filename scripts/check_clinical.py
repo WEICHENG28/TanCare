@@ -5,6 +5,8 @@ Checks (docs/ARCHITECTURE.md section 6, SAFETY section 4):
 - rule file names match `file_id`, and `file_id` is `{species}.{kind}`;
 - rule IDs are unique, start with `rf.` (red flags) or `an.` (anomaly), and name the file's species;
 - the newest changelog entry matches each rule's version;
+- red-flag files have a `follow_up` entry (hours until the next check, W3) whose number
+  follows the same rule as other numbers: null until reviewed unless it cites evidence;
 - red-flag rules have a question, at most 8 per species (PRD F0.4 AC1), and every `{placeholder}`
   in a question is a condition param;
 - a draft whose only evidence is `expert_opinion_required` leaves every number null
@@ -81,6 +83,19 @@ def check_rule_file(name: str, data: dict[str, Any], seen: dict[str, str], repor
         report.problems.append(f"{name}: file must be named {species}.{kind}.json")
     if kind == "red_flags" and len(data["rules"]) > MAX_RED_FLAGS:
         report.problems.append(f"{name}: {len(data['rules'])} red flags, limit {MAX_RED_FLAGS}")
+    follow_up = data.get("follow_up")
+    if (
+        follow_up is not None
+        and follow_up["review_status"] == "draft"
+        and set(follow_up["evidence"]) == {EXPERT_OPINION}
+        and follow_up["hours"] is not None
+    ):
+        report.problems.append(
+            f"{name}: follow_up has hours but its only evidence is {EXPERT_OPINION}; "
+            "leave it null for the review panel"
+        )
+    elif follow_up is not None and follow_up["hours"] is None:
+        report.info.append(f"{name}: follow_up hours pending review")
     for rule in data["rules"]:
         rid = rule["id"]
         prefix, rule_species, _ = rid.split(".", 2)
