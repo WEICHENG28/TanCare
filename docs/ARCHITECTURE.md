@@ -72,6 +72,7 @@ tancare/
     rules/                  紅旗與異常規則
     questions/              問診題庫（Phase 1）
     reference_images/       參考圖的說明 JSON（圖檔另存）
+    vignettes/              規則的情境測試（固定輸入與預期分級，由 triage_engine 測試執行）
     evidence/               從文獻整理的關鍵數字，附出處
   modules/registry.json     疾病模組註冊表
   ml/                       訓練、評估、匯出

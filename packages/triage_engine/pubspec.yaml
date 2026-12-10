@@ -1,0 +1,12 @@
+name: triage_engine
+description: "TanCare triage engine: rules, baselines and level merging. Pure Dart, no UI and no I/O."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.2
+dev_dependencies:
+  test: ^1.34.0
+  very_good_analysis: ^11.1.0
+dependencies:
+  meta: ^1.19.0

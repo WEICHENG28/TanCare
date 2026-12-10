@@ -1,0 +1,128 @@
+{
+  "file_id": "hamster.red_flags.vignettes",
+  "rules_file": "hamster.red_flags",
+  "description": "紅旗快篩的情境測試：輸入固定的勾選結果，斷言分級與觸發的規則。由 packages/triage_engine/test/vignettes_test.dart 執行；scripts/check_clinical.py 確認每條規則都有觸發與不觸發的情境。",
+  "cases": [
+    {
+      "id": "hamster.none",
+      "description": "每一項都沒有勾選",
+      "answers": {
+        "rf.hamster.wet_tail": false,
+        "rf.hamster.no_food_water": false,
+        "rf.hamster.respiratory_distress": false,
+        "rf.hamster.collapse": false,
+        "rf.hamster.prolapse_bleeding": false
+      },
+      "expect": {
+        "level": "monitor",
+        "triggered": []
+      }
+    },
+    {
+      "id": "hamster.only.wet_tail",
+      "description": "只勾選 rf.hamster.wet_tail",
+      "answers": {
+        "rf.hamster.wet_tail": true,
+        "rf.hamster.no_food_water": false,
+        "rf.hamster.respiratory_distress": false,
+        "rf.hamster.collapse": false,
+        "rf.hamster.prolapse_bleeding": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.hamster.wet_tail"
+        ]
+      }
+    },
+    {
+      "id": "hamster.only.no_food_water",
+      "description": "只勾選 rf.hamster.no_food_water",
+      "answers": {
+        "rf.hamster.wet_tail": false,
+        "rf.hamster.no_food_water": true,
+        "rf.hamster.respiratory_distress": false,
+        "rf.hamster.collapse": false,
+        "rf.hamster.prolapse_bleeding": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.hamster.no_food_water"
+        ]
+      }
+    },
+    {
+      "id": "hamster.only.respiratory_distress",
+      "description": "只勾選 rf.hamster.respiratory_distress",
+      "answers": {
+        "rf.hamster.wet_tail": false,
+        "rf.hamster.no_food_water": false,
+        "rf.hamster.respiratory_distress": true,
+        "rf.hamster.collapse": false,
+        "rf.hamster.prolapse_bleeding": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.hamster.respiratory_distress"
+        ]
+      }
+    },
+    {
+      "id": "hamster.only.collapse",
+      "description": "只勾選 rf.hamster.collapse",
+      "answers": {
+        "rf.hamster.wet_tail": false,
+        "rf.hamster.no_food_water": false,
+        "rf.hamster.respiratory_distress": false,
+        "rf.hamster.collapse": true,
+        "rf.hamster.prolapse_bleeding": false
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.hamster.collapse"
+        ]
+      }
+    },
+    {
+      "id": "hamster.only.prolapse_bleeding",
+      "description": "只勾選 rf.hamster.prolapse_bleeding",
+      "answers": {
+        "rf.hamster.wet_tail": false,
+        "rf.hamster.no_food_water": false,
+        "rf.hamster.respiratory_distress": false,
+        "rf.hamster.collapse": false,
+        "rf.hamster.prolapse_bleeding": true
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.hamster.prolapse_bleeding"
+        ]
+      }
+    },
+    {
+      "id": "hamster.all",
+      "description": "全部勾選",
+      "answers": {
+        "rf.hamster.wet_tail": true,
+        "rf.hamster.no_food_water": true,
+        "rf.hamster.respiratory_distress": true,
+        "rf.hamster.collapse": true,
+        "rf.hamster.prolapse_bleeding": true
+      },
+      "expect": {
+        "level": "emergency",
+        "triggered": [
+          "rf.hamster.wet_tail",
+          "rf.hamster.no_food_water",
+          "rf.hamster.respiratory_distress",
+          "rf.hamster.collapse",
+          "rf.hamster.prolapse_bleeding"
+        ]
+      }
+    }
+  ]
+}

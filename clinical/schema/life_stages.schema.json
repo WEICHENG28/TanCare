@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WEICHENG28/TanCare/clinical/schema/life_stages.schema.json",
+  "title": "TanCare life-stage table (F0.1 AC3, F1.6)",
+  "type": "object",
+  "required": ["file_id", "version", "review_status", "reviewed_by", "reviewed_at", "changelog", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "file_id": { "const": "species.life_stages" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string" },
+    "review_status": { "enum": ["draft", "vet_approved", "deprecated"] },
+    "reviewed_by": { "type": ["array", "null"], "items": { "type": "string" } },
+    "reviewed_at": { "type": ["string", "null"], "format": "date" },
+    "changelog": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["version", "date", "note"],
+        "additionalProperties": false,
+        "properties": { "version": { "type": "string" }, "date": { "type": "string", "format": "date" }, "note": { "type": "string" } }
+      }
+    },
+    "entries": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["species", "group", "adult_from_months", "senior_from_years", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "species": { "enum": ["rabbit", "hamster", "guinea_pig", "tortoise", "parrot"] },
+        "group": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size_class": { "enum": ["small", "medium", "large"] },
+            "subspecies": { "type": "string" }
+          }
+        },
+        "adult_from_months": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "senior_from_years": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "notes": { "type": "string", "description": "Literature hints for reviewers. Never used as values." },
+        "evidence": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "review_status": { "const": "vet_approved" } } },
+      "then": {
+        "properties": {
+          "reviewed_by": { "type": "array", "minItems": 1 },
+          "reviewed_at": { "type": "string" },
+          "entries": {
+            "items": {
+              "properties": { "adult_from_months": { "type": "number" }, "senior_from_years": { "type": "number" } }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_comment": "Owner-facing copy rules (SAFETY section 6, S2, S9), used by scripts/check_copy.py. Terms are matched case-insensitively. The drug list is a starting set for exotic-pet practice, not complete: add names when you meet them. An exception needs a reason and must be reviewed in the PR.",
+  "banned_phrases": {
+    "zh": ["診斷", "確診", "沒事", "不用看醫生", "不需要看醫生", "不必看醫生", "不用就醫", "不需要就醫", "很健康", "是健康的", "健康狀況良好", "完全健康"],
+    "en": ["diagnose", "diagnosis", "diagnoses", "diagnosed", "diagnosing", "diagnostic", "healthy", "no need to see a vet", "nothing to worry about", "nothing wrong"]
+  },
+  "dose_patterns": [
+    "\\d+(?:\\.\\d+)?\\s*(?:mg|mcg|µg|ug|ml|iu)\\b",
+    "\\b(?:mg|ml|mcg|µg)\\s*/\\s*kg\\b",
+    "毫克",
+    "毫升\\s*/\\s*公斤"
+  ],
+  "drug_names": [
+    "meloxicam", "enrofloxacin", "marbofloxacin", "ivermectin", "selamectin", "moxidectin",
+    "fenbendazole", "ponazuril", "toltrazuril", "metoclopramide", "cisapride", "simethicone",
+    "buprenorphine", "butorphanol", "tramadol", "gabapentin", "ranitidine", "famotidine",
+    "trimethoprim", "sulfamethoxazole", "amoxicillin", "penicillin", "chloramphenicol",
+    "doxycycline", "oxytetracycline", "metronidazole", "ketamine", "fipronil",
+    "美洛昔康", "恩諾沙星", "伊維菌素", "塞拉菌素", "芬苯達唑", "胃復安", "西沙必利",
+    "二甲基矽油", "丁基原啡因", "曲馬多", "加巴噴丁", "甲硝唑", "氟虫腈"
+  ],
+  "exceptions": []
+}

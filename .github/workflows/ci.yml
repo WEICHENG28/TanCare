@@ -1,10 +1,11 @@
 # CI for every push to main and every pull request (docs/ARCHITECTURE.md section 6).
-# Jobs still to come with later milestones: clinical + copy + release-gate (M0.3).
+# release-gate runs only on release branches and version tags. ios-build comes later (M0.9).
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -42,6 +43,18 @@ jobs:
       - run: flutter test --coverage
       - name: Coverage >= 80 %
         run: uv run python ../scripts/check_coverage.py coverage/lcov.info --min 80 --exclude 'lib/l10n/gen/*'
+      # packages/triage_engine: pure Dart, 100 % line coverage, runs the clinical vignettes.
+      - run: dart pub get
+        working-directory: packages/triage_engine
+      - run: dart format --output=none --set-exit-if-changed .
+        working-directory: packages/triage_engine
+      - run: dart analyze --fatal-infos
+        working-directory: packages/triage_engine
+      - run: dart test --coverage-path=coverage/lcov.info
+        working-directory: packages/triage_engine
+      - name: triage_engine coverage = 100 %
+        run: uv run python scripts/check_coverage.py packages/triage_engine/coverage/lcov.info --min 100
+        working-directory: .
 
   licenses:
     name: licenses (dependency allowlist)
@@ -57,7 +70,10 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: flutter pub get
         working-directory: app
+      - run: dart pub get
+        working-directory: packages/triage_engine
       - run: uv run python scripts/check_licenses.py app
+      - run: uv run python scripts/check_licenses.py packages/triage_engine
 
   python:
     name: python (ruff, mypy, pytest)
@@ -71,8 +87,38 @@ jobs:
       - run: uv run ruff check .
       - run: uv run mypy
       - run: uv run pytest
-      - name: Evidence files (schema, manifest ids, fact ids)
-        run: uv run python scripts/check_evidence.py
+
+  clinical:
+    name: clinical (schema, rule ids, vignette coverage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run python scripts/check_clinical.py
+      - run: uv run python scripts/check_evidence.py
+
+  copy:
+    name: copy (banned words, doses, drug names)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run python scripts/check_copy.py
+
+  release-gate:
+    name: release-gate (S6, vet_approved only)
+    if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run python scripts/check_clinical_release.py
 
   secrets:
     name: secrets (gitleaks)

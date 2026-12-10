@@ -1,9 +1,11 @@
 {
   "file_id": "species.life_stages",
+  "version": "0.1.0",
   "description": "生命階段表草稿。用於生命階段顯示、事前機率與分級門檻（F0.1、F1.6）。所有年齡數值為 null，待獸醫審核小組決定；notes 只放文獻提示，不得直接當成數值使用。",
   "review_status": "draft",
   "reviewed_by": null,
   "reviewed_at": null,
+  "changelog": [{ "version": "0.1.0", "date": "2026-12-10", "note": "初稿，所有年齡數值待審核" }],
   "entries": [
     {
       "species": "rabbit",
