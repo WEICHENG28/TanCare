@@ -7,6 +7,7 @@ import 'package:tancare/features/avatar/pet_avatar.dart';
 import 'package:tancare/features/pets/pet_labels.dart';
 import 'package:tancare/features/triage/follow_up_card.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
+import 'package:triage_engine/triage_engine.dart' show ContentMode;
 
 /// Home: the owner's pets (F0.1 AC1).
 class PetListPage extends ConsumerWidget {
@@ -63,6 +64,7 @@ class _PetList extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
       children: [
+        const InternalBuildBanner(),
         DueFollowUps(pets: pets),
         if (pets.isEmpty) ...[
           Text(l10n.homeTagline, style: textTheme.titleMedium),
@@ -119,6 +121,34 @@ class _PetTile extends StatelessWidget {
                 ],
               ),
         onTap: () => context.go('/pets/${pet.id}'),
+      ),
+    );
+  }
+}
+
+/// Marks the internal build, which carries draft clinical content (S6),
+/// so it is never mistaken for the test build owners receive.
+class InternalBuildBanner extends ConsumerWidget {
+  /// Creates the banner.
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(contentModeProvider) != ContentMode.debug) {
+      return const SizedBox.shrink();
+    }
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      color: scheme.tertiaryContainer,
+      child: ListTile(
+        leading: Icon(
+          Icons.science_outlined,
+          color: scheme.onTertiaryContainer,
+        ),
+        title: Text(
+          AppLocalizations.of(context).internalBuildBanner,
+          style: TextStyle(color: scheme.onTertiaryContainer),
+        ),
       ),
     );
   }

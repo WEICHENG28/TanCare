@@ -391,5 +391,15 @@
   "coatGrey": "Grey",
   "coatBlack": "Black",
   "coatGreen": "Green",
-  "coatBlue": "Blue"
+  "coatBlue": "Blue",
+  "aboutTitle": "About TanCare",
+  "aboutVersion": "Version {version}",
+  "aboutBuildInternal": "Internal build: includes content still waiting for vet review. For development and internal testing only.",
+  "aboutBuildTest": "Test build: uses vet-approved content only.",
+  "feedbackTitle": "Report a problem or suggestion",
+  "feedbackHelp": "Opens a GitHub form. Please leave out personal details about you or your pet.",
+  "licensesTitle": "Licences",
+  "licensesLegalese": "TanCare is open source, licensed under Apache-2.0.",
+  "internalBuildBanner": "Internal build: includes content waiting for vet review. Do not give it to owners.",
+  "redFlagPendingReview": "The red-flag check is still waiting for vet review, so it cannot assess anything yet. If something feels wrong, contact a vet who sees {species}."
 }
