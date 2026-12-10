@@ -1,0 +1,55 @@
+# 機密
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+key.properties
+GoogleService-Info.plist
+google-services.json
+
+# 資料、論文、模型一律不進 Git（存在 D:\TanCare_app\data、research、models）
+/data/
+/research/
+/models/
+*.pdf
+*.tflite
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+!app/assets/models/README.md
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+*.iml
+
+# Python
+__pycache__/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# 編輯器與系統
+.idea/
+.DS_Store
+Thumbs.db
+
+# 打包產生的臨床資料（由 clinical/ 產生，不手改）
+app/assets/clinical/generated/

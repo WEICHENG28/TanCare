@@ -1,0 +1,11 @@
+{
+  "@@locale": "zh",
+  "appTitle": "炭護",
+  "@appTitle": { "description": "App name shown in the title bar and launcher." },
+  "homeTagline": "記得你的小動物的「正常」，更早發現異狀，更快找到對的醫生。",
+  "@homeTagline": { "description": "One-line product description on the placeholder home screen." },
+  "homeInDevelopment": "開發中：第一個版本還在準備。",
+  "@homeInDevelopment": { "description": "Notice that the app is still under development." },
+  "disclaimer": "炭護提供健康評估與就醫建議，不能取代獸醫診療。",
+  "@disclaimer": { "description": "Fixed disclaimer. Must never claim to diagnose (SAFETY S9)." }
+}

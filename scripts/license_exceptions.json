@@ -1,0 +1,11 @@
+{
+  "description": "Packages whose license cannot be detected automatically but has been checked by hand. Every entry needs a reason. GPL-family licenses need an ADR first (AGENTS.md section 5).",
+  "packages": {
+    "flutter_localizations": {
+      "reason": "Part of the Flutter SDK; covered by the SDK's BSD-3-Clause LICENSE at the repository root (tools/flutter/LICENSE)."
+    },
+    "flutter_test": {
+      "reason": "Part of the Flutter SDK; covered by the SDK's BSD-3-Clause LICENSE at the repository root (tools/flutter/LICENSE). Dev dependency, not shipped."
+    }
+  }
+}

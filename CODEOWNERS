@@ -1,0 +1,7 @@
+# 臨床內容必須由獸醫審核小組核准（SAFETY 第 4 節）
+# 審核小組成立後，把下方的 @vet-reviewers 換成實際的 GitHub 帳號或團隊。
+# 在換掉之前，所有臨床內容都維持 draft，release gate 會擋下。
+
+/clinical/           @vet-reviewers
+/modules/registry.json  @vet-reviewers
+/docs/SAFETY_AND_CLINICAL_GOVERNANCE.md  @vet-reviewers

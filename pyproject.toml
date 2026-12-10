@@ -1,0 +1,42 @@
+[project]
+name = "tancare-tools"
+version = "0.1.0"
+description = "Repository tooling for TanCare: CI checks, clinical content validation, research helpers."
+requires-python = "==3.13.*"
+license = "Apache-2.0"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "mypy",
+  "pytest",
+  "pytest-cov",
+  "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = ["app", "packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF", "PTH", "C4", "PL"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "PLR2004"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["scripts"]
+mypy_path = "scripts"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["scripts/tests"]
+pythonpath = ["scripts"]
+addopts = "--strict-markers -ra"

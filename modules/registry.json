@@ -1,0 +1,4 @@
+{
+  "description": "疾病模組註冊表（S4）。只有 validated_for 非空、且 validation_report 已由獸醫審核小組簽核的模組，才會在 release build 中載入。",
+  "modules": []
+}

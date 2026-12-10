@@ -1,0 +1,57 @@
+{
+  "file_id": "species.life_stages",
+  "description": "生命階段表草稿。用於生命階段顯示、事前機率與分級門檻（F0.1、F1.6）。所有年齡數值為 null，待獸醫審核小組決定；notes 只放文獻提示，不得直接當成數值使用。",
+  "review_status": "draft",
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "entries": [
+    {
+      "species": "rabbit",
+      "group": { "size_class": "small" },
+      "adult_from_months": null,
+      "senior_from_years": null,
+      "notes": "壽命常見 5–10 年，近年更長（geriatric_rabbit_review）。體型影響壽命，大型品種較早老化；飼主團體的數字不是同儕審查資料。",
+      "evidence": ["geriatric_rabbit_review", "expert_opinion_required"]
+    },
+    {
+      "species": "rabbit",
+      "group": { "size_class": "medium" },
+      "adult_from_months": null,
+      "senior_from_years": null,
+      "notes": "同上。",
+      "evidence": ["geriatric_rabbit_review", "expert_opinion_required"]
+    },
+    {
+      "species": "rabbit",
+      "group": { "size_class": "large" },
+      "adult_from_months": null,
+      "senior_from_years": null,
+      "notes": "同上。",
+      "evidence": ["geriatric_rabbit_review", "expert_opinion_required"]
+    },
+    {
+      "species": "hamster",
+      "group": { "subspecies": "syrian" },
+      "adult_from_months": null,
+      "senior_from_years": null,
+      "notes": "英國研究中倉鼠的死亡中位年齡為 1.75 歲（oneill2022_hamster）。",
+      "evidence": ["oneill2022_hamster", "expert_opinion_required"]
+    },
+    {
+      "species": "hamster",
+      "group": { "subspecies": "dwarf" },
+      "adult_from_months": null,
+      "senior_from_years": null,
+      "notes": "三線鼠腫瘤盛行率高（kondo2008_hamster_tumors）。",
+      "evidence": ["oneill2022_hamster", "kondo2008_hamster_tumors", "expert_opinion_required"]
+    },
+    {
+      "species": "guinea_pig",
+      "group": {},
+      "adult_from_months": null,
+      "senior_from_years": null,
+      "notes": "英國研究中死亡中位年齡約 4 歲；腫瘤在 3 歲後較常見（oneill2024_guinea_pig、pvb2023_rodent_tumors）。",
+      "evidence": ["oneill2024_guinea_pig", "pvb2023_rodent_tumors", "expert_opinion_required"]
+    }
+  ]
+}

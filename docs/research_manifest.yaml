@@ -1,0 +1,188 @@
+# 文獻與資料集清單
+# access:
+#   open      = 開放取用，agent 自動下載 PDF 到 D:\TanCare_app\research\papers\{id}.pdf
+#   paywalled = 需付費或機構權限；agent 只整理摘要層級資訊，並列入 HUMAN_TASKS 讓使用者決定是否取得
+#   request   = 需填表或寄信申請（見 HUMAN_TASKS C 區）
+#   web       = 網頁或官方資料，agent 存成文字快照到 research\web\
+# use: 這份資料在本專案的用途
+# 下載前 agent 需再次確認連結有效；連結失效時以 DOI 或標題搜尋，不得用盜版來源。
+
+epidemiology:
+  - id: oneill2020_rabbit
+    title: "Morbidity and mortality of domestic rabbits under primary veterinary care in England"
+    venue: "Vet Rec 2020"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7279133"
+    access: open
+    use: [prior_probabilities, red_flags, module_priority]
+  - id: oneill2024_guinea_pig
+    title: "Demography, commonly diagnosed disorders and mortality of guinea pigs under primary veterinary care in the UK in 2019"
+    venue: "PLoS ONE 2024"
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10971687/"
+    access: open
+    use: [prior_probabilities, life_stage, sex_effects]
+  - id: oneill2022_hamster
+    title: "Demography, disorders and mortality of pet hamsters under primary veterinary care in the UK in 2016"
+    venue: "J Small Anim Pract 2022"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796486/"
+    access: open
+    use: [prior_probabilities, life_stage, module_priority]
+  - id: hornby2025_chelonia
+    title: "Demography, commonly recorded disorders and mortality in chelonia under UK primary veterinary care"
+    venue: "PLoS ONE 2025"
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11981187/"
+    access: open
+    use: [phase3_tortoise]
+  - id: vetcompass2025_rabbit_dental
+    title: "Rabbit dental disease under UK primary veterinary care (VetCompass)"
+    venue: "Vet Rec 2025"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12412282"
+    access: open
+    use: [rabbit_incisor_malocclusion]
+  - id: vetcompass_rabbit_conformation
+    title: "Conformation-associated health in pet rabbits in the UK (infographic)"
+    url: "https://www.rvc.ac.uk/Media/Default/VetCompass/240708%20Conformation-associated%20health%20in%20pet%20rabbits%20in%20the%20UK%20(5).pdf"
+    access: open
+    use: [breed_effects]
+  - id: oparil2019_rabbit_gi
+    title: "Clinical characteristics and short-term outcomes for rabbits with signs of gastrointestinal tract dysfunction: 117 cases"
+    venue: "JAVMA 2019"
+    url: "https://pubmed.ncbi.nlm.nih.gov/31517584/"
+    access: paywalled
+    use: [rabbit_gi_stasis_alert]
+  - id: minarikova2015_guinea_pig
+    title: "Diseases in pet guinea pigs: a retrospective study in 1000 animals"
+    venue: "Vet Rec 2015"
+    url: "https://pubmed.ncbi.nlm.nih.gov/26198213"
+    access: paywalled
+    use: [prior_probabilities, sex_effects]
+  - id: kondo2008_hamster_tumors
+    title: "Spontaneous tumors in domestic hamsters"
+    venue: "2008"
+    url: "https://agris.fao.org/search/en/records/65dfc75763b8185d9caed537"
+    access: paywalled
+    use: [life_stage, sex_effects]
+  - id: pvb2023_rodent_tumors
+    title: "Tumoriform lesions in pet rodents (2014-2022)"
+    venue: "Pesq Vet Bras"
+    url: "https://www.scielo.br/j/pvb/a/ZjCM7Tzc9Fv8GTdF9YjG8Zt/?lang=en"
+    access: open
+    use: [life_stage]
+  - id: geriatric_rabbit_review
+    title: "Geriatric rabbit disorders"
+    venue: "Vet Clin North Am Exot Anim Pract"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7129804"
+    access: open
+    use: [life_stage]
+  - id: ucdavis_gp_skin
+    title: "Skin diseases in companion guinea pigs: 293 cases"
+    url: "https://escholarship.org/uc/item/84k6226r"
+    access: open
+    use: [guinea_pig_skin]
+  - id: ecuniculi_survey
+    title: "E. cuniculi infection in rabbits: international survey of veterinarians"
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11591500/"
+    access: open
+    use: [rabbit_head_tilt_video]
+  - id: feather_damage_japan2021
+    title: "Prevalence and risk factors for feather-damaging behavior in psittacine birds: Japanese nationwide survey"
+    venue: "PLoS ONE 2021"
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8279392/"
+    access: open
+    use: [phase3_parrot]
+
+ai_methods:
+  - id: feighelstein2023_rabbit_pain
+    title: "Deep learning for video-based automated pain recognition in rabbits"
+    venue: "Sci Rep 2023"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10482887"
+    access: open
+    use: [rabbit_pain_video]
+  - id: clauss2025_rabbit_xray
+    title: "Hybrid CNN-Vision Transformer for rabbit gastric dilation classification"
+    venue: "NeurIPS 2025 (slides)"
+    url: "https://neurips.cc/media/neurips-2025/Slides/133025.pdf"
+    access: open
+    use: [rabbit_xray_gastric_dilation]
+  - id: arnold2023_rgs
+    title: "An automated rat grimace scale for the assessment of pain"
+    venue: "Sci Rep 2023"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620195"
+    access: open
+    use: [rodent_pain]
+  - id: banzato2021_canine_thorax
+    title: "Automatic classification of canine thoracic radiographs using deep learning"
+    venue: "Sci Rep 2021"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7889925/"
+    access: open
+    use: [method_reference]
+  - id: liang2023_dog_feces
+    title: "A fine-grained image classification approach for dog feces using MC-SCMNet"
+    venue: "Animals 2023"
+    url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10215312/"
+    access: open
+    use: [rabbit_feces_form]
+  - id: xiao2025_vet_dl_review
+    title: "Review of applications of deep learning in veterinary diagnostics and animal health"
+    venue: "Front Vet Sci 2025"
+    url: "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2025.1511522/full"
+    access: open
+    use: [background]
+  - id: bean2026_llm_public
+    title: "Reliability of LLMs as medical assistants for the general public: a randomized preregistered study"
+    venue: "Nat Med 2026"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/"
+    access: open
+    use: [design_rationale]
+  - id: alonsosousa2025_llm_vet_exam
+    title: "Performance of LLMs on veterinary undergraduate multiple-choice examinations"
+    venue: "Front Vet Sci 2025"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12418517/"
+    access: open
+    use: [benchmark_design]
+  - id: bsfs2016_reliability
+    title: "Bristol Stool Form Scale reliability and agreement decreases when determining Rome III stool form designations"
+    venue: "Neurogastroenterol Motil 2016"
+    url: "https://pubmed.ncbi.nlm.nih.gov/26690980/"
+    access: paywalled
+    use: [reference_image_design]
+  - id: mazeas2022_gamification
+    title: "Evaluating the effectiveness of gamification on physical activity: systematic review and meta-analysis of RCTs"
+    venue: "J Med Internet Res 2022"
+    url: "https://jmir.org/2022/1/e26779"
+    access: open
+    use: [avatar_checkin_design]
+
+education:
+  - id: wills2020_uk_vet_confidence
+    title: "Confidence of veterinary surgeons in the UK in treating and diagnosing exotic pet species"
+    venue: "Vet Rec 2020"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7365564"
+    access: open
+    use: [vet_portal_rationale]
+
+datasets:
+  - id: petface
+    title: "PetFace: a large-scale dataset and benchmark for animal identification (ECCV 2024)"
+    url: "https://dahlian00.github.io/PetFacePage"
+    access: request
+    license_note: "研究用途限定；商用需另洽作者"
+    use: [pretraining_face, avatar_palette]
+  - id: ap10k
+    title: "AP-10K: a benchmark for animal pose estimation in the wild (NeurIPS 2021)"
+    url: "https://github.com/AlexTheBad/AP10K"
+    access: open
+    license_note: "下載前確認授權條款"
+    use: [pretraining_pose]
+  - id: roboflow_rabbit_feces
+    title: "Roboflow Universe: rabbit feces 2"
+    url: "https://universe.roboflow.com/miji-place/rabbit-feces-2"
+    access: open
+    license_note: "社群資料，品質與來源不明，只能用於初期定位測試，不能當金標準"
+    use: [feces_detection_smoke_test]
+
+taiwan_context:
+  - id: tw_moa_rabbit_guide
+    title: "農業部動物保護資訊網：寵物兔飼養相關指南"
+    url: "https://animal.moa.gov.tw/"
+    access: web
+    use: [zh_tw_care_content]

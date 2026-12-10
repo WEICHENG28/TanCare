@@ -1,0 +1,17 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    - build/**
+    - lib/l10n/gen/**
+    - android/**
+    - ios/**
+
+linter:
+  rules:
+    # Public API docs are required in packages/, not in the app itself.
+    public_member_api_docs: false
