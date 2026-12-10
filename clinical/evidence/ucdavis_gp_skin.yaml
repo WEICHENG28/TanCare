@@ -1,0 +1,34 @@
+source_id: ucdavis_gp_skin
+citation: "White SD, Guzman DS, Paul-Murphy J, Hawkins MG. Skin diseases in companion guinea pigs (Cavia porcellus): a retrospective study of 293 cases seen at the Veterinary Medical Teaching Hospital, University of California at Davis (1990-2015). Vet Dermatol 2016;27(5):395-e100."
+url: https://doi.org/10.1111/vde.12348
+doi: 10.1111/vde.12348
+access: paywalled
+evidence_type: retrospective_case_series
+population: "Single university referral/teaching hospital (VMTH, UC Davis, northern California), 1 Jan 1990 to 31 Jul 2015. 580 guinea pigs seen; 293 with skin disease met inclusion criteria."
+uses: [guinea_pig_skin]
+caveats:
+  - "Abstract-level extraction only: eScholarship lists the item but states it is not available for download there, and the full text is paywalled on Wiley. Per-disease counts and percentages are not extracted (see HUMAN_TASKS C7)."
+  - "Teaching-hospital caseload in one US region over 25 years; prevalence is not representative of guinea pigs in primary care or in Taiwan."
+  - "The abstract names ivermectin/selamectin for ectoparasite treatment; drug names must never reach owner-facing content (AGENTS.md S2)."
+facts:
+  - id: guinea_pig.skin.share_with_skin_disease
+    statement: "Share of guinea pigs seen at the hospital that had skin disease (293/580)"
+    value: 50
+    unit: percent
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.skin.presented_for_other_reason
+    statement: "Share of skin-disease cases that were presented for non-dermatological reasons (154/293); supports prompting a skin check in every guinea pig visit or log"
+    value: 52
+    unit: percent
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.skin.dermatophytosis_cases
+    statement: "Confirmed Trichophyton mentagrophytes dermatophytosis cases among the 293; most common conditions were pododermatitis and Trixacarus caviae or lice infestation"
+    value: 2
+    unit: cases
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
