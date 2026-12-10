@@ -226,6 +226,40 @@ def test_every_red_flag_needs_trigger_and_non_trigger_vignettes(tmp_path: Path) 
     ]
 
 
+def anomaly_case(cid: str, triggered: list[str]) -> dict[str, Any]:
+    return {
+        "id": cid,
+        "description": cid,
+        "now": "2026-12-31T20:00",
+        "observations": [
+            {"metric": "food_intake", "value": 0, "unit": "scale3", "at": "2026-12-31T19:00"}
+        ],
+        "expect": {"level": "emergency" if triggered else "none", "triggered": triggered},
+    }
+
+
+def test_anomaly_vignettes(tmp_path: Path) -> None:
+    rules = rule_file("rabbit", "anomaly", [anomaly("an.rabbit.a", {"hours": 12}, ["src_a"])])
+    files = good_files() | {"clinical/rules/rabbit.anomaly.json": rules}
+    path = "clinical/vignettes/rabbit.anomaly.vignettes.json"
+    files[path] = vignettes("rabbit.anomaly", [anomaly_case("hit", ["an.rabbit.a"])])
+    assert problems_for(tmp_path, files) == [
+        "rabbit.anomaly: an.rabbit.a has no vignette where it does not trigger"
+    ]
+    files[path]["cases"].append(anomaly_case("miss", []))
+    assert problems_for(tmp_path, files) == []
+    # Red-flag style answers in an anomaly file, and the reverse, are refused.
+    files[path]["cases"].append(case("wrong", {"an.rabbit.a": True}, "emergency", []))
+    assert "rabbit.anomaly.vignettes.json: wrong must use now and observations" in problems_for(
+        tmp_path, files
+    )
+    files[path]["cases"].pop()
+    files["clinical/vignettes/rabbit.red_flags.vignettes.json"]["cases"].append(
+        anomaly_case("obs", [])
+    )
+    assert "rabbit.red_flags.vignettes.json: obs must use answers" in problems_for(tmp_path, files)
+
+
 def test_rules_without_any_vignette_file(tmp_path: Path) -> None:
     files = {"clinical/rules/rabbit.red_flags.json": GOOD_RULES}
     assert len(problems_for(tmp_path, files)) == 2

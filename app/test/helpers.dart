@@ -3,13 +3,17 @@ import 'dart:io';
 import 'package:drift/drift.dart' show DatabaseConnection;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tancare/app.dart';
 import 'package:tancare/core/providers.dart';
+import 'package:tancare/core/reminders.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/features/alerts/alert_widgets.dart';
 import 'package:tancare/features/settings/settings_page.dart';
+import 'package:triage_engine/triage_engine.dart';
 
 /// Fixed clock with sequential, time-ordered IDs.
 class FakeIdClock implements IdClock {
@@ -37,6 +41,47 @@ class ShareRecorder {
   Future<void> call(File file) async => files.add(file);
 }
 
+/// Records reminder scheduling instead of using the device.
+class FakeReminderScheduler implements ReminderScheduler {
+  new({this.allow = true});
+
+  /// Whether permission is granted.
+  bool allow;
+
+  /// Scheduled (hour, minute, title, body), newest last.
+  final List<(int, int, String, String)> scheduled = [];
+
+  /// Number of cancel calls.
+  int cancels = 0;
+
+  @override
+  Future<bool> requestPermission() async => allow;
+
+  @override
+  Future<void> scheduleDaily({
+    required int hour,
+    required int minute,
+    required String title,
+    required String body,
+  }) async => scheduled.add((hour, minute, title, body));
+
+  @override
+  Future<void> cancel() async => cancels++;
+}
+
+/// Records URLs instead of opening them.
+class UrlRecorder {
+  final List<Uri> opened = [];
+
+  /// What opening returns.
+  bool succeed = true;
+
+  Future<bool> call(Uri uri) async {
+    opened.add(uri);
+    return succeed;
+  }
+}
+
 /// Pumps the whole app on an in-memory database.
 Future<void> pumpTanCare(
   WidgetTester tester, {
@@ -46,6 +91,9 @@ Future<void> pumpTanCare(
   List<Locale> deviceLocales = const [Locale('zh', 'TW')],
   Directory? exportDir,
   ShareRecorder? share,
+  FakeReminderScheduler? reminders,
+  UrlRecorder? urls,
+  List<Override> overrides = const [],
   double textScale = 1,
 }) async {
   // A tall phone-sized screen so whole pages are built.
@@ -64,6 +112,11 @@ Future<void> pumpTanCare(
         idClockProvider.overrideWithValue(clock ?? FakeIdClock()),
         exportDirProvider.overrideWith((ref) async => dir),
         shareFileProvider.overrideWithValue((share ?? ShareRecorder()).call),
+        reminderSchedulerProvider.overrideWithValue(
+          reminders ?? FakeReminderScheduler(),
+        ),
+        openUrlProvider.overrideWithValue((urls ?? UrlRecorder()).call),
+        ...overrides,
       ],
       child: TanCareApp(initialLocation: initialLocation),
     ),
@@ -76,4 +129,51 @@ Future<void> pumpTanCare(
 Future<void> unmount(WidgetTester tester, AppDatabase db) async {
   await tester.pumpWidget(const SizedBox());
   await db.close();
+}
+
+/// Scrolls the page until [finder] is built, then fully on screen.
+Future<void> scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+}
+
+/// Anomaly rules with test numbers (not clinical values): food at 0 for
+/// 12 hours → [foodLevel]; droppings at 0 for 12 hours → [fecesLevel].
+RuleSet testAnomalyRules({
+  String foodLevel = 'emergency',
+  String fecesLevel = 'urgent',
+  bool pendingFeces = false,
+}) {
+  Map<String, Object?> rule(String id, String metric, String level, num? h) => {
+    'id': id,
+    'version': '9.9.9',
+    'condition': {
+      'type': 'absolute_zero_for_hours',
+      'metric': metric,
+      'params': {'hours': h},
+    },
+    'level': level,
+    'review_status': 'draft',
+    'rationale': {'zh-TW': '測試說明 $id', 'en': 'Test reason $id'},
+    'owner_guidance': {'zh-TW': '測試建議 $id', 'en': 'Test advice $id'},
+  };
+  return RuleSet.fromJson({
+    'file_id': 'rabbit.anomaly',
+    'species': 'rabbit',
+    'kind': 'anomaly',
+    'rules': [
+      rule('an.rabbit.t_food', 'food_intake', foodLevel, 12),
+      rule(
+        'an.rabbit.t_feces',
+        'feces_count',
+        fecesLevel,
+        pendingFeces ? null : 12,
+      ),
+    ],
+  }, mode: ContentMode.debug);
 }

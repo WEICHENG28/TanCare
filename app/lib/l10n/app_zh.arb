@@ -1,13 +1,21 @@
 {
   "@@locale": "zh",
   "appTitle": "炭護",
-  "@appTitle": { "description": "App name shown in the title bar and launcher." },
+  "@appTitle": {
+    "description": "App name shown in the title bar and launcher."
+  },
   "homeTagline": "記得你的小動物的「正常」，更早發現異狀，更快找到對的醫生。",
-  "@homeTagline": { "description": "One-line product description, shown on the home screen before any pet exists." },
+  "@homeTagline": {
+    "description": "One-line product description, shown on the home screen before any pet exists."
+  },
   "disclaimer": "炭護提供健康評估與就醫建議，不能取代獸醫診療。",
-  "@disclaimer": { "description": "Fixed disclaimer. Must never claim to diagnose (SAFETY S9)." },
+  "@disclaimer": {
+    "description": "Fixed disclaimer. Must never claim to diagnose (SAFETY S9)."
+  },
   "databaseOpenError": "無法開啟加密的資料庫，所以炭護沒有載入任何資料，也不會改用未加密的方式儲存。請重新啟動 App；如果問題持續，請回報給我們。",
-  "@databaseOpenError": { "description": "Startup error when the encrypted database cannot be opened (S8)." },
+  "@databaseOpenError": {
+    "description": "Startup error when the encrypted database cannot be opened (S8)."
+  },
   "loadError": "資料載入失敗，請稍後再試。",
   "settingsTitle": "設定",
   "save": "儲存",
@@ -15,7 +23,6 @@
   "continueAction": "繼續",
   "deletePermanently": "永久刪除",
   "valueUnknown": "不確定",
-
   "petAdd": "新增寵物",
   "petEditTitle": "編輯檔案",
   "petListEmpty": "還沒有寵物檔案。按「新增寵物」開始記錄。",
@@ -39,7 +46,6 @@
   "petArchive": "封存這個檔案",
   "petArchiveHelp": "寵物過世或送養時可以封存，紀錄會保留。",
   "petDelete": "刪除寵物與所有紀錄",
-
   "speciesRabbit": "兔子",
   "speciesHamster": "倉鼠",
   "speciesGuineaPig": "天竺鼠",
@@ -47,14 +53,14 @@
   "speciesParrot": "鸚鵡",
   "speciesOther": "其他",
   "speciesNotSupportedNote": "這個物種目前可以記錄資料，但炭護還不提供任何健康評估。有疑問時，請諮詢會看此物種的獸醫。",
-  "@speciesNotSupportedNote": { "description": "PRD section 4 and S4: unsupported species get records only." },
-
+  "@speciesNotSupportedNote": {
+    "description": "PRD section 4 and S4: unsupported species get records only."
+  },
   "hamsterSyrian": "黃金鼠",
   "hamsterWinterWhite": "三線鼠",
   "hamsterCampbell": "一線鼠",
   "hamsterRoborovski": "老公公鼠",
   "hamsterOther": "其他或不確定",
-
   "sexMale": "公",
   "sexFemale": "母",
   "neuteredYes": "已結紮",
@@ -64,7 +70,6 @@
   "sizeLarge": "大型",
   "earErect": "立耳",
   "earLop": "垂耳",
-
   "birthDate": "知道生日",
   "birthEstimate": "估計年齡",
   "birthDatePick": "選擇生日",
@@ -72,36 +77,73 @@
   "ageYearsLabel": "歲",
   "ageMonthsLabel": "個月",
   "numberTooLarge": "不能超過 {max}",
-  "@numberTooLarge": { "placeholders": { "max": { "type": "int" } } },
+  "@numberTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "ageMonths": "{months} 個月",
-  "@ageMonths": { "placeholders": { "months": { "type": "int" } } },
+  "@ageMonths": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "ageYearsMonths": "{years} 歲 {months} 個月",
-  "@ageYearsMonths": { "placeholders": { "years": { "type": "int" }, "months": { "type": "int" } } },
+  "@ageYearsMonths": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
   "ageEstimated": "約 {age}（估計）",
-  "@ageEstimated": { "placeholders": { "age": { "type": "String" } } },
-
+  "@ageEstimated": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
   "lifeStageJuvenile": "幼年",
   "lifeStageAdult": "成年",
   "lifeStageSenior": "老年",
   "lifeStageUnknown": "尚未判定",
   "lifeStageUnknownHelp": "需要出生日期（或估計年齡），而且各物種的年齡界線要等獸醫審核後才會啟用。",
   "pendingVetReview": "待獸醫審核",
-  "@pendingVetReview": { "description": "Debug-build tag on draft clinical content (F0.1 AC3)." },
-
+  "@pendingVetReview": {
+    "description": "Debug-build tag on draft clinical content (F0.1 AC3)."
+  },
   "petDeleteTitle": "刪除「{name}」？",
-  "@petDeleteTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@petDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "petDeleteBody": "這會刪除這個寵物檔案，以及之後的打卡、照片、提醒與就醫紀錄。",
   "petDeleteFinalTitle": "確定要永久刪除嗎？",
   "petDeleteFinalBody": "「{name}」的所有資料會從這支手機上刪除，無法復原。如果只是不再飼養，可以改用「封存」。",
-  "@petDeleteFinalBody": { "placeholders": { "name": { "type": "String" } } },
-
+  "@petDeleteFinalBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "languageTitle": "語言",
   "languageSystem": "跟隨系統",
   "languageZhTw": "繁體中文",
   "languageEn": "English",
   "textSizeTitle": "文字大小",
   "textSizeFollowsSystem": "跟隨手機的系統字級設定。",
-
   "privacyTitle": "隱私",
   "privacySummary": "炭護只把資料存在這支手機上，並以加密的資料庫保存。我們不會收集你的姓名、電話或精確位置。目前版本不會上傳任何資料；未來每一種上傳用途都需要你在下方個別同意，而且隨時可以撤回。",
   "consentTitle": "同意管理",
@@ -117,8 +159,13 @@
   "consentCrashReports": "匿名當機報告",
   "consentCrashReportsHelp": "App 當機時傳送不含個人資料的技術資訊，幫助我們修正問題。",
   "consentPolicyVersion": "隱私說明版本：{version}",
-  "@consentPolicyVersion": { "placeholders": { "version": { "type": "String" } } },
-
+  "@consentPolicyVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "dataTitle": "資料",
   "exportTitle": "匯出全部資料",
   "exportHelp": "產生一個 zip 檔（資料 JSON 與照片），用系統分享傳到你選擇的地方。",
@@ -129,5 +176,139 @@
   "deleteAllBody": "這會刪除這支手機上所有寵物檔案、紀錄、同意紀錄與設定。",
   "deleteAllFinalTitle": "確定要永久刪除全部資料嗎？",
   "deleteAllFinalBody": "刪除後無法復原。如果想保留一份，請先用「匯出全部資料」。",
-  "deleteAllDone": "已刪除全部資料。"
+  "deleteAllDone": "已刪除全部資料。",
+  "checkInAction": "打卡",
+  "checkInTitle": "{name}的打卡",
+  "@checkInTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInFood": "食量",
+  "checkInFecesAmount": "便便量",
+  "checkInFecesForm": "便便形狀（點最像的一張）",
+  "checkInActivity": "精神",
+  "checkInCameOut": "有沒有出來活動",
+  "amountUsual": "跟平常一樣",
+  "amountLess": "比平常少",
+  "amountNone": "完全沒有",
+  "activityUsual": "跟平常一樣",
+  "activityLess": "比平常差",
+  "activityPoor": "很沒精神",
+  "answerYes": "有",
+  "answerNo": "沒有",
+  "fecesNormalRound": "正常圓粒",
+  "fecesSmallDry": "變小變乾",
+  "fecesStringOfPearls": "串珠狀",
+  "fecesMucus": "有黏液",
+  "fecesSoftUnformed": "軟爛未成形",
+  "fecesCecotropesUneaten": "盲腸便沒吃完",
+  "fecesPictureNote": "圖為示意圖，正式參考照片製作中。",
+  "checkInWeight": "體重（公克，選填，每週一次即可）",
+  "checkInWeightInvalid": "請輸入 1 到 20000 之間的數字",
+  "checkInBackfill": "補登之前的紀錄",
+  "checkInBackfillHelp": "可以補登過去 48 小時內的紀錄。補登的紀錄會用來計算基準，但不會產生提醒。",
+  "checkInObservedAt": "觀察時間",
+  "checkInBackfillOutOfRange": "請選過去 48 小時內的時間",
+  "checkInNothingSelected": "至少記錄一項再儲存",
+  "checkInSaved": "已記錄",
+  "checkInBackfilledTag": "補登",
+  "recentCheckIns": "最近的打卡",
+  "noCheckInsYet": "還沒有打卡紀錄。",
+  "baselineTitle": "這隻寵物的「平常」",
+  "baselineHelp": "累積 14 天的紀錄後，會算出這隻寵物平常的範圍，之後跟平常比較。",
+  "baselineBuilding": "建立基準中（{days}/{needed} 天）",
+  "@baselineBuilding": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "needed": {
+        "type": "int"
+      }
+    }
+  },
+  "baselineUsualLabel": "平常多為「{label}」",
+  "@baselineUsualLabel": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "baselineUsualWeight": "平常約 {median} 公克（{low}–{high} 公克）",
+  "@baselineUsualWeight": {
+    "placeholders": {
+      "median": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "baselineStale": "最近幾天沒有紀錄，自動提醒可能不準。",
+  "metricFood": "食量",
+  "metricFeces": "便便量",
+  "metricActivity": "精神與活動",
+  "metricWeight": "體重",
+  "anomalyRulesPending": "有 {count} 項自動提醒還在等獸醫設定數值，這些項目目前不會提醒。擔心的話，請直接聯絡會看這個物種的獸醫。",
+  "@anomalyRulesPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anomalyUnavailable": "目前沒有可用的自動提醒。擔心的話，請直接聯絡會看這個物種的獸醫。",
+  "alertsTitle": "提醒",
+  "levelEmergency": "立即就醫",
+  "levelUrgent": "建議 24 小時內就醫",
+  "levelMonitor": "居家觀察",
+  "alertAcknowledge": "我知道了",
+  "alertOpen": "查看",
+  "alertRuleTextMissing": "這項提醒的說明暫時無法載入。請聯絡會看這個物種的獸醫。",
+  "emergencyIntro": "{name}的紀錄符合需要立即就醫的情況。",
+  "@emergencyIntro": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyFindClinic": "找附近會看特殊寵物的醫院",
+  "clinicSearchQuery": "{species} 特殊寵物 動物醫院",
+  "@clinicSearchQuery": {
+    "placeholders": {
+      "species": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyMapError": "無法開啟地圖。請直接搜尋附近會看特殊寵物的動物醫院。",
+  "emergencyBasis": "這是依你記錄的資料提出的就醫建議。",
+  "reminderTitle": "每日打卡提醒",
+  "reminderHelp": "沒打卡也沒關係，不會扣分。",
+  "reminderTime": "提醒時間",
+  "reminderNotificationTitle": "炭護",
+  "reminderNotificationBody": "花 30 秒記錄今天的狀況吧。",
+  "reminderPermissionDenied": "炭護沒有通知權限，請到系統設定開啟。",
+  "metricFecesForm": "便便形狀",
+  "summaryItem": "{label}：{value}",
+  "listSeparator": "、",
+  "@summaryItem": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

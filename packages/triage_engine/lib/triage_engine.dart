@@ -5,6 +5,24 @@
 /// are `TriageResult`s, which only this package can construct.
 library;
 
+export 'src/anomaly.dart'
+    show
+        AnomalyFinding,
+        AnomalyReport,
+        AnomalyStatus,
+        AnomalyUnavailable,
+        evaluateAnomalies;
+export 'src/baseline.dart'
+    show
+        Baseline,
+        BaselineStatus,
+        MetricPoint,
+        TimeRange,
+        baselineAlgorithmVersion,
+        baselineMinDays,
+        baselineStaleAfter,
+        baselineWindowDays,
+        computeBaseline;
 export 'src/content.dart'
     show
         ClinicalRule,

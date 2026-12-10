@@ -1,6 +1,9 @@
 {
   "description": "Packages whose license cannot be detected automatically but has been checked by hand. Every entry needs a reason. GPL-family licenses need an ADR first (AGENTS.md section 5).",
   "packages": {
+    "dbus": {
+      "reason": "MPL-2.0 (file-level copyleft, not GPL-family). Pulled in only by flutter_local_notifications_linux for Linux desktop builds; not part of the Android or iOS app. Used unmodified, so MPL obligations are met by its published source. See ADR 0005."
+    },
     "flutter_localizations": {
       "reason": "Part of the Flutter SDK; covered by the SDK's BSD-3-Clause LICENSE at the repository root (tools/flutter/LICENSE)."
     },

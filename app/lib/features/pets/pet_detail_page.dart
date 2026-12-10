@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
+import 'package:tancare/features/checkin/pet_health_section.dart';
 import 'package:tancare/features/pets/pet_labels.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 import 'package:tancare/widgets/confirm.dart';
@@ -119,6 +120,8 @@ class _Profile extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            PetCheckInHeader(pet: pet),
+            const SizedBox(height: 16),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -154,6 +157,8 @@ class _Profile extends ConsumerWidget {
             const SizedBox(height: 8),
             for (final (label, value) in rows)
               ListTile(title: Text(label), subtitle: Text(value)),
+            const SizedBox(height: 8),
+            PetHealthDetails(pet: pet),
             const Divider(height: 32),
             SwitchListTile(
               title: Text(l10n.petArchive),

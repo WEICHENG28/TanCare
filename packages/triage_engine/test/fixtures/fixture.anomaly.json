@@ -1,0 +1,37 @@
+{
+  "file_id": "fixture.anomaly",
+  "species": "rabbit",
+  "kind": "anomaly",
+  "description": "Runner self-test only. The numbers are test values, not clinical thresholds.",
+  "rules": [
+    {
+      "id": "an.rabbit.fixture_zero",
+      "version": "0.0.1",
+      "condition": {
+        "type": "absolute_zero_for_hours",
+        "metric": "food_intake",
+        "params": {
+          "hours": 12
+        }
+      },
+      "level": "emergency",
+      "rationale": {
+        "zh-TW": "測試",
+        "en": "Test"
+      },
+      "evidence": [
+        "test_fixture"
+      ],
+      "review_status": "draft",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "changelog": [
+        {
+          "version": "0.0.1",
+          "date": "2026-12-10",
+          "note": "test fixture"
+        }
+      ]
+    }
+  ]
+}

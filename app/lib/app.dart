@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/locales.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/settings_repository.dart';
+import 'package:tancare/features/alerts/emergency_page.dart';
+import 'package:tancare/features/checkin/checkin_page.dart';
 import 'package:tancare/features/pets/pet_detail_page.dart';
 import 'package:tancare/features/pets/pet_form_page.dart';
 import 'package:tancare/features/pets/pet_list_page.dart';
@@ -36,6 +38,18 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
               path: 'edit',
               builder: (context, state) =>
                   PetFormPage(petId: state.pathParameters['id']),
+            ),
+            GoRoute(
+              path: 'checkin',
+              builder: (context, state) =>
+                  CheckInPage(petId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'alerts/:alertId',
+              builder: (context, state) => EmergencyPage(
+                petId: state.pathParameters['id']!,
+                alertId: state.pathParameters['alertId']!,
+              ),
             ),
           ],
         ),

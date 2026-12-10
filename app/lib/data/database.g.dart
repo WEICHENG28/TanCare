@@ -1813,12 +1813,2569 @@ class AppSettingsCompanion extends UpdateCompanion<SettingRow> {
   }
 }
 
+class $CheckInsTable extends CheckIns
+    with TableInfo<$CheckInsTable, CheckInRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CheckInsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _observedAtMeta = const VerificationMeta(
+    'observedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> observedAt = GeneratedColumn<DateTime>(
+    'observed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isBackfilledMeta = const VerificationMeta(
+    'isBackfilled',
+  );
+  @override
+  late final GeneratedColumn<bool> isBackfilled = GeneratedColumn<bool>(
+    'is_backfilled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_backfilled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    petId,
+    observedAt,
+    isBackfilled,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'check_ins';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CheckInRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('observed_at')) {
+      context.handle(
+        _observedAtMeta,
+        observedAt.isAcceptableOrUnknown(data['observed_at']!, _observedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_observedAtMeta);
+    }
+    if (data.containsKey('is_backfilled')) {
+      context.handle(
+        _isBackfilledMeta,
+        isBackfilled.isAcceptableOrUnknown(
+          data['is_backfilled']!,
+          _isBackfilledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CheckInRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CheckInRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      observedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}observed_at'],
+      )!,
+      isBackfilled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_backfilled'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CheckInsTable createAlias(String alias) {
+    return $CheckInsTable(attachedDatabase, alias);
+  }
+}
+
+class CheckInRow extends DataClass implements Insertable<CheckInRow> {
+  /// UUID v7.
+  final String id;
+
+  /// The pet.
+  final String petId;
+
+  /// When the owner observed it (UTC).
+  final DateTime observedAt;
+
+  /// Entered later for a past time (F0.2 AC3). Never raises alerts (W4).
+  final bool isBackfilled;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+
+  /// Last update time (UTC).
+  final DateTime updatedAt;
+  const CheckInRow({
+    required this.id,
+    required this.petId,
+    required this.observedAt,
+    required this.isBackfilled,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pet_id'] = Variable<String>(petId);
+    map['observed_at'] = Variable<DateTime>(observedAt);
+    map['is_backfilled'] = Variable<bool>(isBackfilled);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  CheckInsCompanion toCompanion(bool nullToAbsent) {
+    return CheckInsCompanion(
+      id: Value(id),
+      petId: Value(petId),
+      observedAt: Value(observedAt),
+      isBackfilled: Value(isBackfilled),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory CheckInRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CheckInRow(
+      id: serializer.fromJson<String>(json['id']),
+      petId: serializer.fromJson<String>(json['petId']),
+      observedAt: serializer.fromJson<DateTime>(json['observedAt']),
+      isBackfilled: serializer.fromJson<bool>(json['isBackfilled']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'petId': serializer.toJson<String>(petId),
+      'observedAt': serializer.toJson<DateTime>(observedAt),
+      'isBackfilled': serializer.toJson<bool>(isBackfilled),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  CheckInRow copyWith({
+    String? id,
+    String? petId,
+    DateTime? observedAt,
+    bool? isBackfilled,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => CheckInRow(
+    id: id ?? this.id,
+    petId: petId ?? this.petId,
+    observedAt: observedAt ?? this.observedAt,
+    isBackfilled: isBackfilled ?? this.isBackfilled,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  CheckInRow copyWithCompanion(CheckInsCompanion data) {
+    return CheckInRow(
+      id: data.id.present ? data.id.value : this.id,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      observedAt: data.observedAt.present
+          ? data.observedAt.value
+          : this.observedAt,
+      isBackfilled: data.isBackfilled.present
+          ? data.isBackfilled.value
+          : this.isBackfilled,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CheckInRow(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('observedAt: $observedAt, ')
+          ..write('isBackfilled: $isBackfilled, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, petId, observedAt, isBackfilled, createdAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CheckInRow &&
+          other.id == this.id &&
+          other.petId == this.petId &&
+          other.observedAt == this.observedAt &&
+          other.isBackfilled == this.isBackfilled &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class CheckInsCompanion extends UpdateCompanion<CheckInRow> {
+  final Value<String> id;
+  final Value<String> petId;
+  final Value<DateTime> observedAt;
+  final Value<bool> isBackfilled;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const CheckInsCompanion({
+    this.id = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.observedAt = const Value.absent(),
+    this.isBackfilled = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CheckInsCompanion.insert({
+    required String id,
+    required String petId,
+    required DateTime observedAt,
+    this.isBackfilled = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       petId = Value(petId),
+       observedAt = Value(observedAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<CheckInRow> custom({
+    Expression<String>? id,
+    Expression<String>? petId,
+    Expression<DateTime>? observedAt,
+    Expression<bool>? isBackfilled,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (petId != null) 'pet_id': petId,
+      if (observedAt != null) 'observed_at': observedAt,
+      if (isBackfilled != null) 'is_backfilled': isBackfilled,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CheckInsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? petId,
+    Value<DateTime>? observedAt,
+    Value<bool>? isBackfilled,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return CheckInsCompanion(
+      id: id ?? this.id,
+      petId: petId ?? this.petId,
+      observedAt: observedAt ?? this.observedAt,
+      isBackfilled: isBackfilled ?? this.isBackfilled,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (observedAt.present) {
+      map['observed_at'] = Variable<DateTime>(observedAt.value);
+    }
+    if (isBackfilled.present) {
+      map['is_backfilled'] = Variable<bool>(isBackfilled.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CheckInsCompanion(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('observedAt: $observedAt, ')
+          ..write('isBackfilled: $isBackfilled, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ObservationsTable extends Observations
+    with TableInfo<$ObservationsTable, ObservationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ObservationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _checkinIdMeta = const VerificationMeta(
+    'checkinId',
+  );
+  @override
+  late final GeneratedColumn<String> checkinId = GeneratedColumn<String>(
+    'checkin_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES check_ins (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueNumMeta = const VerificationMeta(
+    'valueNum',
+  );
+  @override
+  late final GeneratedColumn<double> valueNum = GeneratedColumn<double>(
+    'value_num',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _valueCodeMeta = const VerificationMeta(
+    'valueCode',
+  );
+  @override
+  late final GeneratedColumn<String> valueCode = GeneratedColumn<String>(
+    'value_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _photoIdMeta = const VerificationMeta(
+    'photoId',
+  );
+  @override
+  late final GeneratedColumn<String> photoId = GeneratedColumn<String>(
+    'photo_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    checkinId,
+    petId,
+    kind,
+    valueNum,
+    valueCode,
+    unit,
+    photoId,
+    note,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'observations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ObservationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('checkin_id')) {
+      context.handle(
+        _checkinIdMeta,
+        checkinId.isAcceptableOrUnknown(data['checkin_id']!, _checkinIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_checkinIdMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('value_num')) {
+      context.handle(
+        _valueNumMeta,
+        valueNum.isAcceptableOrUnknown(data['value_num']!, _valueNumMeta),
+      );
+    }
+    if (data.containsKey('value_code')) {
+      context.handle(
+        _valueCodeMeta,
+        valueCode.isAcceptableOrUnknown(data['value_code']!, _valueCodeMeta),
+      );
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    }
+    if (data.containsKey('photo_id')) {
+      context.handle(
+        _photoIdMeta,
+        photoId.isAcceptableOrUnknown(data['photo_id']!, _photoIdMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ObservationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ObservationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      checkinId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}checkin_id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      valueNum: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}value_num'],
+      ),
+      valueCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value_code'],
+      ),
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      ),
+      photoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_id'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ObservationsTable createAlias(String alias) {
+    return $ObservationsTable(attachedDatabase, alias);
+  }
+}
+
+class ObservationRow extends DataClass implements Insertable<ObservationRow> {
+  /// UUID v7.
+  final String id;
+
+  /// The check-in it belongs to.
+  final String checkinId;
+
+  /// The pet (denormalised for queries).
+  final String petId;
+
+  /// `food_intake`, `feces_count`, `feces_form`, `activity`, `weight_g`, ...
+  final String kind;
+
+  /// Numeric value, in [unit].
+  final double? valueNum;
+
+  /// Reference-picture code, e.g. `rabbit_feces.small_dry`.
+  final String? valueCode;
+
+  /// `scale3` (0 none, 1 less than usual, 2 usual), `yes_no` or `g`.
+  final String? unit;
+
+  /// Photo (later milestones).
+  final String? photoId;
+
+  /// Free text.
+  final String? note;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+
+  /// Last update time (UTC).
+  final DateTime updatedAt;
+  const ObservationRow({
+    required this.id,
+    required this.checkinId,
+    required this.petId,
+    required this.kind,
+    this.valueNum,
+    this.valueCode,
+    this.unit,
+    this.photoId,
+    this.note,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['checkin_id'] = Variable<String>(checkinId);
+    map['pet_id'] = Variable<String>(petId);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || valueNum != null) {
+      map['value_num'] = Variable<double>(valueNum);
+    }
+    if (!nullToAbsent || valueCode != null) {
+      map['value_code'] = Variable<String>(valueCode);
+    }
+    if (!nullToAbsent || unit != null) {
+      map['unit'] = Variable<String>(unit);
+    }
+    if (!nullToAbsent || photoId != null) {
+      map['photo_id'] = Variable<String>(photoId);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ObservationsCompanion toCompanion(bool nullToAbsent) {
+    return ObservationsCompanion(
+      id: Value(id),
+      checkinId: Value(checkinId),
+      petId: Value(petId),
+      kind: Value(kind),
+      valueNum: valueNum == null && nullToAbsent
+          ? const Value.absent()
+          : Value(valueNum),
+      valueCode: valueCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(valueCode),
+      unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
+      photoId: photoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoId),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ObservationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ObservationRow(
+      id: serializer.fromJson<String>(json['id']),
+      checkinId: serializer.fromJson<String>(json['checkinId']),
+      petId: serializer.fromJson<String>(json['petId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      valueNum: serializer.fromJson<double?>(json['valueNum']),
+      valueCode: serializer.fromJson<String?>(json['valueCode']),
+      unit: serializer.fromJson<String?>(json['unit']),
+      photoId: serializer.fromJson<String?>(json['photoId']),
+      note: serializer.fromJson<String?>(json['note']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'checkinId': serializer.toJson<String>(checkinId),
+      'petId': serializer.toJson<String>(petId),
+      'kind': serializer.toJson<String>(kind),
+      'valueNum': serializer.toJson<double?>(valueNum),
+      'valueCode': serializer.toJson<String?>(valueCode),
+      'unit': serializer.toJson<String?>(unit),
+      'photoId': serializer.toJson<String?>(photoId),
+      'note': serializer.toJson<String?>(note),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ObservationRow copyWith({
+    String? id,
+    String? checkinId,
+    String? petId,
+    String? kind,
+    Value<double?> valueNum = const Value.absent(),
+    Value<String?> valueCode = const Value.absent(),
+    Value<String?> unit = const Value.absent(),
+    Value<String?> photoId = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => ObservationRow(
+    id: id ?? this.id,
+    checkinId: checkinId ?? this.checkinId,
+    petId: petId ?? this.petId,
+    kind: kind ?? this.kind,
+    valueNum: valueNum.present ? valueNum.value : this.valueNum,
+    valueCode: valueCode.present ? valueCode.value : this.valueCode,
+    unit: unit.present ? unit.value : this.unit,
+    photoId: photoId.present ? photoId.value : this.photoId,
+    note: note.present ? note.value : this.note,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ObservationRow copyWithCompanion(ObservationsCompanion data) {
+    return ObservationRow(
+      id: data.id.present ? data.id.value : this.id,
+      checkinId: data.checkinId.present ? data.checkinId.value : this.checkinId,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      valueNum: data.valueNum.present ? data.valueNum.value : this.valueNum,
+      valueCode: data.valueCode.present ? data.valueCode.value : this.valueCode,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      photoId: data.photoId.present ? data.photoId.value : this.photoId,
+      note: data.note.present ? data.note.value : this.note,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ObservationRow(')
+          ..write('id: $id, ')
+          ..write('checkinId: $checkinId, ')
+          ..write('petId: $petId, ')
+          ..write('kind: $kind, ')
+          ..write('valueNum: $valueNum, ')
+          ..write('valueCode: $valueCode, ')
+          ..write('unit: $unit, ')
+          ..write('photoId: $photoId, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    checkinId,
+    petId,
+    kind,
+    valueNum,
+    valueCode,
+    unit,
+    photoId,
+    note,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ObservationRow &&
+          other.id == this.id &&
+          other.checkinId == this.checkinId &&
+          other.petId == this.petId &&
+          other.kind == this.kind &&
+          other.valueNum == this.valueNum &&
+          other.valueCode == this.valueCode &&
+          other.unit == this.unit &&
+          other.photoId == this.photoId &&
+          other.note == this.note &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ObservationsCompanion extends UpdateCompanion<ObservationRow> {
+  final Value<String> id;
+  final Value<String> checkinId;
+  final Value<String> petId;
+  final Value<String> kind;
+  final Value<double?> valueNum;
+  final Value<String?> valueCode;
+  final Value<String?> unit;
+  final Value<String?> photoId;
+  final Value<String?> note;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const ObservationsCompanion({
+    this.id = const Value.absent(),
+    this.checkinId = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.valueNum = const Value.absent(),
+    this.valueCode = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.photoId = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ObservationsCompanion.insert({
+    required String id,
+    required String checkinId,
+    required String petId,
+    required String kind,
+    this.valueNum = const Value.absent(),
+    this.valueCode = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.photoId = const Value.absent(),
+    this.note = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       checkinId = Value(checkinId),
+       petId = Value(petId),
+       kind = Value(kind),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<ObservationRow> custom({
+    Expression<String>? id,
+    Expression<String>? checkinId,
+    Expression<String>? petId,
+    Expression<String>? kind,
+    Expression<double>? valueNum,
+    Expression<String>? valueCode,
+    Expression<String>? unit,
+    Expression<String>? photoId,
+    Expression<String>? note,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (checkinId != null) 'checkin_id': checkinId,
+      if (petId != null) 'pet_id': petId,
+      if (kind != null) 'kind': kind,
+      if (valueNum != null) 'value_num': valueNum,
+      if (valueCode != null) 'value_code': valueCode,
+      if (unit != null) 'unit': unit,
+      if (photoId != null) 'photo_id': photoId,
+      if (note != null) 'note': note,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ObservationsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? checkinId,
+    Value<String>? petId,
+    Value<String>? kind,
+    Value<double?>? valueNum,
+    Value<String?>? valueCode,
+    Value<String?>? unit,
+    Value<String?>? photoId,
+    Value<String?>? note,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ObservationsCompanion(
+      id: id ?? this.id,
+      checkinId: checkinId ?? this.checkinId,
+      petId: petId ?? this.petId,
+      kind: kind ?? this.kind,
+      valueNum: valueNum ?? this.valueNum,
+      valueCode: valueCode ?? this.valueCode,
+      unit: unit ?? this.unit,
+      photoId: photoId ?? this.photoId,
+      note: note ?? this.note,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (checkinId.present) {
+      map['checkin_id'] = Variable<String>(checkinId.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (valueNum.present) {
+      map['value_num'] = Variable<double>(valueNum.value);
+    }
+    if (valueCode.present) {
+      map['value_code'] = Variable<String>(valueCode.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (photoId.present) {
+      map['photo_id'] = Variable<String>(photoId.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ObservationsCompanion(')
+          ..write('id: $id, ')
+          ..write('checkinId: $checkinId, ')
+          ..write('petId: $petId, ')
+          ..write('kind: $kind, ')
+          ..write('valueNum: $valueNum, ')
+          ..write('valueCode: $valueCode, ')
+          ..write('unit: $unit, ')
+          ..write('photoId: $photoId, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $BaselinesTable extends Baselines
+    with TableInfo<$BaselinesTable, BaselineRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BaselinesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _medianMeta = const VerificationMeta('median');
+  @override
+  late final GeneratedColumn<double> median = GeneratedColumn<double>(
+    'median',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _lowMeta = const VerificationMeta('low');
+  @override
+  late final GeneratedColumn<double> low = GeneratedColumn<double>(
+    'low',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _highMeta = const VerificationMeta('high');
+  @override
+  late final GeneratedColumn<double> high = GeneratedColumn<double>(
+    'high',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _windowDaysMeta = const VerificationMeta(
+    'windowDays',
+  );
+  @override
+  late final GeneratedColumn<int> windowDays = GeneratedColumn<int>(
+    'window_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sampleCountMeta = const VerificationMeta(
+    'sampleCount',
+  );
+  @override
+  late final GeneratedColumn<int> sampleCount = GeneratedColumn<int>(
+    'sample_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _latestSampleAtMeta = const VerificationMeta(
+    'latestSampleAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> latestSampleAt =
+      GeneratedColumn<DateTime>(
+        'latest_sample_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _computedAtMeta = const VerificationMeta(
+    'computedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> computedAt = GeneratedColumn<DateTime>(
+    'computed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _algorithmVersionMeta = const VerificationMeta(
+    'algorithmVersion',
+  );
+  @override
+  late final GeneratedColumn<String> algorithmVersion = GeneratedColumn<String>(
+    'algorithm_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    petId,
+    kind,
+    unit,
+    status,
+    median,
+    low,
+    high,
+    windowDays,
+    sampleCount,
+    latestSampleAt,
+    computedAt,
+    algorithmVersion,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'baselines';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BaselineRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('median')) {
+      context.handle(
+        _medianMeta,
+        median.isAcceptableOrUnknown(data['median']!, _medianMeta),
+      );
+    }
+    if (data.containsKey('low')) {
+      context.handle(
+        _lowMeta,
+        low.isAcceptableOrUnknown(data['low']!, _lowMeta),
+      );
+    }
+    if (data.containsKey('high')) {
+      context.handle(
+        _highMeta,
+        high.isAcceptableOrUnknown(data['high']!, _highMeta),
+      );
+    }
+    if (data.containsKey('window_days')) {
+      context.handle(
+        _windowDaysMeta,
+        windowDays.isAcceptableOrUnknown(data['window_days']!, _windowDaysMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_windowDaysMeta);
+    }
+    if (data.containsKey('sample_count')) {
+      context.handle(
+        _sampleCountMeta,
+        sampleCount.isAcceptableOrUnknown(
+          data['sample_count']!,
+          _sampleCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_sampleCountMeta);
+    }
+    if (data.containsKey('latest_sample_at')) {
+      context.handle(
+        _latestSampleAtMeta,
+        latestSampleAt.isAcceptableOrUnknown(
+          data['latest_sample_at']!,
+          _latestSampleAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('computed_at')) {
+      context.handle(
+        _computedAtMeta,
+        computedAt.isAcceptableOrUnknown(data['computed_at']!, _computedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_computedAtMeta);
+    }
+    if (data.containsKey('algorithm_version')) {
+      context.handle(
+        _algorithmVersionMeta,
+        algorithmVersion.isAcceptableOrUnknown(
+          data['algorithm_version']!,
+          _algorithmVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_algorithmVersionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {petId, kind, unit};
+  @override
+  BaselineRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BaselineRow(
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      median: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}median'],
+      ),
+      low: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}low'],
+      ),
+      high: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}high'],
+      ),
+      windowDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}window_days'],
+      )!,
+      sampleCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sample_count'],
+      )!,
+      latestSampleAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}latest_sample_at'],
+      ),
+      computedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}computed_at'],
+      )!,
+      algorithmVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}algorithm_version'],
+      )!,
+    );
+  }
+
+  @override
+  $BaselinesTable createAlias(String alias) {
+    return $BaselinesTable(attachedDatabase, alias);
+  }
+}
+
+class BaselineRow extends DataClass implements Insertable<BaselineRow> {
+  /// The pet.
+  final String petId;
+
+  /// Metric code.
+  final String kind;
+
+  /// Unit or scale; empty when none. Part of the key because values in
+  /// different units are never mixed.
+  final String unit;
+
+  /// `building` or `ready`.
+  final String status;
+
+  /// Median of the daily values; null while building.
+  final double? median;
+
+  /// Low end of the usual range; null while building.
+  final double? low;
+
+  /// High end of the usual range; null while building.
+  final double? high;
+
+  /// Window length in days.
+  final int windowDays;
+
+  /// Days with data in the window.
+  final int sampleCount;
+
+  /// Newest data point used (UTC).
+  final DateTime? latestSampleAt;
+
+  /// When it was computed (UTC).
+  final DateTime computedAt;
+
+  /// Baseline algorithm version.
+  final String algorithmVersion;
+  const BaselineRow({
+    required this.petId,
+    required this.kind,
+    required this.unit,
+    required this.status,
+    this.median,
+    this.low,
+    this.high,
+    required this.windowDays,
+    required this.sampleCount,
+    this.latestSampleAt,
+    required this.computedAt,
+    required this.algorithmVersion,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['pet_id'] = Variable<String>(petId);
+    map['kind'] = Variable<String>(kind);
+    map['unit'] = Variable<String>(unit);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || median != null) {
+      map['median'] = Variable<double>(median);
+    }
+    if (!nullToAbsent || low != null) {
+      map['low'] = Variable<double>(low);
+    }
+    if (!nullToAbsent || high != null) {
+      map['high'] = Variable<double>(high);
+    }
+    map['window_days'] = Variable<int>(windowDays);
+    map['sample_count'] = Variable<int>(sampleCount);
+    if (!nullToAbsent || latestSampleAt != null) {
+      map['latest_sample_at'] = Variable<DateTime>(latestSampleAt);
+    }
+    map['computed_at'] = Variable<DateTime>(computedAt);
+    map['algorithm_version'] = Variable<String>(algorithmVersion);
+    return map;
+  }
+
+  BaselinesCompanion toCompanion(bool nullToAbsent) {
+    return BaselinesCompanion(
+      petId: Value(petId),
+      kind: Value(kind),
+      unit: Value(unit),
+      status: Value(status),
+      median: median == null && nullToAbsent
+          ? const Value.absent()
+          : Value(median),
+      low: low == null && nullToAbsent ? const Value.absent() : Value(low),
+      high: high == null && nullToAbsent ? const Value.absent() : Value(high),
+      windowDays: Value(windowDays),
+      sampleCount: Value(sampleCount),
+      latestSampleAt: latestSampleAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(latestSampleAt),
+      computedAt: Value(computedAt),
+      algorithmVersion: Value(algorithmVersion),
+    );
+  }
+
+  factory BaselineRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BaselineRow(
+      petId: serializer.fromJson<String>(json['petId']),
+      kind: serializer.fromJson<String>(json['kind']),
+      unit: serializer.fromJson<String>(json['unit']),
+      status: serializer.fromJson<String>(json['status']),
+      median: serializer.fromJson<double?>(json['median']),
+      low: serializer.fromJson<double?>(json['low']),
+      high: serializer.fromJson<double?>(json['high']),
+      windowDays: serializer.fromJson<int>(json['windowDays']),
+      sampleCount: serializer.fromJson<int>(json['sampleCount']),
+      latestSampleAt: serializer.fromJson<DateTime?>(json['latestSampleAt']),
+      computedAt: serializer.fromJson<DateTime>(json['computedAt']),
+      algorithmVersion: serializer.fromJson<String>(json['algorithmVersion']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'petId': serializer.toJson<String>(petId),
+      'kind': serializer.toJson<String>(kind),
+      'unit': serializer.toJson<String>(unit),
+      'status': serializer.toJson<String>(status),
+      'median': serializer.toJson<double?>(median),
+      'low': serializer.toJson<double?>(low),
+      'high': serializer.toJson<double?>(high),
+      'windowDays': serializer.toJson<int>(windowDays),
+      'sampleCount': serializer.toJson<int>(sampleCount),
+      'latestSampleAt': serializer.toJson<DateTime?>(latestSampleAt),
+      'computedAt': serializer.toJson<DateTime>(computedAt),
+      'algorithmVersion': serializer.toJson<String>(algorithmVersion),
+    };
+  }
+
+  BaselineRow copyWith({
+    String? petId,
+    String? kind,
+    String? unit,
+    String? status,
+    Value<double?> median = const Value.absent(),
+    Value<double?> low = const Value.absent(),
+    Value<double?> high = const Value.absent(),
+    int? windowDays,
+    int? sampleCount,
+    Value<DateTime?> latestSampleAt = const Value.absent(),
+    DateTime? computedAt,
+    String? algorithmVersion,
+  }) => BaselineRow(
+    petId: petId ?? this.petId,
+    kind: kind ?? this.kind,
+    unit: unit ?? this.unit,
+    status: status ?? this.status,
+    median: median.present ? median.value : this.median,
+    low: low.present ? low.value : this.low,
+    high: high.present ? high.value : this.high,
+    windowDays: windowDays ?? this.windowDays,
+    sampleCount: sampleCount ?? this.sampleCount,
+    latestSampleAt: latestSampleAt.present
+        ? latestSampleAt.value
+        : this.latestSampleAt,
+    computedAt: computedAt ?? this.computedAt,
+    algorithmVersion: algorithmVersion ?? this.algorithmVersion,
+  );
+  BaselineRow copyWithCompanion(BaselinesCompanion data) {
+    return BaselineRow(
+      petId: data.petId.present ? data.petId.value : this.petId,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      status: data.status.present ? data.status.value : this.status,
+      median: data.median.present ? data.median.value : this.median,
+      low: data.low.present ? data.low.value : this.low,
+      high: data.high.present ? data.high.value : this.high,
+      windowDays: data.windowDays.present
+          ? data.windowDays.value
+          : this.windowDays,
+      sampleCount: data.sampleCount.present
+          ? data.sampleCount.value
+          : this.sampleCount,
+      latestSampleAt: data.latestSampleAt.present
+          ? data.latestSampleAt.value
+          : this.latestSampleAt,
+      computedAt: data.computedAt.present
+          ? data.computedAt.value
+          : this.computedAt,
+      algorithmVersion: data.algorithmVersion.present
+          ? data.algorithmVersion.value
+          : this.algorithmVersion,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BaselineRow(')
+          ..write('petId: $petId, ')
+          ..write('kind: $kind, ')
+          ..write('unit: $unit, ')
+          ..write('status: $status, ')
+          ..write('median: $median, ')
+          ..write('low: $low, ')
+          ..write('high: $high, ')
+          ..write('windowDays: $windowDays, ')
+          ..write('sampleCount: $sampleCount, ')
+          ..write('latestSampleAt: $latestSampleAt, ')
+          ..write('computedAt: $computedAt, ')
+          ..write('algorithmVersion: $algorithmVersion')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    petId,
+    kind,
+    unit,
+    status,
+    median,
+    low,
+    high,
+    windowDays,
+    sampleCount,
+    latestSampleAt,
+    computedAt,
+    algorithmVersion,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BaselineRow &&
+          other.petId == this.petId &&
+          other.kind == this.kind &&
+          other.unit == this.unit &&
+          other.status == this.status &&
+          other.median == this.median &&
+          other.low == this.low &&
+          other.high == this.high &&
+          other.windowDays == this.windowDays &&
+          other.sampleCount == this.sampleCount &&
+          other.latestSampleAt == this.latestSampleAt &&
+          other.computedAt == this.computedAt &&
+          other.algorithmVersion == this.algorithmVersion);
+}
+
+class BaselinesCompanion extends UpdateCompanion<BaselineRow> {
+  final Value<String> petId;
+  final Value<String> kind;
+  final Value<String> unit;
+  final Value<String> status;
+  final Value<double?> median;
+  final Value<double?> low;
+  final Value<double?> high;
+  final Value<int> windowDays;
+  final Value<int> sampleCount;
+  final Value<DateTime?> latestSampleAt;
+  final Value<DateTime> computedAt;
+  final Value<String> algorithmVersion;
+  final Value<int> rowid;
+  const BaselinesCompanion({
+    this.petId = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.status = const Value.absent(),
+    this.median = const Value.absent(),
+    this.low = const Value.absent(),
+    this.high = const Value.absent(),
+    this.windowDays = const Value.absent(),
+    this.sampleCount = const Value.absent(),
+    this.latestSampleAt = const Value.absent(),
+    this.computedAt = const Value.absent(),
+    this.algorithmVersion = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BaselinesCompanion.insert({
+    required String petId,
+    required String kind,
+    this.unit = const Value.absent(),
+    required String status,
+    this.median = const Value.absent(),
+    this.low = const Value.absent(),
+    this.high = const Value.absent(),
+    required int windowDays,
+    required int sampleCount,
+    this.latestSampleAt = const Value.absent(),
+    required DateTime computedAt,
+    required String algorithmVersion,
+    this.rowid = const Value.absent(),
+  }) : petId = Value(petId),
+       kind = Value(kind),
+       status = Value(status),
+       windowDays = Value(windowDays),
+       sampleCount = Value(sampleCount),
+       computedAt = Value(computedAt),
+       algorithmVersion = Value(algorithmVersion);
+  static Insertable<BaselineRow> custom({
+    Expression<String>? petId,
+    Expression<String>? kind,
+    Expression<String>? unit,
+    Expression<String>? status,
+    Expression<double>? median,
+    Expression<double>? low,
+    Expression<double>? high,
+    Expression<int>? windowDays,
+    Expression<int>? sampleCount,
+    Expression<DateTime>? latestSampleAt,
+    Expression<DateTime>? computedAt,
+    Expression<String>? algorithmVersion,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (petId != null) 'pet_id': petId,
+      if (kind != null) 'kind': kind,
+      if (unit != null) 'unit': unit,
+      if (status != null) 'status': status,
+      if (median != null) 'median': median,
+      if (low != null) 'low': low,
+      if (high != null) 'high': high,
+      if (windowDays != null) 'window_days': windowDays,
+      if (sampleCount != null) 'sample_count': sampleCount,
+      if (latestSampleAt != null) 'latest_sample_at': latestSampleAt,
+      if (computedAt != null) 'computed_at': computedAt,
+      if (algorithmVersion != null) 'algorithm_version': algorithmVersion,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BaselinesCompanion copyWith({
+    Value<String>? petId,
+    Value<String>? kind,
+    Value<String>? unit,
+    Value<String>? status,
+    Value<double?>? median,
+    Value<double?>? low,
+    Value<double?>? high,
+    Value<int>? windowDays,
+    Value<int>? sampleCount,
+    Value<DateTime?>? latestSampleAt,
+    Value<DateTime>? computedAt,
+    Value<String>? algorithmVersion,
+    Value<int>? rowid,
+  }) {
+    return BaselinesCompanion(
+      petId: petId ?? this.petId,
+      kind: kind ?? this.kind,
+      unit: unit ?? this.unit,
+      status: status ?? this.status,
+      median: median ?? this.median,
+      low: low ?? this.low,
+      high: high ?? this.high,
+      windowDays: windowDays ?? this.windowDays,
+      sampleCount: sampleCount ?? this.sampleCount,
+      latestSampleAt: latestSampleAt ?? this.latestSampleAt,
+      computedAt: computedAt ?? this.computedAt,
+      algorithmVersion: algorithmVersion ?? this.algorithmVersion,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (median.present) {
+      map['median'] = Variable<double>(median.value);
+    }
+    if (low.present) {
+      map['low'] = Variable<double>(low.value);
+    }
+    if (high.present) {
+      map['high'] = Variable<double>(high.value);
+    }
+    if (windowDays.present) {
+      map['window_days'] = Variable<int>(windowDays.value);
+    }
+    if (sampleCount.present) {
+      map['sample_count'] = Variable<int>(sampleCount.value);
+    }
+    if (latestSampleAt.present) {
+      map['latest_sample_at'] = Variable<DateTime>(latestSampleAt.value);
+    }
+    if (computedAt.present) {
+      map['computed_at'] = Variable<DateTime>(computedAt.value);
+    }
+    if (algorithmVersion.present) {
+      map['algorithm_version'] = Variable<String>(algorithmVersion.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BaselinesCompanion(')
+          ..write('petId: $petId, ')
+          ..write('kind: $kind, ')
+          ..write('unit: $unit, ')
+          ..write('status: $status, ')
+          ..write('median: $median, ')
+          ..write('low: $low, ')
+          ..write('high: $high, ')
+          ..write('windowDays: $windowDays, ')
+          ..write('sampleCount: $sampleCount, ')
+          ..write('latestSampleAt: $latestSampleAt, ')
+          ..write('computedAt: $computedAt, ')
+          ..write('algorithmVersion: $algorithmVersion, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $AlertsTable extends Alerts with TableInfo<$AlertsTable, AlertRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AlertsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _petIdMeta = const VerificationMeta('petId');
+  @override
+  late final GeneratedColumn<String> petId = GeneratedColumn<String>(
+    'pet_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES pets (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _ruleIdMeta = const VerificationMeta('ruleId');
+  @override
+  late final GeneratedColumn<String> ruleId = GeneratedColumn<String>(
+    'rule_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ruleVersionMeta = const VerificationMeta(
+    'ruleVersion',
+  );
+  @override
+  late final GeneratedColumn<String> ruleVersion = GeneratedColumn<String>(
+    'rule_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _engineVersionMeta = const VerificationMeta(
+    'engineVersion',
+  );
+  @override
+  late final GeneratedColumn<String> engineVersion = GeneratedColumn<String>(
+    'engine_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _levelMeta = const VerificationMeta('level');
+  @override
+  late final GeneratedColumn<String> level = GeneratedColumn<String>(
+    'level',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _triggeredAtMeta = const VerificationMeta(
+    'triggeredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> triggeredAt = GeneratedColumn<DateTime>(
+    'triggered_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _acknowledgedAtMeta = const VerificationMeta(
+    'acknowledgedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> acknowledgedAt =
+      GeneratedColumn<DateTime>(
+        'acknowledged_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _triageSessionIdMeta = const VerificationMeta(
+    'triageSessionId',
+  );
+  @override
+  late final GeneratedColumn<String> triageSessionId = GeneratedColumn<String>(
+    'triage_session_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    petId,
+    ruleId,
+    ruleVersion,
+    engineVersion,
+    level,
+    triggeredAt,
+    acknowledgedAt,
+    triageSessionId,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'alerts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AlertRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('pet_id')) {
+      context.handle(
+        _petIdMeta,
+        petId.isAcceptableOrUnknown(data['pet_id']!, _petIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_petIdMeta);
+    }
+    if (data.containsKey('rule_id')) {
+      context.handle(
+        _ruleIdMeta,
+        ruleId.isAcceptableOrUnknown(data['rule_id']!, _ruleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ruleIdMeta);
+    }
+    if (data.containsKey('rule_version')) {
+      context.handle(
+        _ruleVersionMeta,
+        ruleVersion.isAcceptableOrUnknown(
+          data['rule_version']!,
+          _ruleVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_ruleVersionMeta);
+    }
+    if (data.containsKey('engine_version')) {
+      context.handle(
+        _engineVersionMeta,
+        engineVersion.isAcceptableOrUnknown(
+          data['engine_version']!,
+          _engineVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_engineVersionMeta);
+    }
+    if (data.containsKey('level')) {
+      context.handle(
+        _levelMeta,
+        level.isAcceptableOrUnknown(data['level']!, _levelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_levelMeta);
+    }
+    if (data.containsKey('triggered_at')) {
+      context.handle(
+        _triggeredAtMeta,
+        triggeredAt.isAcceptableOrUnknown(
+          data['triggered_at']!,
+          _triggeredAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_triggeredAtMeta);
+    }
+    if (data.containsKey('acknowledged_at')) {
+      context.handle(
+        _acknowledgedAtMeta,
+        acknowledgedAt.isAcceptableOrUnknown(
+          data['acknowledged_at']!,
+          _acknowledgedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('triage_session_id')) {
+      context.handle(
+        _triageSessionIdMeta,
+        triageSessionId.isAcceptableOrUnknown(
+          data['triage_session_id']!,
+          _triageSessionIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  AlertRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AlertRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      petId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pet_id'],
+      )!,
+      ruleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rule_id'],
+      )!,
+      ruleVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rule_version'],
+      )!,
+      engineVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}engine_version'],
+      )!,
+      level: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}level'],
+      )!,
+      triggeredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}triggered_at'],
+      )!,
+      acknowledgedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}acknowledged_at'],
+      ),
+      triageSessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}triage_session_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $AlertsTable createAlias(String alias) {
+    return $AlertsTable(attachedDatabase, alias);
+  }
+}
+
+class AlertRow extends DataClass implements Insertable<AlertRow> {
+  /// UUID v7.
+  final String id;
+
+  /// The pet.
+  final String petId;
+
+  /// Rule ID (S7).
+  final String ruleId;
+
+  /// Rule version (S7).
+  final String ruleVersion;
+
+  /// Engine version that evaluated the rule (S7).
+  final String engineVersion;
+
+  /// `emergency`, `urgent` or `monitor`.
+  final String level;
+
+  /// When it was raised (UTC).
+  final DateTime triggeredAt;
+
+  /// When the owner acknowledged it (UTC).
+  final DateTime? acknowledgedAt;
+
+  /// Triage session started from it (M0.6).
+  final String? triageSessionId;
+
+  /// Creation time (UTC).
+  final DateTime createdAt;
+
+  /// Last update time (UTC).
+  final DateTime updatedAt;
+  const AlertRow({
+    required this.id,
+    required this.petId,
+    required this.ruleId,
+    required this.ruleVersion,
+    required this.engineVersion,
+    required this.level,
+    required this.triggeredAt,
+    this.acknowledgedAt,
+    this.triageSessionId,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['pet_id'] = Variable<String>(petId);
+    map['rule_id'] = Variable<String>(ruleId);
+    map['rule_version'] = Variable<String>(ruleVersion);
+    map['engine_version'] = Variable<String>(engineVersion);
+    map['level'] = Variable<String>(level);
+    map['triggered_at'] = Variable<DateTime>(triggeredAt);
+    if (!nullToAbsent || acknowledgedAt != null) {
+      map['acknowledged_at'] = Variable<DateTime>(acknowledgedAt);
+    }
+    if (!nullToAbsent || triageSessionId != null) {
+      map['triage_session_id'] = Variable<String>(triageSessionId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  AlertsCompanion toCompanion(bool nullToAbsent) {
+    return AlertsCompanion(
+      id: Value(id),
+      petId: Value(petId),
+      ruleId: Value(ruleId),
+      ruleVersion: Value(ruleVersion),
+      engineVersion: Value(engineVersion),
+      level: Value(level),
+      triggeredAt: Value(triggeredAt),
+      acknowledgedAt: acknowledgedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(acknowledgedAt),
+      triageSessionId: triageSessionId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(triageSessionId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory AlertRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AlertRow(
+      id: serializer.fromJson<String>(json['id']),
+      petId: serializer.fromJson<String>(json['petId']),
+      ruleId: serializer.fromJson<String>(json['ruleId']),
+      ruleVersion: serializer.fromJson<String>(json['ruleVersion']),
+      engineVersion: serializer.fromJson<String>(json['engineVersion']),
+      level: serializer.fromJson<String>(json['level']),
+      triggeredAt: serializer.fromJson<DateTime>(json['triggeredAt']),
+      acknowledgedAt: serializer.fromJson<DateTime?>(json['acknowledgedAt']),
+      triageSessionId: serializer.fromJson<String?>(json['triageSessionId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'petId': serializer.toJson<String>(petId),
+      'ruleId': serializer.toJson<String>(ruleId),
+      'ruleVersion': serializer.toJson<String>(ruleVersion),
+      'engineVersion': serializer.toJson<String>(engineVersion),
+      'level': serializer.toJson<String>(level),
+      'triggeredAt': serializer.toJson<DateTime>(triggeredAt),
+      'acknowledgedAt': serializer.toJson<DateTime?>(acknowledgedAt),
+      'triageSessionId': serializer.toJson<String?>(triageSessionId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  AlertRow copyWith({
+    String? id,
+    String? petId,
+    String? ruleId,
+    String? ruleVersion,
+    String? engineVersion,
+    String? level,
+    DateTime? triggeredAt,
+    Value<DateTime?> acknowledgedAt = const Value.absent(),
+    Value<String?> triageSessionId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => AlertRow(
+    id: id ?? this.id,
+    petId: petId ?? this.petId,
+    ruleId: ruleId ?? this.ruleId,
+    ruleVersion: ruleVersion ?? this.ruleVersion,
+    engineVersion: engineVersion ?? this.engineVersion,
+    level: level ?? this.level,
+    triggeredAt: triggeredAt ?? this.triggeredAt,
+    acknowledgedAt: acknowledgedAt.present
+        ? acknowledgedAt.value
+        : this.acknowledgedAt,
+    triageSessionId: triageSessionId.present
+        ? triageSessionId.value
+        : this.triageSessionId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  AlertRow copyWithCompanion(AlertsCompanion data) {
+    return AlertRow(
+      id: data.id.present ? data.id.value : this.id,
+      petId: data.petId.present ? data.petId.value : this.petId,
+      ruleId: data.ruleId.present ? data.ruleId.value : this.ruleId,
+      ruleVersion: data.ruleVersion.present
+          ? data.ruleVersion.value
+          : this.ruleVersion,
+      engineVersion: data.engineVersion.present
+          ? data.engineVersion.value
+          : this.engineVersion,
+      level: data.level.present ? data.level.value : this.level,
+      triggeredAt: data.triggeredAt.present
+          ? data.triggeredAt.value
+          : this.triggeredAt,
+      acknowledgedAt: data.acknowledgedAt.present
+          ? data.acknowledgedAt.value
+          : this.acknowledgedAt,
+      triageSessionId: data.triageSessionId.present
+          ? data.triageSessionId.value
+          : this.triageSessionId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AlertRow(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('ruleId: $ruleId, ')
+          ..write('ruleVersion: $ruleVersion, ')
+          ..write('engineVersion: $engineVersion, ')
+          ..write('level: $level, ')
+          ..write('triggeredAt: $triggeredAt, ')
+          ..write('acknowledgedAt: $acknowledgedAt, ')
+          ..write('triageSessionId: $triageSessionId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    petId,
+    ruleId,
+    ruleVersion,
+    engineVersion,
+    level,
+    triggeredAt,
+    acknowledgedAt,
+    triageSessionId,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AlertRow &&
+          other.id == this.id &&
+          other.petId == this.petId &&
+          other.ruleId == this.ruleId &&
+          other.ruleVersion == this.ruleVersion &&
+          other.engineVersion == this.engineVersion &&
+          other.level == this.level &&
+          other.triggeredAt == this.triggeredAt &&
+          other.acknowledgedAt == this.acknowledgedAt &&
+          other.triageSessionId == this.triageSessionId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class AlertsCompanion extends UpdateCompanion<AlertRow> {
+  final Value<String> id;
+  final Value<String> petId;
+  final Value<String> ruleId;
+  final Value<String> ruleVersion;
+  final Value<String> engineVersion;
+  final Value<String> level;
+  final Value<DateTime> triggeredAt;
+  final Value<DateTime?> acknowledgedAt;
+  final Value<String?> triageSessionId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const AlertsCompanion({
+    this.id = const Value.absent(),
+    this.petId = const Value.absent(),
+    this.ruleId = const Value.absent(),
+    this.ruleVersion = const Value.absent(),
+    this.engineVersion = const Value.absent(),
+    this.level = const Value.absent(),
+    this.triggeredAt = const Value.absent(),
+    this.acknowledgedAt = const Value.absent(),
+    this.triageSessionId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  AlertsCompanion.insert({
+    required String id,
+    required String petId,
+    required String ruleId,
+    required String ruleVersion,
+    required String engineVersion,
+    required String level,
+    required DateTime triggeredAt,
+    this.acknowledgedAt = const Value.absent(),
+    this.triageSessionId = const Value.absent(),
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       petId = Value(petId),
+       ruleId = Value(ruleId),
+       ruleVersion = Value(ruleVersion),
+       engineVersion = Value(engineVersion),
+       level = Value(level),
+       triggeredAt = Value(triggeredAt),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt);
+  static Insertable<AlertRow> custom({
+    Expression<String>? id,
+    Expression<String>? petId,
+    Expression<String>? ruleId,
+    Expression<String>? ruleVersion,
+    Expression<String>? engineVersion,
+    Expression<String>? level,
+    Expression<DateTime>? triggeredAt,
+    Expression<DateTime>? acknowledgedAt,
+    Expression<String>? triageSessionId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (petId != null) 'pet_id': petId,
+      if (ruleId != null) 'rule_id': ruleId,
+      if (ruleVersion != null) 'rule_version': ruleVersion,
+      if (engineVersion != null) 'engine_version': engineVersion,
+      if (level != null) 'level': level,
+      if (triggeredAt != null) 'triggered_at': triggeredAt,
+      if (acknowledgedAt != null) 'acknowledged_at': acknowledgedAt,
+      if (triageSessionId != null) 'triage_session_id': triageSessionId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  AlertsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? petId,
+    Value<String>? ruleId,
+    Value<String>? ruleVersion,
+    Value<String>? engineVersion,
+    Value<String>? level,
+    Value<DateTime>? triggeredAt,
+    Value<DateTime?>? acknowledgedAt,
+    Value<String?>? triageSessionId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return AlertsCompanion(
+      id: id ?? this.id,
+      petId: petId ?? this.petId,
+      ruleId: ruleId ?? this.ruleId,
+      ruleVersion: ruleVersion ?? this.ruleVersion,
+      engineVersion: engineVersion ?? this.engineVersion,
+      level: level ?? this.level,
+      triggeredAt: triggeredAt ?? this.triggeredAt,
+      acknowledgedAt: acknowledgedAt ?? this.acknowledgedAt,
+      triageSessionId: triageSessionId ?? this.triageSessionId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (petId.present) {
+      map['pet_id'] = Variable<String>(petId.value);
+    }
+    if (ruleId.present) {
+      map['rule_id'] = Variable<String>(ruleId.value);
+    }
+    if (ruleVersion.present) {
+      map['rule_version'] = Variable<String>(ruleVersion.value);
+    }
+    if (engineVersion.present) {
+      map['engine_version'] = Variable<String>(engineVersion.value);
+    }
+    if (level.present) {
+      map['level'] = Variable<String>(level.value);
+    }
+    if (triggeredAt.present) {
+      map['triggered_at'] = Variable<DateTime>(triggeredAt.value);
+    }
+    if (acknowledgedAt.present) {
+      map['acknowledged_at'] = Variable<DateTime>(acknowledgedAt.value);
+    }
+    if (triageSessionId.present) {
+      map['triage_session_id'] = Variable<String>(triageSessionId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AlertsCompanion(')
+          ..write('id: $id, ')
+          ..write('petId: $petId, ')
+          ..write('ruleId: $ruleId, ')
+          ..write('ruleVersion: $ruleVersion, ')
+          ..write('engineVersion: $engineVersion, ')
+          ..write('level: $level, ')
+          ..write('triggeredAt: $triggeredAt, ')
+          ..write('acknowledgedAt: $acknowledgedAt, ')
+          ..write('triageSessionId: $triageSessionId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $PetsTable pets = $PetsTable(this);
   late final $ConsentRecordsTable consentRecords = $ConsentRecordsTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $CheckInsTable checkIns = $CheckInsTable(this);
+  late final $ObservationsTable observations = $ObservationsTable(this);
+  late final $BaselinesTable baselines = $BaselinesTable(this);
+  late final $AlertsTable alerts = $AlertsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1827,7 +4384,49 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     pets,
     consentRecords,
     appSettings,
+    checkIns,
+    observations,
+    baselines,
+    alerts,
   ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('check_ins', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'check_ins',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('observations', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('observations', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('baselines', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pets',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('alerts', kind: UpdateKind.delete)],
+    ),
+  ]);
   @override
   DriftDatabaseOptions get options =>
       const DriftDatabaseOptions(storeDateTimeAsText: true);
@@ -1873,6 +4472,84 @@ typedef $$PetsTableUpdateCompanionBuilder = PetsCompanion Function({
   Value<DateTime> updatedAt,
   Value<int> rowid,
 });
+
+final class $$PetsTableReferences
+    extends BaseReferences<_$AppDatabase, $PetsTable, PetRow> {
+  $$PetsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$CheckInsTable, List<CheckInRow>>
+  _checkInsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.checkIns,
+    aliasName: 'pets__id__check_ins__pet_id',
+  );
+
+  $$CheckInsTableProcessedTableManager get checkInsRefs {
+    final manager = $$CheckInsTableTableManager(
+      $_db,
+      $_db.checkIns,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_checkInsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ObservationsTable, List<ObservationRow>>
+  _observationsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.observations,
+    aliasName: 'pets__id__observations__pet_id',
+  );
+
+  $$ObservationsTableProcessedTableManager get observationsRefs {
+    final manager = $$ObservationsTableTableManager(
+      $_db,
+      $_db.observations,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_observationsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$BaselinesTable, List<BaselineRow>>
+  _baselinesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.baselines,
+    aliasName: 'pets__id__baselines__pet_id',
+  );
+
+  $$BaselinesTableProcessedTableManager get baselinesRefs {
+    final manager = $$BaselinesTableTableManager(
+      $_db,
+      $_db.baselines,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_baselinesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$AlertsTable, List<AlertRow>> _alertsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.alerts,
+    aliasName: 'pets__id__alerts__pet_id',
+  );
+
+  $$AlertsTableProcessedTableManager get alertsRefs {
+    final manager = $$AlertsTableTableManager(
+      $_db,
+      $_db.alerts,
+    ).filter((f) => f.petId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_alertsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
 
 class $$PetsTableFilterComposer extends Composer<_$AppDatabase, $PetsTable> {
   $$PetsTableFilterComposer({
@@ -1966,6 +4643,106 @@ class $$PetsTableFilterComposer extends Composer<_$AppDatabase, $PetsTable> {
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  Expression<bool> checkInsRefs(
+    Expression<bool> Function($$CheckInsTableFilterComposer f) f,
+  ) {
+    final $$CheckInsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.checkIns,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CheckInsTableFilterComposer(
+            $db: $db,
+            $table: $db.checkIns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> observationsRefs(
+    Expression<bool> Function($$ObservationsTableFilterComposer f) f,
+  ) {
+    final $$ObservationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.observations,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ObservationsTableFilterComposer(
+            $db: $db,
+            $table: $db.observations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> baselinesRefs(
+    Expression<bool> Function($$BaselinesTableFilterComposer f) f,
+  ) {
+    final $$BaselinesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.baselines,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BaselinesTableFilterComposer(
+            $db: $db,
+            $table: $db.baselines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> alertsRefs(
+    Expression<bool> Function($$AlertsTableFilterComposer f) f,
+  ) {
+    final $$AlertsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.alerts,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AlertsTableFilterComposer(
+            $db: $db,
+            $table: $db.alerts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PetsTableOrderingComposer extends Composer<_$AppDatabase, $PetsTable> {
@@ -2131,6 +4908,106 @@ class $$PetsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> checkInsRefs<T extends Object>(
+    Expression<T> Function($$CheckInsTableAnnotationComposer a) f,
+  ) {
+    final $$CheckInsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.checkIns,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CheckInsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.checkIns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> observationsRefs<T extends Object>(
+    Expression<T> Function($$ObservationsTableAnnotationComposer a) f,
+  ) {
+    final $$ObservationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.observations,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ObservationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.observations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> baselinesRefs<T extends Object>(
+    Expression<T> Function($$BaselinesTableAnnotationComposer a) f,
+  ) {
+    final $$BaselinesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.baselines,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BaselinesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.baselines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> alertsRefs<T extends Object>(
+    Expression<T> Function($$AlertsTableAnnotationComposer a) f,
+  ) {
+    final $$AlertsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.alerts,
+      getReferencedColumn: (t) => t.petId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$AlertsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.alerts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PetsTableTableManager
@@ -2144,9 +5021,14 @@ class $$PetsTableTableManager
           $$PetsTableAnnotationComposer,
           $$PetsTableCreateCompanionBuilder,
           $$PetsTableUpdateCompanionBuilder,
-          (PetRow, BaseReferences<_$AppDatabase, $PetsTable, PetRow>),
+          (PetRow, $$PetsTableReferences),
           PetRow,
-          PrefetchHooks Function()
+          PrefetchHooks Function({
+            bool checkInsRefs,
+            bool observationsRefs,
+            bool baselinesRefs,
+            bool alertsRefs,
+          })
         > {
   $$PetsTableTableManager(_$AppDatabase db, $PetsTable table)
     : super(
@@ -2243,15 +5125,102 @@ class $$PetsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$PetsTable, PetRow>(table),
-                  BaseReferences<_$AppDatabase, $PetsTable, PetRow>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  $$PetsTableReferences(db, table, e),
                 ),
               )
               .toList(),
-          prefetchHooksCallback: null,
+          prefetchHooksCallback:
+              ({
+                checkInsRefs = false,
+                observationsRefs = false,
+                baselinesRefs = false,
+                alertsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (checkInsRefs) db.checkIns,
+                    if (observationsRefs) db.observations,
+                    if (baselinesRefs) db.baselines,
+                    if (alertsRefs) db.alerts,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (checkInsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          CheckInRow,
+                          $CheckInsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._checkInsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PetsTableReferences(db, table, p0).checkInsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
+                      if (observationsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          ObservationRow,
+                          $ObservationsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._observationsRefsTable(db),
+                          managerFromTypedResult: (p0) => $$PetsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).observationsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
+                      if (baselinesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          BaselineRow,
+                          $BaselinesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._baselinesRefsTable(db),
+                          managerFromTypedResult: (p0) => $$PetsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).baselinesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
+                      if (alertsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PetRow,
+                          $PetsTable,
+                          AlertRow,
+                          $AlertsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PetsTableReferences
+                              ._alertsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PetsTableReferences(db, table, p0).alertsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pet_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
         ),
       );
 }
@@ -2266,9 +5235,14 @@ typedef $$PetsTableProcessedTableManager =
       $$PetsTableAnnotationComposer,
       $$PetsTableCreateCompanionBuilder,
       $$PetsTableUpdateCompanionBuilder,
-      (PetRow, BaseReferences<_$AppDatabase, $PetsTable, PetRow>),
+      (PetRow, $$PetsTableReferences),
       PetRow,
-      PrefetchHooks Function()
+      PrefetchHooks Function({
+        bool checkInsRefs,
+        bool observationsRefs,
+        bool baselinesRefs,
+        bool alertsRefs,
+      })
     >;
 typedef $$ConsentRecordsTableCreateCompanionBuilder =
     ConsentRecordsCompanion Function({
@@ -2711,6 +5685,1839 @@ typedef $$AppSettingsTableProcessedTableManager =
       SettingRow,
       PrefetchHooks Function()
     >;
+typedef $$CheckInsTableCreateCompanionBuilder = CheckInsCompanion Function({
+  required String id,
+  required String petId,
+  required DateTime observedAt,
+  Value<bool> isBackfilled,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$CheckInsTableUpdateCompanionBuilder = CheckInsCompanion Function({
+  Value<String> id,
+  Value<String> petId,
+  Value<DateTime> observedAt,
+  Value<bool> isBackfilled,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+final class $$CheckInsTableReferences
+    extends BaseReferences<_$AppDatabase, $CheckInsTable, CheckInRow> {
+  $$CheckInsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('check_ins__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$ObservationsTable, List<ObservationRow>>
+  _observationsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.observations,
+    aliasName: 'check_ins__id__observations__checkin_id',
+  );
+
+  $$ObservationsTableProcessedTableManager get observationsRefs {
+    final manager = $$ObservationsTableTableManager(
+      $_db,
+      $_db.observations,
+    ).filter((f) => f.checkinId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_observationsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$CheckInsTableFilterComposer
+    extends Composer<_$AppDatabase, $CheckInsTable> {
+  $$CheckInsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get observedAt => $composableBuilder(
+    column: $table.observedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isBackfilled => $composableBuilder(
+    column: $table.isBackfilled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> observationsRefs(
+    Expression<bool> Function($$ObservationsTableFilterComposer f) f,
+  ) {
+    final $$ObservationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.observations,
+      getReferencedColumn: (t) => t.checkinId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ObservationsTableFilterComposer(
+            $db: $db,
+            $table: $db.observations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CheckInsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CheckInsTable> {
+  $$CheckInsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get observedAt => $composableBuilder(
+    column: $table.observedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isBackfilled => $composableBuilder(
+    column: $table.isBackfilled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$CheckInsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CheckInsTable> {
+  $$CheckInsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get observedAt => $composableBuilder(
+    column: $table.observedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isBackfilled => $composableBuilder(
+    column: $table.isBackfilled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> observationsRefs<T extends Object>(
+    Expression<T> Function($$ObservationsTableAnnotationComposer a) f,
+  ) {
+    final $$ObservationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.observations,
+      getReferencedColumn: (t) => t.checkinId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ObservationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.observations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$CheckInsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CheckInsTable,
+          CheckInRow,
+          $$CheckInsTableFilterComposer,
+          $$CheckInsTableOrderingComposer,
+          $$CheckInsTableAnnotationComposer,
+          $$CheckInsTableCreateCompanionBuilder,
+          $$CheckInsTableUpdateCompanionBuilder,
+          (CheckInRow, $$CheckInsTableReferences),
+          CheckInRow,
+          PrefetchHooks Function({bool petId, bool observationsRefs})
+        > {
+  $$CheckInsTableTableManager(_$AppDatabase db, $CheckInsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CheckInsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CheckInsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CheckInsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<DateTime> observedAt = const Value.absent(),
+                Value<bool> isBackfilled = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CheckInsCompanion(
+                id: id,
+                petId: petId,
+                observedAt: observedAt,
+                isBackfilled: isBackfilled,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String petId,
+                required DateTime observedAt,
+                Value<bool> isBackfilled = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CheckInsCompanion.insert(
+                id: id,
+                petId: petId,
+                observedAt: observedAt,
+                isBackfilled: isBackfilled,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CheckInsTable, CheckInRow>(table),
+                  $$CheckInsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({petId = false, observationsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (observationsRefs) db.observations],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (petId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.petId,
+                        referencedTable: $$CheckInsTableReferences._petIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$CheckInsTableReferences
+                            ._petIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (observationsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      CheckInRow,
+                      $CheckInsTable,
+                      ObservationRow,
+                      $ObservationsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$CheckInsTableReferences
+                          ._observationsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$CheckInsTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).observationsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'checkin_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$CheckInsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CheckInsTable,
+      CheckInRow,
+      $$CheckInsTableFilterComposer,
+      $$CheckInsTableOrderingComposer,
+      $$CheckInsTableAnnotationComposer,
+      $$CheckInsTableCreateCompanionBuilder,
+      $$CheckInsTableUpdateCompanionBuilder,
+      (CheckInRow, $$CheckInsTableReferences),
+      CheckInRow,
+      PrefetchHooks Function({bool petId, bool observationsRefs})
+    >;
+typedef $$ObservationsTableCreateCompanionBuilder =
+    ObservationsCompanion Function({
+      required String id,
+      required String checkinId,
+      required String petId,
+      required String kind,
+      Value<double?> valueNum,
+      Value<String?> valueCode,
+      Value<String?> unit,
+      Value<String?> photoId,
+      Value<String?> note,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ObservationsTableUpdateCompanionBuilder =
+    ObservationsCompanion Function({
+      Value<String> id,
+      Value<String> checkinId,
+      Value<String> petId,
+      Value<String> kind,
+      Value<double?> valueNum,
+      Value<String?> valueCode,
+      Value<String?> unit,
+      Value<String?> photoId,
+      Value<String?> note,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+final class $$ObservationsTableReferences
+    extends BaseReferences<_$AppDatabase, $ObservationsTable, ObservationRow> {
+  $$ObservationsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $CheckInsTable _checkinIdTable(_$AppDatabase db) =>
+      db.checkIns.createAlias('observations__checkin_id__check_ins__id');
+
+  $$CheckInsTableProcessedTableManager get checkinId {
+    final $_column = $_itemColumn<String>('checkin_id')!;
+
+    final manager = $$CheckInsTableTableManager(
+      $_db,
+      $_db.checkIns,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_checkinIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('observations__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ObservationsTableFilterComposer
+    extends Composer<_$AppDatabase, $ObservationsTable> {
+  $$ObservationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get valueNum => $composableBuilder(
+    column: $table.valueNum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get valueCode => $composableBuilder(
+    column: $table.valueCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get photoId => $composableBuilder(
+    column: $table.photoId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$CheckInsTableFilterComposer get checkinId {
+    final $$CheckInsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.checkinId,
+      referencedTable: $db.checkIns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CheckInsTableFilterComposer(
+            $db: $db,
+            $table: $db.checkIns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ObservationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ObservationsTable> {
+  $$ObservationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get valueNum => $composableBuilder(
+    column: $table.valueNum,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get valueCode => $composableBuilder(
+    column: $table.valueCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get photoId => $composableBuilder(
+    column: $table.photoId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$CheckInsTableOrderingComposer get checkinId {
+    final $$CheckInsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.checkinId,
+      referencedTable: $db.checkIns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CheckInsTableOrderingComposer(
+            $db: $db,
+            $table: $db.checkIns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ObservationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ObservationsTable> {
+  $$ObservationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<double> get valueNum =>
+      $composableBuilder(column: $table.valueNum, builder: (column) => column);
+
+  GeneratedColumn<String> get valueCode =>
+      $composableBuilder(column: $table.valueCode, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<String> get photoId =>
+      $composableBuilder(column: $table.photoId, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$CheckInsTableAnnotationComposer get checkinId {
+    final $$CheckInsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.checkinId,
+      referencedTable: $db.checkIns,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$CheckInsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.checkIns,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ObservationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ObservationsTable,
+          ObservationRow,
+          $$ObservationsTableFilterComposer,
+          $$ObservationsTableOrderingComposer,
+          $$ObservationsTableAnnotationComposer,
+          $$ObservationsTableCreateCompanionBuilder,
+          $$ObservationsTableUpdateCompanionBuilder,
+          (ObservationRow, $$ObservationsTableReferences),
+          ObservationRow,
+          PrefetchHooks Function({bool checkinId, bool petId})
+        > {
+  $$ObservationsTableTableManager(_$AppDatabase db, $ObservationsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ObservationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ObservationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ObservationsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> checkinId = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<double?> valueNum = const Value.absent(),
+                Value<String?> valueCode = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
+                Value<String?> photoId = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ObservationsCompanion(
+                id: id,
+                checkinId: checkinId,
+                petId: petId,
+                kind: kind,
+                valueNum: valueNum,
+                valueCode: valueCode,
+                unit: unit,
+                photoId: photoId,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String checkinId,
+                required String petId,
+                required String kind,
+                Value<double?> valueNum = const Value.absent(),
+                Value<String?> valueCode = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
+                Value<String?> photoId = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ObservationsCompanion.insert(
+                id: id,
+                checkinId: checkinId,
+                petId: petId,
+                kind: kind,
+                valueNum: valueNum,
+                valueCode: valueCode,
+                unit: unit,
+                photoId: photoId,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ObservationsTable, ObservationRow>(table),
+                  $$ObservationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({checkinId = false, petId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (checkinId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.checkinId,
+                        referencedTable: $$ObservationsTableReferences
+                            ._checkinIdTable(db),
+                        referencedColumn: $$ObservationsTableReferences
+                            ._checkinIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (petId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.petId,
+                        referencedTable: $$ObservationsTableReferences
+                            ._petIdTable(db),
+                        referencedColumn: $$ObservationsTableReferences
+                            ._petIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ObservationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ObservationsTable,
+      ObservationRow,
+      $$ObservationsTableFilterComposer,
+      $$ObservationsTableOrderingComposer,
+      $$ObservationsTableAnnotationComposer,
+      $$ObservationsTableCreateCompanionBuilder,
+      $$ObservationsTableUpdateCompanionBuilder,
+      (ObservationRow, $$ObservationsTableReferences),
+      ObservationRow,
+      PrefetchHooks Function({bool checkinId, bool petId})
+    >;
+typedef $$BaselinesTableCreateCompanionBuilder = BaselinesCompanion Function({
+  required String petId,
+  required String kind,
+  Value<String> unit,
+  required String status,
+  Value<double?> median,
+  Value<double?> low,
+  Value<double?> high,
+  required int windowDays,
+  required int sampleCount,
+  Value<DateTime?> latestSampleAt,
+  required DateTime computedAt,
+  required String algorithmVersion,
+  Value<int> rowid,
+});
+typedef $$BaselinesTableUpdateCompanionBuilder = BaselinesCompanion Function({
+  Value<String> petId,
+  Value<String> kind,
+  Value<String> unit,
+  Value<String> status,
+  Value<double?> median,
+  Value<double?> low,
+  Value<double?> high,
+  Value<int> windowDays,
+  Value<int> sampleCount,
+  Value<DateTime?> latestSampleAt,
+  Value<DateTime> computedAt,
+  Value<String> algorithmVersion,
+  Value<int> rowid,
+});
+
+final class $$BaselinesTableReferences
+    extends BaseReferences<_$AppDatabase, $BaselinesTable, BaselineRow> {
+  $$BaselinesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('baselines__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$BaselinesTableFilterComposer
+    extends Composer<_$AppDatabase, $BaselinesTable> {
+  $$BaselinesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get median => $composableBuilder(
+    column: $table.median,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get low => $composableBuilder(
+    column: $table.low,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get high => $composableBuilder(
+    column: $table.high,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get windowDays => $composableBuilder(
+    column: $table.windowDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sampleCount => $composableBuilder(
+    column: $table.sampleCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get latestSampleAt => $composableBuilder(
+    column: $table.latestSampleAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get algorithmVersion => $composableBuilder(
+    column: $table.algorithmVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BaselinesTableOrderingComposer
+    extends Composer<_$AppDatabase, $BaselinesTable> {
+  $$BaselinesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get median => $composableBuilder(
+    column: $table.median,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get low => $composableBuilder(
+    column: $table.low,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get high => $composableBuilder(
+    column: $table.high,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get windowDays => $composableBuilder(
+    column: $table.windowDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sampleCount => $composableBuilder(
+    column: $table.sampleCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get latestSampleAt => $composableBuilder(
+    column: $table.latestSampleAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get algorithmVersion => $composableBuilder(
+    column: $table.algorithmVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BaselinesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BaselinesTable> {
+  $$BaselinesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<double> get median =>
+      $composableBuilder(column: $table.median, builder: (column) => column);
+
+  GeneratedColumn<double> get low =>
+      $composableBuilder(column: $table.low, builder: (column) => column);
+
+  GeneratedColumn<double> get high =>
+      $composableBuilder(column: $table.high, builder: (column) => column);
+
+  GeneratedColumn<int> get windowDays => $composableBuilder(
+    column: $table.windowDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sampleCount => $composableBuilder(
+    column: $table.sampleCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get latestSampleAt => $composableBuilder(
+    column: $table.latestSampleAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get computedAt => $composableBuilder(
+    column: $table.computedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get algorithmVersion => $composableBuilder(
+    column: $table.algorithmVersion,
+    builder: (column) => column,
+  );
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BaselinesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BaselinesTable,
+          BaselineRow,
+          $$BaselinesTableFilterComposer,
+          $$BaselinesTableOrderingComposer,
+          $$BaselinesTableAnnotationComposer,
+          $$BaselinesTableCreateCompanionBuilder,
+          $$BaselinesTableUpdateCompanionBuilder,
+          (BaselineRow, $$BaselinesTableReferences),
+          BaselineRow,
+          PrefetchHooks Function({bool petId})
+        > {
+  $$BaselinesTableTableManager(_$AppDatabase db, $BaselinesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BaselinesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BaselinesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BaselinesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> petId = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> unit = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<double?> median = const Value.absent(),
+                Value<double?> low = const Value.absent(),
+                Value<double?> high = const Value.absent(),
+                Value<int> windowDays = const Value.absent(),
+                Value<int> sampleCount = const Value.absent(),
+                Value<DateTime?> latestSampleAt = const Value.absent(),
+                Value<DateTime> computedAt = const Value.absent(),
+                Value<String> algorithmVersion = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BaselinesCompanion(
+                petId: petId,
+                kind: kind,
+                unit: unit,
+                status: status,
+                median: median,
+                low: low,
+                high: high,
+                windowDays: windowDays,
+                sampleCount: sampleCount,
+                latestSampleAt: latestSampleAt,
+                computedAt: computedAt,
+                algorithmVersion: algorithmVersion,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String petId,
+                required String kind,
+                Value<String> unit = const Value.absent(),
+                required String status,
+                Value<double?> median = const Value.absent(),
+                Value<double?> low = const Value.absent(),
+                Value<double?> high = const Value.absent(),
+                required int windowDays,
+                required int sampleCount,
+                Value<DateTime?> latestSampleAt = const Value.absent(),
+                required DateTime computedAt,
+                required String algorithmVersion,
+                Value<int> rowid = const Value.absent(),
+              }) => BaselinesCompanion.insert(
+                petId: petId,
+                kind: kind,
+                unit: unit,
+                status: status,
+                median: median,
+                low: low,
+                high: high,
+                windowDays: windowDays,
+                sampleCount: sampleCount,
+                latestSampleAt: latestSampleAt,
+                computedAt: computedAt,
+                algorithmVersion: algorithmVersion,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BaselinesTable, BaselineRow>(table),
+                  $$BaselinesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({petId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (petId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.petId,
+                        referencedTable: $$BaselinesTableReferences._petIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$BaselinesTableReferences
+                            ._petIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$BaselinesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BaselinesTable,
+      BaselineRow,
+      $$BaselinesTableFilterComposer,
+      $$BaselinesTableOrderingComposer,
+      $$BaselinesTableAnnotationComposer,
+      $$BaselinesTableCreateCompanionBuilder,
+      $$BaselinesTableUpdateCompanionBuilder,
+      (BaselineRow, $$BaselinesTableReferences),
+      BaselineRow,
+      PrefetchHooks Function({bool petId})
+    >;
+typedef $$AlertsTableCreateCompanionBuilder = AlertsCompanion Function({
+  required String id,
+  required String petId,
+  required String ruleId,
+  required String ruleVersion,
+  required String engineVersion,
+  required String level,
+  required DateTime triggeredAt,
+  Value<DateTime?> acknowledgedAt,
+  Value<String?> triageSessionId,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$AlertsTableUpdateCompanionBuilder = AlertsCompanion Function({
+  Value<String> id,
+  Value<String> petId,
+  Value<String> ruleId,
+  Value<String> ruleVersion,
+  Value<String> engineVersion,
+  Value<String> level,
+  Value<DateTime> triggeredAt,
+  Value<DateTime?> acknowledgedAt,
+  Value<String?> triageSessionId,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
+
+final class $$AlertsTableReferences
+    extends BaseReferences<_$AppDatabase, $AlertsTable, AlertRow> {
+  $$AlertsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PetsTable _petIdTable(_$AppDatabase db) =>
+      db.pets.createAlias('alerts__pet_id__pets__id');
+
+  $$PetsTableProcessedTableManager get petId {
+    final $_column = $_itemColumn<String>('pet_id')!;
+
+    final manager = $$PetsTableTableManager(
+      $_db,
+      $_db.pets,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_petIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$AlertsTableFilterComposer
+    extends Composer<_$AppDatabase, $AlertsTable> {
+  $$AlertsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ruleId => $composableBuilder(
+    column: $table.ruleId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get ruleVersion => $composableBuilder(
+    column: $table.ruleVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get engineVersion => $composableBuilder(
+    column: $table.engineVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get triggeredAt => $composableBuilder(
+    column: $table.triggeredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get triageSessionId => $composableBuilder(
+    column: $table.triageSessionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PetsTableFilterComposer get petId {
+    final $$PetsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableFilterComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AlertsTableOrderingComposer
+    extends Composer<_$AppDatabase, $AlertsTable> {
+  $$AlertsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ruleId => $composableBuilder(
+    column: $table.ruleId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ruleVersion => $composableBuilder(
+    column: $table.ruleVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get engineVersion => $composableBuilder(
+    column: $table.engineVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get level => $composableBuilder(
+    column: $table.level,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get triggeredAt => $composableBuilder(
+    column: $table.triggeredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get triageSessionId => $composableBuilder(
+    column: $table.triageSessionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PetsTableOrderingComposer get petId {
+    final $$PetsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableOrderingComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AlertsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AlertsTable> {
+  $$AlertsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get ruleId =>
+      $composableBuilder(column: $table.ruleId, builder: (column) => column);
+
+  GeneratedColumn<String> get ruleVersion => $composableBuilder(
+    column: $table.ruleVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get engineVersion => $composableBuilder(
+    column: $table.engineVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get level =>
+      $composableBuilder(column: $table.level, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get triggeredAt => $composableBuilder(
+    column: $table.triggeredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get acknowledgedAt => $composableBuilder(
+    column: $table.acknowledgedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get triageSessionId => $composableBuilder(
+    column: $table.triageSessionId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$PetsTableAnnotationComposer get petId {
+    final $$PetsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.petId,
+      referencedTable: $db.pets,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PetsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pets,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$AlertsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AlertsTable,
+          AlertRow,
+          $$AlertsTableFilterComposer,
+          $$AlertsTableOrderingComposer,
+          $$AlertsTableAnnotationComposer,
+          $$AlertsTableCreateCompanionBuilder,
+          $$AlertsTableUpdateCompanionBuilder,
+          (AlertRow, $$AlertsTableReferences),
+          AlertRow,
+          PrefetchHooks Function({bool petId})
+        > {
+  $$AlertsTableTableManager(_$AppDatabase db, $AlertsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AlertsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AlertsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AlertsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> petId = const Value.absent(),
+                Value<String> ruleId = const Value.absent(),
+                Value<String> ruleVersion = const Value.absent(),
+                Value<String> engineVersion = const Value.absent(),
+                Value<String> level = const Value.absent(),
+                Value<DateTime> triggeredAt = const Value.absent(),
+                Value<DateTime?> acknowledgedAt = const Value.absent(),
+                Value<String?> triageSessionId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => AlertsCompanion(
+                id: id,
+                petId: petId,
+                ruleId: ruleId,
+                ruleVersion: ruleVersion,
+                engineVersion: engineVersion,
+                level: level,
+                triggeredAt: triggeredAt,
+                acknowledgedAt: acknowledgedAt,
+                triageSessionId: triageSessionId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String petId,
+                required String ruleId,
+                required String ruleVersion,
+                required String engineVersion,
+                required String level,
+                required DateTime triggeredAt,
+                Value<DateTime?> acknowledgedAt = const Value.absent(),
+                Value<String?> triageSessionId = const Value.absent(),
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => AlertsCompanion.insert(
+                id: id,
+                petId: petId,
+                ruleId: ruleId,
+                ruleVersion: ruleVersion,
+                engineVersion: engineVersion,
+                level: level,
+                triggeredAt: triggeredAt,
+                acknowledgedAt: acknowledgedAt,
+                triageSessionId: triageSessionId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AlertsTable, AlertRow>(table),
+                  $$AlertsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({petId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (petId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.petId,
+                        referencedTable: $$AlertsTableReferences._petIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$AlertsTableReferences
+                            ._petIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$AlertsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AlertsTable,
+      AlertRow,
+      $$AlertsTableFilterComposer,
+      $$AlertsTableOrderingComposer,
+      $$AlertsTableAnnotationComposer,
+      $$AlertsTableCreateCompanionBuilder,
+      $$AlertsTableUpdateCompanionBuilder,
+      (AlertRow, $$AlertsTableReferences),
+      AlertRow,
+      PrefetchHooks Function({bool petId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2720,4 +7527,12 @@ class $AppDatabaseManager {
       $$ConsentRecordsTableTableManager(_db, _db.consentRecords);
   $$AppSettingsTableTableManager get appSettings =>
       $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$CheckInsTableTableManager get checkIns =>
+      $$CheckInsTableTableManager(_db, _db.checkIns);
+  $$ObservationsTableTableManager get observations =>
+      $$ObservationsTableTableManager(_db, _db.observations);
+  $$BaselinesTableTableManager get baselines =>
+      $$BaselinesTableTableManager(_db, _db.baselines);
+  $$AlertsTableTableManager get alerts =>
+      $$AlertsTableTableManager(_db, _db.alerts);
 }

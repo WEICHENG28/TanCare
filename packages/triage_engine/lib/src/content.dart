@@ -87,6 +87,9 @@ final class ClinicalRule {
     required this.reviewStatus,
     required this.params,
     this.metric,
+    this.question = const {},
+    this.rationale = const {},
+    this.ownerGuidance = const {},
   });
 
   /// Rule ID, for example `rf.rabbit.bloat`.
@@ -109,6 +112,17 @@ final class ClinicalRule {
 
   /// Observed metric, for rules that read check-in data.
   final String? metric;
+
+  /// Red-flag question by language tag (`zh-TW`, `en`). Reviewed content,
+  /// shown as written; may contain `{param}` placeholders.
+  final Map<String, String> question;
+
+  /// Why the rule matters, by language tag.
+  final Map<String, String> rationale;
+
+  /// What to tell the owner, by language tag. Never drug names, doses or
+  /// home treatment (S2; CI's copy check enforces this).
+  final Map<String, String> ownerGuidance;
 
   /// Reference used for logging (S7).
   RuleRef get ref => RuleRef(id, version);
@@ -212,7 +226,18 @@ ClinicalRule _parseRule(Object? raw) {
     ),
     params: Map.unmodifiable(params),
     metric: metric == null ? null : _string(metric, '$id metric'),
+    question: _text(rule['question'], '$id question'),
+    rationale: _text(rule['rationale'], '$id rationale'),
+    ownerGuidance: _text(rule['owner_guidance'], '$id owner_guidance'),
   );
+}
+
+Map<String, String> _text(Object? value, String what) {
+  if (value == null) return const {};
+  return Map.unmodifiable({
+    for (final MapEntry(:key, :value) in _map(value, what).entries)
+      key: _string(value, '$what.$key'),
+  });
 }
 
 Map<String, Object?> _map(Object? value, String what) {
