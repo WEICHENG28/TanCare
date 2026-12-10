@@ -1,7 +1,3 @@
 {
-  "@@locale": "zh_TW",
-  "appTitle": "炭護",
-  "homeTagline": "記得你的小動物的「正常」，更早發現異狀，更快找到對的醫生。",
-  "homeInDevelopment": "開發中：第一個版本還在準備。",
-  "disclaimer": "炭護提供健康評估與就醫建議，不能取代獸醫診療。"
+  "@@locale": "zh_TW"
 }

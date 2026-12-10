@@ -6,6 +6,12 @@
     },
     "flutter_test": {
       "reason": "Part of the Flutter SDK; covered by the SDK's BSD-3-Clause LICENSE at the repository root (tools/flutter/LICENSE). Dev dependency, not shipped."
+    },
+    "flutter_web_plugins": {
+      "reason": "Part of the Flutter SDK (pulled in by share_plus and other plugins); covered by the SDK's BSD-3-Clause LICENSE at the repository root (tools/flutter/LICENSE)."
+    },
+    "triage_engine": {
+      "reason": "First-party package in this repository (packages/triage_engine); covered by the repository's Apache-2.0 LICENSE."
     }
   }
 }

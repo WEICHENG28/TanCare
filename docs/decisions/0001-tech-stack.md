@@ -37,6 +37,18 @@ Flutter 3.50 的 Android 範本要求：AGP 9.3.1、Gradle 9.5.0、Kotlin 2.4.20
 | flutter_localizations | SDK | BSD-3-Clause | zh-TW／en 在地化 |
 | intl | 0.20.3 | BSD-3-Clause | ARB 產生的程式碼需要 |
 | very_good_analysis | 11.1.0（dev） | MIT | AGENTS 第 5 節指定的 lint |
+| drift | 2.36.0 | MIT | 型別安全的本機資料庫（M0.4，ADR 0004） |
+| sqlite3 | 3.9.3 | MIT | SQLite 綁定；以 hooks 打包 SQLCipher（ADR 0004） |
+| flutter_riverpod | 3.5.0 | MIT | 狀態管理與相依注入 |
+| go_router | 18.2.0 | BSD-3-Clause | 路由 |
+| flutter_secure_storage | 11.2.0 | BSD-3-Clause | 資料庫金鑰存在 Keychain／Keystore |
+| path_provider | 2.1.6 | BSD-3-Clause | App 私有資料夾路徑 |
+| path | 1.9.1 | BSD-3-Clause | 路徑處理 |
+| uuid | 4.7.0 | MIT | UUID v7 主鍵 |
+| archive | 4.7.1 | MIT | 匯出 zip（F0.8 AC1） |
+| share_plus | 13.3.1 | BSD-3-Clause | 把匯出檔交給系統分享 |
+| triage_engine | path | Apache-2.0（本 repo） | 生命階段與分級邏輯 |
+| drift_dev、build_runner | 2.36.0、2.17.1（dev） | MIT、BSD-3-Clause | 產生 drift 程式碼與 schema 快照 |
 
 ### triage_engine 相依套件（`packages/triage_engine/pubspec.lock` 為準，M0.3 加入）
 
@@ -46,7 +58,7 @@ Flutter 3.50 的 Android 範本要求：AGP 9.3.1、Gradle 9.5.0、Kotlin 2.4.20
 | test | 1.34.0（dev） | BSD-3-Clause | 純 Dart 測試與覆蓋率（`--coverage-path`） |
 | very_good_analysis | 11.1.0（dev） | MIT | 同 App |
 
-ARCHITECTURE 中的其他套件（Riverpod、go_router、drift、SQLCipher、flutter_secure_storage、fl_chart、pdf、url_launcher）會在第一個用到它們的里程碑加入，加入時把版本補進本表。這樣做是為了遵守「一次只做一個里程碑」，不先引入還沒用到的相依套件。
+ARCHITECTURE 中的其他套件（fl_chart、pdf、url_launcher）會在第一個用到它們的里程碑加入，加入時把版本補進本表。這樣做是為了遵守「一次只做一個里程碑」，不先引入還沒用到的相依套件。
 
 ### Python 工具（`uv.lock` 為準）
 

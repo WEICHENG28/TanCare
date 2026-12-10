@@ -9,7 +9,7 @@ agent 依順序執行。每完成一個里程碑：更新本表狀態、在回�
 | M0.1 | 工作區、工具、repo、CI 骨架、授權、README | `flutter doctor` 通過；CI 在空專案上全綠；GitHub repo 建立（或 A1 待辦） | 完成（2026-12-10） |
 | M0.2 | 文獻下載與證據表 | `research_manifest.yaml` 中所有 open 項目已下載並建立 evidence 檔；抽查清單已產生 | 完成（2026-12-10）；3 項需人工下載（HUMAN_TASKS C6） |
 | M0.3 | `triage_engine` 骨架、臨床 JSON schema、內容檢查腳本、release gate | 100% 覆蓋；draft 內容在 release 檢查中會失敗 | 完成 |
-| M0.4 | 資料層（drift＋SQLCipher）、F0.1 寵物檔案、F0.8 設定與資料主權 | PRD AC 全通過 | 未開始 |
+| M0.4 | 資料層（drift＋SQLCipher）、F0.1 寵物檔案、F0.8 設定與資料主權 | PRD AC 全通過 | 完成 |
 | M0.5 | F0.2 打卡、F0.3 基準線與異常、W4 工作流 | 同上 | 未開始 |
 | M0.6 | F0.4 紅旗快篩、全螢幕警示、W3 複查排程骨架 | 同上；golden test | 未開始 |
 | M0.7 | F0.5 時間軸與就診摘要 PDF、F0.6 醫院地圖 | 同上；種子醫院資料每筆都有來源 | 未開始 |
@@ -29,6 +29,13 @@ M0.3 備註（細節見 ADR 0003）：
 - 紅旗規則的情境測試放在 `clinical/vignettes/`（兔子 10 個、倉鼠 7 個情境），由引擎測試執行，`check_clinical.py` 確認每條規則都有觸發與不觸發的情境。
 - CI 新增 `clinical`、`copy`、`release-gate` 三項；前兩項已加入 `main` 的必要檢查，`release-gate` 只在 release 分支與 tag 執行。
 - 異常規則（F0.3）的評估留到 M0.5；紅旗畫面與 `TriageSession` 留到 M0.6。
+
+M0.4 備註（細節見 ADR 0004）：
+- 加密資料庫：用 `package:sqlite3` 的 hooks 打包 SQLCipher（原本的 `sqlcipher_flutter_libs` 已停止維護）。開啟時確認 `cipher_version` 與金鑰，失敗就顯示錯誤畫面，不會改用未加密的資料庫。時間以 UTC 文字儲存。
+- F0.1：多隻寵物、估計年齡、生命階段（目前數值都是 null，所以顯示「尚未判定」；debug build 會加上「待獸醫審核」標籤）、封存、兩次確認後刪除。
+- F0.8：匯出 zip、兩次確認後刪除全部資料、語言切換（跟隨系統／繁中／英文）、字級跟隨系統、5 項同意開關。
+- App 測試 54 個，覆蓋率 93.7%；每個頁面都有 200% 字級的不破版測試（中英文各一）。引擎測試 66 個，覆蓋率 100%。
+- 留給 M0.9：App 內的授權頁要加上 SQLCipher 與 OpenSSL 的授權聲明。
 
 **關卡 A**：種子飼主連續打卡 4 週的比例達到使用者設定的目標；紅旗規則經獸醫審核（B3）。
 

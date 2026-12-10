@@ -25,4 +25,6 @@ export 'src/engine.dart'
         guardedTriage,
         screenRedFlags;
 export 'src/level.dart' show TriageLevel;
+export 'src/life_stage.dart'
+    show LifeStage, LifeStageQuery, LifeStageResult, LifeStageTable;
 export 'src/refs.dart' show ModuleRef, RuleRef;
