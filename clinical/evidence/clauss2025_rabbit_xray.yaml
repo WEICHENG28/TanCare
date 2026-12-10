@@ -1,0 +1,47 @@
+source_id: clauss2025_rabbit_xray
+citation: "Clauss M, Müller K, Del Chicca F, Clauss M, Richter H. Hybrid CNN-Vision Transformer for rabbit gastric dilation classification. NeurIPS 2025 (poster/slides)."
+url: https://neurips.cc/media/neurips-2025/Slides/133025.pdf
+doi: null
+license: "Conference slides; no open licence stated"
+population: "679 multi-institutional rabbit abdominal radiographs (laterolateral n=371, external n=31; ventrodorsal n=308, external n=29); University of Zurich and Freie Universität Berlin."
+evidence_type: conference_slides
+uses: [rabbit_xray_gastric_dilation]
+caveats:
+  - "Single-page conference slide, not peer-reviewed full paper; figures may change in the final publication."
+  - "Vet-side radiograph tool (Phase 3); not owner-facing."
+facts:
+  - id: rabbit.xray.dataset_images
+    statement: "Rabbit radiographs in the dataset"
+    value: 679
+    unit: count
+    location: "Slide, DATASET panel (PDF page 1)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.xray.hybrid_sensitivity
+    statement: "Sensitivity for gastric dilation, hybrid model"
+    value: 92.3
+    unit: percent
+    location: "Slide, CLINICAL PERFORMANCE panel (PDF page 1)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.xray.ventrodorsal_hybrid_external_f1
+    statement: "External-validation F1, hybrid model, ventrodorsal projection (test F1 87.93%)"
+    value: 86.16
+    unit: percent
+    location: "Slide, 5-FOLD CV RESULTS table (PDF page 1)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.xray.laterolateral_vitb16_external_f1
+    statement: "External-validation F1, ViT-B/16, laterolateral projection (test F1 91.62%)"
+    value: 87.26
+    unit: percent
+    location: "Slide, 5-FOLD CV RESULTS table (PDF page 1)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.xray.expert_consistency
+    statement: "Board-certified radiologist consistency on 213 blinded cases (radiograph only, no history); expert-model agreement 42%"
+    value: 79.6
+    unit: percent
+    location: "Slide, EXPERT VALIDATION panel (PDF page 1)"
+    extracted_by: agent
+    checked_by: null

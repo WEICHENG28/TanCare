@@ -34,7 +34,7 @@
       "group": { "subspecies": "syrian" },
       "adult_from_months": null,
       "senior_from_years": null,
-      "notes": "英國研究中倉鼠的死亡中位年齡為 1.75 歲（oneill2022_hamster）。",
+      "notes": "英國研究中所有倉鼠的死亡中位年齡為 1.75 歲，黃金鼠為 1.76 歲（oneill2022_hamster）。",
       "evidence": ["oneill2022_hamster", "expert_opinion_required"]
     },
     {
@@ -50,7 +50,7 @@
       "group": {},
       "adult_from_months": null,
       "senior_from_years": null,
-      "notes": "英國研究中死亡中位年齡約 4 歲；腫瘤在 3 歲後較常見（oneill2024_guinea_pig、pvb2023_rodent_tumors）。",
+      "notes": "英國研究中死亡中位年齡約 4 歲（4.03 歲，oneill2024_guinea_pig）。「腫瘤在 3 歲後較常見」在 pvb2023_rodent_tumors 中是轉引 Suarez-Bonnet 2010，屬間接證據。",
       "evidence": ["oneill2024_guinea_pig", "pvb2023_rodent_tumors", "expert_opinion_required"]
     }
   ]

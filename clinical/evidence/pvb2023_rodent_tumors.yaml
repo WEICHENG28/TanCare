@@ -1,0 +1,48 @@
+source_id: pvb2023_rodent_tumors
+citation: "Pereira RMF, Lima TS, Oliveira RL, Fonseca SMC, Wicpolt NS, Farias RC, Lucena RB, Pavarini SP, Leal de Araújo J, Mendonça FS. Clinical, pathological and immunohistochemical characterization of spontaneous neoplasms in pet rodents in Northeastern Brazil. Pesq Vet Bras 2024;44:e07410."
+url: https://www.scielo.br/j/pvb/a/ZjCM7Tzc9Fv8GTdF9YjG8Zt/?lang=en
+doi: 10.1590/1678-5150-PVB-7410
+license: "Open access on SciELO (check article licence before reuse)"
+population: "Retrospective case series 2014-2022, two diagnostic laboratories in Northeastern Brazil; 26 neoplasms in 25 pet rodents (15 hamsters, 7 rats, 2 guinea pigs, 1 mouse)."
+evidence_type: case_series
+uses: [life_stage]
+caveats:
+  - "Published 2024; the id keeps '2023' for stability. The manifest title was corrected to the published one in M0.2."
+  - "Very small series (2 guinea pigs); it cannot support guinea pig life-stage thresholds by itself."
+  - "The statement that guinea pig tumours become more frequent after 3 years appears here only as a citation of Suarez-Bonnet et al. 2010 (page 2); it is secondary evidence (noted in clinical/species/life_stages.json)."
+facts:
+  - id: rodent.neoplasia.case_count
+    statement: "Spontaneous neoplasms described in the series (in 25 pet rodents)"
+    value: 26
+    unit: count
+    location: "Abstract, PDF page 1"
+    extracted_by: agent
+    checked_by: null
+  - id: rodent.neoplasia.hamster_share
+    statement: "Hamsters as share of affected rodents (15/25)"
+    value: 60
+    unit: percent
+    location: "Abstract, PDF page 1"
+    extracted_by: agent
+    checked_by: null
+  - id: rodent.neoplasia.mean_age_months
+    statement: "Mean age of affected rodents"
+    value: 17.63
+    unit: months
+    location: "Abstract, PDF page 1"
+    extracted_by: agent
+    checked_by: null
+  - id: rodent.neoplasia.malignant_mesenchymal_share
+    statement: "Malignant among mesenchymal neoplasms (13/17)"
+    value: 76
+    unit: percent
+    location: "Results, PDF page 3"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.neoplasia.more_frequent_after_3y_secondary
+    statement: "Guinea pig spontaneous neoplasms are uncommon and become more frequent after three years of age (cited from Suarez-Bonnet et al. 2010, not this study's data)"
+    value: 3
+    unit: years
+    location: "Introduction, PDF page 2"
+    extracted_by: agent
+    checked_by: null

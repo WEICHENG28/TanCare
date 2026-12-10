@@ -1,0 +1,40 @@
+source_id: wills2020_uk_vet_confidence
+citation: "Wills A, Holt S. Confidence of veterinary surgeons in the United Kingdom in treating and diagnosing exotic pet species. Vet Rec 2020;186(18):e20."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7365564
+doi: 10.1136/vr.105664
+license: CC BY-NC
+population: "Online 41-question survey, 2 Jan to 30 Apr 2019; 131 practising UK veterinarians."
+evidence_type: clinician_survey
+uses: [vet_portal_rationale, clinic_map_rationale]
+caveats:
+  - "Self-selected sample recruited through social media and rabbit welfare channels; may over-represent vets interested in exotics."
+  - "Scores were reported as means in a figure only (Figure 1); no numeric table of means is given, so only test results are recorded here."
+facts:
+  - id: vets.confidence.respondents
+    statement: "Practising UK veterinarians who completed the survey"
+    value: 131
+    unit: count
+    location: "Abstract; Methods"
+    extracted_by: agent
+    checked_by: null
+  - id: vets.confidence.exotics_below_dogs_cats
+    statement: "Knowledge of and confidence in diagnosing and treating exotic pets were significantly lower than for dogs and cats (P<0.001), and confidence rose with how often exotics were seen (P<0.01)"
+    value: null
+    unit: finding
+    location: "Abstract; Table 1"
+    extracted_by: agent
+    checked_by: null
+  - id: vets.confidence.rabbits_seen_daily_pct
+    statement: "Respondents whose practice sees rabbits daily (42/131)"
+    value: 32.00
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: vets.confidence.small_rodents_seen_daily_pct
+    statement: "Respondents whose practice sees small rodents daily (9/131); monthly 30.53%"
+    value: 6.87
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null

@@ -1,0 +1,23 @@
+source_id: xiao2025_vet_dl_review
+citation: "Xiao S, Dhand NK, Wang Z, Hu K, Thomson PC, House JK, Khatkar MS. Review of applications of deep learning in veterinary diagnostics and animal health. Front Vet Sci 2025;12:1511522."
+url: https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2025.1511522/full
+doi: 10.3389/fvets.2025.1511522
+license: CC BY
+population: "PRISMA systematic review; 422 records identified, 39 primary research articles included (2013-2024)."
+evidence_type: systematic_review
+uses: [background]
+facts:
+  - id: background.vet_dl.included_studies
+    statement: "Primary research articles applying deep learning to animal disease detection included in the review"
+    value: 39
+    unit: count
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: background.vet_dl.photo_video_share
+    statement: "Share of included studies using photo/video imaging (radiography 33%, cytology 33%)"
+    value: 5
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

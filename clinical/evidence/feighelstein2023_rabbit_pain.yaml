@@ -1,0 +1,32 @@
+source_id: feighelstein2023_rabbit_pain
+citation: "Feighelstein M, Ehrlich Y, Naftaly L, Alpin M, Nadir S, Shimshoni I, Pinho RH, Luna SPL, Zamansky A. Deep learning for video-based automated pain recognition in rabbits. Sci Rep 2023;13:14679."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10482887
+doi: 10.1038/s41598-023-41774-2
+license: CC BY
+population: "Video of 28 rabbits before (no pain) and after surgery (acute postoperative pain)."
+evidence_type: method_study
+uses: [rabbit_pain_video]
+caveats:
+  - "28 animals, postoperative laboratory/clinical setting; owner home video will differ."
+facts:
+  - id: rabbit.pain_ai.subjects
+    statement: "Rabbits in the video dataset"
+    value: 28
+    unit: count
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.pain_ai.best_accuracy
+    statement: "Pain recognition accuracy, best model (face and body posture; trained on highest-confidence frames, CLIP + Naive Bayes)"
+    value: 87
+    unit: percent
+    location: "Abstract; Results (Model 2)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.pain_ai.resnet50_accuracy
+    statement: "Accuracy of the same frame-selection model with a ResNet50 backbone"
+    value: 83
+    unit: percent
+    location: "Results (Model 2)"
+    extracted_by: agent
+    checked_by: null

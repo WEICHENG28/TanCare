@@ -4,14 +4,20 @@ version = "0.1.0"
 description = "Repository tooling for TanCare: CI checks, clinical content validation, research helpers."
 requires-python = "==3.13.*"
 license = "Apache-2.0"
-dependencies = []
+dependencies = [
+    "jsonschema>=4.26.0",
+    "pyyaml>=6.0.4",
+]
 
 [dependency-groups]
 dev = [
   "mypy",
+  "pypdf>=7.3.1",
   "pytest",
   "pytest-cov",
   "ruff",
+  "types-jsonschema>=4.26.0.20261006",
+  "types-pyyaml>=6.0.12.20261206",
 ]
 
 [tool.uv]
@@ -24,7 +30,10 @@ extend-exclude = ["app", "packages"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "S", "SIM", "RUF", "PTH", "C4", "PL"]
-ignore = ["PLR2004"]
+ignore = [
+  "PLR2004",
+  "RUF001",  # zh-TW text uses full-width punctuation on purpose
+]
 
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "PLR2004"]

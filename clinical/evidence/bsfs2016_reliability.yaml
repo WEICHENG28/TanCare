@@ -1,0 +1,35 @@
+source_id: bsfs2016_reliability
+citation: "Chumpitazi BP, Self MM, Czyzewski DI, Cejka S, Swank PR, Shulman RJ. Bristol Stool Form Scale reliability and agreement decreases when determining Rome III stool form designations. Neurogastroenterol Motil 2016;28(3):443-448."
+url: https://pubmed.ncbi.nlm.nih.gov/26690980/
+doi: 10.1111/nmo.12738
+license: "Paywalled; abstract only"
+access: paywalled
+population: "34 gastroenterology providers from three institutions rating 35 stool photographs (20 re-rated)."
+evidence_type: reliability_study
+uses: [reference_image_design]
+caveats:
+  - "Facts are from the abstract only. Human stool scale; supports the design rule that reference images near category boundaries need extra care."
+facts:
+  - id: design.bsfs.within_one_category
+    statement: "Ratings within one category of the modal rating (1132 of 1190)"
+    value: 95.1
+    unit: percent
+    location: "Abstract, Key results"
+    extracted_by: agent
+    checked_by: null
+  - id: design.bsfs.icc_by_type
+    statement: "Inter-rater intraclass correlation by individual stool type"
+    value: 0.88
+    unit: icc
+    ci95: [0.86, 0.90]
+    location: "Abstract, Key results"
+    extracted_by: agent
+    checked_by: null
+  - id: design.bsfs.icc_by_clinical_category
+    statement: "Inter-rater intraclass correlation when collapsed to normal/constipation/diarrhoea; disagreement concentrated at boundary types (2 vs 3, 5 vs 6)"
+    value: 0.75
+    unit: icc
+    ci95: [0.69, 0.81]
+    location: "Abstract, Key results"
+    extracted_by: agent
+    checked_by: null

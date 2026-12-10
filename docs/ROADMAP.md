@@ -7,7 +7,7 @@ agent 依順序執行。每完成一個里程碑：更新本表狀態、在回�
 | 里程碑 | 內容 | 完成條件 | 狀態 |
 | --- | --- | --- | --- |
 | M0.1 | 工作區、工具、repo、CI 骨架、授權、README | `flutter doctor` 通過；CI 在空專案上全綠；GitHub repo 建立（或 A1 待辦） | 完成（2026-12-10） |
-| M0.2 | 文獻下載與證據表 | `research_manifest.yaml` 中所有 open 項目已下載並建立 evidence 檔；抽查清單已產生 | 未開始 |
+| M0.2 | 文獻下載與證據表 | `research_manifest.yaml` 中所有 open 項目已下載並建立 evidence 檔；抽查清單已產生 | 完成（2026-12-10）；3 項需人工下載（HUMAN_TASKS C6） |
 | M0.3 | `triage_engine` 骨架、臨床 JSON schema、內容檢查腳本、release gate | 100% 覆蓋；draft 內容在 release 檢查中會失敗 | 未開始 |
 | M0.4 | 資料層（drift＋SQLCipher）、F0.1 寵物檔案、F0.8 設定與資料主權 | PRD AC 全通過 | 未開始 |
 | M0.5 | F0.2 打卡、F0.3 基準線與異常、W4 工作流 | 同上 | 未開始 |
@@ -19,6 +19,10 @@ agent 依順序執行。每完成一個里程碑：更新本表狀態、在回�
 M0.1 備註：
 - CI 已有 `dart`、`licenses`、`python`、`secrets` 四項，都設為 `main` 的必要檢查。`clinical`、`copy`、`release-gate` 在 M0.3 加入（它們依賴的檢查腳本屬於 M0.3）；加入後要同步更新分支保護的必要檢查清單。`ios-build` 在 M0.9 或 Phase 3 加入。
 - PyTorch 驗證（ARCHITECTURE 第 5 節第 7 步）延到 Phase 1 建立 `ml/` 時再做，避免提前引入還用不到的大型相依套件。
+
+M0.2 備註：
+- 19 篇開放文獻已用 `scripts/fetch_research.py` 下載到 `D:\TanCare_app\research\papers\`，每篇各有證據檔；另外 4 篇付費文獻建立了摘要層級的證據檔。證據檔共 23 份，含 156 個有數值的事實。CI 的 `python` 工作會用 `scripts/check_evidence.py` 檢查：schema、manifest ID、事實 ID 不重複、數值須落在信賴區間內。
+- manifest 中 `access: open` 的資料集（AP-10K、Roboflow）不屬於文獻，留到 Phase 1 使用前再下載並確認授權。
 
 **關卡 A**：種子飼主連續打卡 4 週的比例達到使用者設定的目標；紅旗規則經獸醫審核（B3）。
 

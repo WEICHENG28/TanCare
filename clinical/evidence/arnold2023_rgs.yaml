@@ -1,0 +1,32 @@
+source_id: arnold2023_rgs
+citation: "Arnold B, Ramakrishnan R, Wright A, Wilson K, VandeVord PJ. An automated rat grimace scale for the assessment of pain. Sci Rep 2023;13:18859."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10620195
+doi: 10.1038/s41598-023-46123-x
+license: CC BY
+population: "Laboratory rat images; validated in a blast traumatic brain injury study against trained human graders."
+evidence_type: method_study
+uses: [rodent_pain]
+caveats:
+  - "Laboratory rats, controlled imaging; not hamsters or guinea pigs."
+facts:
+  - id: rat.grimace_ai.action_unit_detection
+    statement: "Precision and recall of facial action unit detection"
+    value: 97
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rat.grimace_ai.classifier_weighted_accuracy
+    statement: "Weighted accuracy range of the action unit RGS classifiers"
+    value: [81, 93]
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rat.grimace_ai.icc_total_score
+    statement: "Intraclass correlation with trained human graders for total RGS score"
+    value: 0.82
+    unit: icc
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

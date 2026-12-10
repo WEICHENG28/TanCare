@@ -1,0 +1,30 @@
+source_id: hornby2025_chelonia
+citation: "Hornby JM, Hedley J, Brodbelt DC, Church DB, O'Neill DG. Demography, commonly recorded disorders and mortality in chelonia under UK primary veterinary care: a VetCompass study. PLoS One 2025;20(4):e0321038."
+url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11981187/
+doi: 10.1371/journal.pone.0321038
+license: CC BY
+population: "UK VetCompass, 2019; random sample of 2040 chelonia (1923 tortoises)."
+evidence_type: cohort
+uses: [phase3_tortoise]
+facts:
+  - id: tortoise.prev.beak_abnormality
+    statement: "Beak abnormality prevalence among chelonia"
+    value: 16.72
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: tortoise.prev.shell_abnormality
+    statement: "Shell abnormality prevalence among chelonia"
+    value: 9.80
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: tortoise.mortality.median_age_at_death_years
+    statement: "Median age at death (178 deaths with age recorded; IQR 2.50-15.14)"
+    value: 7.32
+    unit: years
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

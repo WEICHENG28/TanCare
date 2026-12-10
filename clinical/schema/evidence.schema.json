@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WEICHENG28/TanCare/clinical/schema/evidence.schema.json",
+  "title": "Evidence file",
+  "description": "Key numbers extracted from one source in docs/research_manifest.yaml (docs/ML_PIPELINE.md section 1). Only numbers and short self-written statements; never copied passages.",
+  "type": "object",
+  "required": ["source_id", "citation", "url", "population", "facts"],
+  "additionalProperties": false,
+  "properties": {
+    "source_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "citation": { "type": "string", "minLength": 10 },
+    "url": { "type": "string", "pattern": "^https://" },
+    "doi": { "type": ["string", "null"] },
+    "license": { "type": "string" },
+    "access": { "enum": ["open", "paywalled", "request", "web"] },
+    "population": { "type": "string", "minLength": 5 },
+    "evidence_type": {
+      "enum": [
+        "cohort", "case_series", "retrospective_case_series", "narrative_review", "systematic_review",
+        "meta_analysis", "randomized_trial", "clinician_survey", "owner_survey", "method_study",
+        "benchmark_study", "reliability_study", "conference_slides"
+      ]
+    },
+    "uses": { "type": "array", "items": { "type": "string" } },
+    "caveats": { "type": "array", "items": { "type": "string", "minLength": 5 } },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "value", "unit", "location", "extracted_by", "checked_by"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)+$" },
+          "statement": { "type": "string", "minLength": 5 },
+          "value": {
+            "oneOf": [
+              { "type": "number" },
+              { "type": "null" },
+              { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+            ]
+          },
+          "unit": { "type": "string" },
+          "ci95": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+          "location": { "type": "string", "minLength": 3 },
+          "extracted_by": { "enum": ["agent", "human"] },
+          "checked_by": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+source_id: vetcompass2025_rabbit_dental
+citation: "Jackson MA, O'Neill DG, Hedley J, Brodbelt DC, Burn CC. Dental disease in rabbits under UK primary veterinary care: Clinical management and associated welfare impacts. Vet Rec 2025;197(5):e5326."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12412282
+doi: 10.1002/vetr.5326
+license: CC BY
+population: "UK VetCompass primary-care practices, 2019; 2219 rabbits with confirmed dental disease."
+uses: [rabbit_incisor_malocclusion, red_flags, anomaly_rules]
+caveats:
+  - "Clinical signs were counted only if recorded within 7 days of the dental disease diagnosis; 50.6% of cases had no sign recorded, so sign frequencies are lower bounds."
+  - "Population is rabbits already diagnosed with dental disease; the figures describe how dental disease presents, not how often a sign implies dental disease."
+facts:
+  - id: rabbit.dental.cheek_teeth_only_pct
+    statement: "Share of dental disease cases affecting cheek teeth only"
+    value: 77.8
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.incisors_only_pct
+    statement: "Share of dental disease cases affecting incisors only"
+    value: 8.9
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.incisors_and_cheek_teeth_pct
+    statement: "Share of dental disease cases affecting both incisors and cheek teeth"
+    value: 11.5
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.sign.reduced_food_intake_pct
+    statement: "Reduced food intake recorded within 7 days of diagnosis, % of all dental cases (n=557; 50.8% of cases with any sign recorded)"
+    value: 25.1
+    unit: percent
+    location: "Results, clinical signs paragraph; Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.sign.reduced_faecal_output_pct
+    statement: "Reduced faecal output recorded within 7 days of diagnosis, % of all dental cases (22.0% of cases with any sign recorded)"
+    value: 10.9
+    unit: percent
+    location: "Results, clinical signs paragraph; Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.sign.ocular_discharge_pct
+    statement: "Ocular discharge recorded within 7 days of diagnosis, % of all dental cases"
+    value: 10.6
+    unit: percent
+    location: "Results, clinical signs paragraph; Discussion"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.sign.lethargy_pct
+    statement: "Lethargy recorded within 7 days of diagnosis, % of all dental cases"
+    value: 9.3
+    unit: percent
+    location: "Discussion"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.death_recorded_pct
+    statement: "Share of dental disease cases with a death recorded"
+    value: 24.7
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.death_primary_or_contributory_pct
+    statement: "Among dental cases that died, dental disease was the primary (16.8%) or a contributory (34.4%) cause"
+    value: 51.2
+    unit: percent
+    location: "Abstract; Discussion"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental.radiography_pct
+    statement: "Dental radiography performed, % of cases"
+    value: 2.2
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

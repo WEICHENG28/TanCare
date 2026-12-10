@@ -1,0 +1,34 @@
+source_id: kondo2008_hamster_tumors
+citation: "Kondo H, Onuma M, Shibuya H, Sato T. Spontaneous tumors in domestic hamsters. Vet Pathol 2008;45(5):674-680."
+url: https://agris.fao.org/search/en/records/65dfc75763b8185d9caed537
+doi: 10.1354/vp.45-5-674
+license: "Paywalled; abstract only"
+access: paywalled
+population: "90 tumours from 85 domestic hamsters (70 Djungarian, 15 Syrian) examined histologically in Japan."
+evidence_type: case_series
+uses: [life_stage, sex_effects]
+caveats:
+  - "Facts are from the abstract only; the full text was not read."
+  - "Biopsy/pathology series, so it shows which tumours occur, not how common tumours are in the pet population."
+facts:
+  - id: hamster.tumors.mean_age_months
+    statement: "Mean age of hamsters with tumours"
+    value: 19.8
+    unit: months
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.tumors.djungarian_neoplastic_count
+    statement: "Neoplastic lesions among Djungarian hamster tumours (64 of 75; 11 non-neoplastic); almost all integumental (mammary tumours, atypical fibromas, papillomas)"
+    value: 64
+    unit: count
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.tumors.sex_pattern
+    statement: "Most mammary tumours occurred in females; all atypical fibromas occurred in males"
+    value: null
+    unit: finding
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

@@ -1,0 +1,27 @@
+source_id: mazeas2022_gamification
+citation: "Mazéas A, Duclos M, Pereira B, Chalabaev A. Evaluating the effectiveness of gamification on physical activity: systematic review and meta-analysis of randomized controlled trials. J Med Internet Res 2022;24(1):e26779."
+url: https://jmir.org/2022/1/e26779
+doi: 10.2196/26779
+license: CC BY
+population: "Meta-analysis of 16 RCTs, 2407 participants (2010-2020)."
+evidence_type: meta_analysis
+uses: [avatar_checkin_design]
+caveats:
+  - "Human physical activity, not pet-care logging; supports the design idea only."
+facts:
+  - id: design.gamification.effect_size
+    statement: "Summary effect of gamified interventions on physical activity (Hedges g)"
+    value: 0.42
+    unit: hedges_g
+    ci95: [0.14, 0.69]
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
+  - id: design.gamification.long_term_effect_size
+    statement: "Effect at follow-up averaging 14 weeks after the intervention ended (Hedges g)"
+    value: 0.15
+    unit: hedges_g
+    ci95: [0.07, 0.23]
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null

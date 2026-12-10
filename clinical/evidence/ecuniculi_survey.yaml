@@ -1,0 +1,46 @@
+source_id: ecuniculi_survey
+citation: "Montiani-Ferreira F, Joachim A, Künzel F, et al. Encephalitozoon cuniculi infection in rabbits (Oryctolagus cuniculus): data from an international survey of exotic and small animal veterinarians. Animals (Basel) 2024;14(22):3295."
+url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11591500/
+doi: 10.3390/ani14223295
+license: CC BY
+population: "Online survey of clinicians, 15 Nov 2022 to 18 Feb 2023; 339 respondents (163 USA, 176 from 35 other countries); follow-up survey 138 respondents."
+evidence_type: clinician_survey
+uses: [rabbit_head_tilt_video, red_flags]
+caveats:
+  - "Figures are clinicians' perceptions and estimates, not measured prevalence."
+facts:
+  - id: rabbit.ecuniculi.survey_respondents
+    statement: "Number of clinicians responding to the first survey"
+    value: 339
+    unit: count
+    location: "Results, first paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.ecuniculi.suspected_share_median_us
+    statement: "Median share of rabbit patients that US respondents suspected of encephalitozoonosis (non-US respondents: 40%)"
+    value: 30
+    unit: percent
+    location: "Results, paragraph on caseload"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.ecuniculi.recurrence_neurological_pct
+    statement: "Neurological signs as the type of clinical sign during recurrence (168/187 respondents); renal 56.7%, ocular 57.2%"
+    value: 89.8
+    unit: percent
+    location: "Results, paragraph on recurrence (Figure 1E)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.ecuniculi.signs_rank_most_common
+    statement: "Neurological signs were ranked the most common presentation both in and outside the US, followed by ocular and gastrointestinal signs"
+    value: null
+    unit: ranking
+    location: "Results, paragraph on clinical signs"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.head_tilt.top_differentials
+    statement: "Top diagnoses respondents associated with head tilt: encephalitozoonosis, otitis media/interna, and a combined aetiology"
+    value: null
+    unit: ranking
+    location: "Discussion, paragraph on head tilt"
+    extracted_by: agent
+    checked_by: null
