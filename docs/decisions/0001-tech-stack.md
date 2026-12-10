@@ -44,6 +44,17 @@ ARCHITECTURE 中的其他套件（Riverpod、go_router、drift、SQLCipher、flu
 
 ruff 0.17.6、mypy 2.4.1、pytest 9.2.0、pytest-cov 7.1.0。`ml/` 的 PyTorch、timm 等在 Phase 1 加入。
 
+M0.2 新增：
+
+| 套件 | 版本 | 授權 | 用途 |
+| --- | --- | --- | --- |
+| pyyaml | 6.0.4 | MIT | 讀取 `research_manifest.yaml` 與證據檔 |
+| jsonschema | 4.26.0 | MIT | 用 JSON Schema 驗證證據檔；M0.3 的臨床內容檢查也會用 |
+| pypdf | 7.3.1（dev） | BSD-3-Clause | 抽查清單自動找出 PDF 頁碼 |
+| types-pyyaml、types-jsonschema | dev | Apache-2.0 | mypy 型別 |
+
+Python 相依套件目前不在 CI 的 `licenses` 檢查範圍內（該檢查只看 Dart 套件），新增時要人工確認授權。
+
 ### 初始化時的其他決定
 
 1. **Application ID／Bundle ID：`io.github.weicheng28.tancare`**。用 GitHub 帳號的反向網域，不需要另外購買網域，也不會和他人衝突。**上架後就不能改**；如果之後註冊了專案網域（例如 `tancare.app`）並想改用，必須在第一次上架（M0.9 內部測試或 Phase 3 正式上架）之前決定。

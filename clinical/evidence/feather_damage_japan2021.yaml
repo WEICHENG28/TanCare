@@ -1,0 +1,30 @@
+source_id: feather_damage_japan2021
+citation: "Ebisawa K, Nakayama S, Pai C, Kinoshita R, Koie H. Prevalence and risk factors for feather-damaging behavior in psittacine birds: analysis of a Japanese nationwide survey. PLoS One 2021;16(7):e0254610."
+url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8279392/
+doi: 10.1371/journal.pone.0254610
+license: CC BY
+population: "Online owner survey across Japan; 2331 valid responses."
+evidence_type: owner_survey
+uses: [phase3_parrot]
+facts:
+  - id: parrot.feather_damage.prevalence
+    statement: "Prevalence of feather-damaging behaviour among surveyed pet psittacines"
+    value: 11.7
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: parrot.feather_damage.cockatoo_prevalence
+    statement: "Prevalence in cockatoos (highest group; lovebirds 24.5%, African greys 23.7%)"
+    value: 30.6
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: parrot.feather_damage.separation_anxiety_or
+    statement: "Adjusted odds ratio for signs of separation anxiety"
+    value: 1.81
+    unit: odds_ratio
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

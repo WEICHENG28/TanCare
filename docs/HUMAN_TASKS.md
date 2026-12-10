@@ -23,7 +23,7 @@
 | B3 | 審核所有 draft 臨床內容（紅旗規則、閾值、生命階段表、參考圖） | 需要獸醫判斷 | 每條規則附文獻依據、測試情境、待決定的數值欄位清單 | 待辦 |
 | B4 | 撰寫或審核各模組的標註手冊 | 同上 | 手冊草稿與待標圖例 | Phase 1 |
 | B5 | 評測集正確答案的獨立標註（≥ 2 位獸醫） | 同上 | 題目草稿、標註介面 | Phase 1–2 |
-| B6 | 抽查 10% 的證據表數字 | 確保擷取正確 | 抽樣清單與原文頁碼 | Phase 0 |
+| B6 | 抽查 10% 的證據表數字 | 確保擷取正確 | 已備妥 `clinical/evidence/SPOT_CHECK.md`：從 156 個數字中抽出 16 個，附原文位置與 PDF 頁碼（PDF 在 `D:\TanCare_app\research\papers\`）。使用者或獸醫都可以核對；核對後在該事實的 `checked_by` 填上代號 | agent 已備妥 |
 
 ## C. 合作與資料
 
@@ -34,6 +34,8 @@
 | C3 | 寄信向 Feighelstein 等研究團隊申請兔子疼痛資料 | 以本人名義聯絡 | 信件草稿 | Phase 2 |
 | C4 | 聯絡蘇黎世大學兔子 X 光團隊洽談合作 | 同上 | 信件草稿 | Phase 3 |
 | C5 | 招募種子飼主（PTT 兔板、鼠板、FB 社團等） | 以本人身分發文 | 招募文、問卷、同意書 | Phase 0 末 |
+| C6 | 用瀏覽器手動下載 3 份開放資料：① `ucdavis_gp_skin`：打開 https://escholarship.org/uc/item/84k6226r 下載 PDF，存成 `D:\TanCare_app\research\papers\ucdavis_gp_skin.pdf`；② `vetcompass_rabbit_conformation`：打開 manifest 裡的 RVC 連結，存成 `D:\TanCare_app\research\papers\vetcompass_rabbit_conformation.pdf`；③ `tw_moa_rabbit_guide`：在農業部動物保護資訊網找到兔子飼養指南的具體頁面，另存成 `D:\TanCare_app\research\web\tw_moa_rabbit_guide.html`，並把網址告訴 agent | ①② 網站有防機器人驗證（HTTP 403），agent 不繞過；③ 網站對自動連線的 TLS 交握失敗，而且 manifest 只有首頁網址 | `scripts/fetch_research.py` 已標出這 3 項；檔案存好後，agent 會建立證據檔 | 待辦 |
+| C7 | 決定是否取得 4 篇付費文獻的全文：`oparil2019_rabbit_gi`（JAVMA）、`minarikova2015_guinea_pig`（Vet Rec）、`kondo2008_hamster_tumors`（Vet Pathol）、`bsfs2016_reliability`（Neurogastroenterol Motil） | 需要付費、機構帳號，或以本人名義寫信向作者索取 | 4 篇都已建立摘要層級的證據檔（標示 `access: paywalled`）。最需要全文的是 oparil2019，兔子腸胃停滯模組（M1.2）需要其中表格的數字 | 待決定（M1.2 前） |
 
 ## D. 法律
 

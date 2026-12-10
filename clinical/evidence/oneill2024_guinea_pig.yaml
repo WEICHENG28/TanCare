@@ -1,0 +1,197 @@
+source_id: oneill2024_guinea_pig
+citation: "O'Neill DG, Taffinder JL, Brodbelt DC, Baldrey V. Demography, commonly diagnosed disorders and mortality of guinea pigs under primary veterinary care in the UK in 2019 - a VetCompass study. PLoS One 2024;19(3):e0299464."
+url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10971687/
+doi: 10.1371/journal.pone.0299464
+license: CC BY
+population: "UK VetCompass, 1003 practices, 2019. Study population n=51,622; random sample n=3785 reviewed for disorders; 757 deaths among the sample, cause recorded for 591."
+uses: [prior_probabilities, life_stage, sex_effects]
+caveats:
+  - "Breed unrecorded for 97.05%; breed-level figures are not reliable."
+  - "Only 2.08% of guinea pigs recorded as neutered."
+  - "Male:female odds ratios are adjusted for neuter status and veterinary group (Table 2-5 notes)."
+facts:
+  - id: guinea_pig.demog.median_adult_bodyweight_kg
+    statement: "Median adult (>6 months) bodyweight (IQR 0.90-1.19)"
+    value: 1.05
+    unit: kg
+    location: "Results, demography paragraph; Abstract"
+    extracted_by: agent
+    checked_by: null
+
+  - id: guinea_pig.mortality.median_age_at_death_years
+    statement: "Median age at death, all guinea pigs that died (IQR 2.56-5.44; range 0.17-10.00)"
+    value: 4.03
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.median_age_at_death_female_years
+    statement: "Median age at death, females (IQR 3.00-5.81); older than males (P<0.001)"
+    value: 4.58
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.median_age_at_death_male_years
+    statement: "Median age at death, males (IQR 2.51-5.00)"
+    value: 3.74
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+
+  # Causes of death (denominator: 591 deaths with cause recorded)
+  - id: guinea_pig.mortality.cause.anorexia_pct
+    statement: "Anorexia as cause of death, % of deaths with cause recorded (n=82); median age at death 4.54 years"
+    value: 13.87
+    unit: percent
+    ci95: [11.19, 16.93]
+    location: "Table 4; Results"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.cause.collapsed_pct
+    statement: "Collapsed as cause of death, % of deaths with cause recorded (n=58)"
+    value: 9.81
+    unit: percent
+    ci95: [7.54, 12.50]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.cause.peri_anaesthetic_pct
+    statement: "Peri-anaesthetic death, % of deaths with cause recorded (n=20)"
+    value: 3.38
+    unit: percent
+    ci95: [2.08, 5.18]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.cause.dyspnoea_pct
+    statement: "Dyspnoea as cause of death, % of deaths with cause recorded (n=18)"
+    value: 3.05
+    unit: percent
+    ci95: [1.81, 4.77]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.cause.gi_stasis_pct
+    statement: "Gastrointestinal stasis as cause of death, % of deaths with cause recorded (n=8)"
+    value: 1.35
+    unit: percent
+    ci95: [0.59, 2.65]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.group.appetite_disorder_pct
+    statement: "Appetite disorder (grouped) as cause of death, % of deaths with cause recorded (n=84)"
+    value: 14.21
+    unit: percent
+    ci95: [11.5, 17.29]
+    location: "Table 5; Results"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.mortality.group.lower_respiratory_pct
+    statement: "Lower respiratory tract disorder (grouped) as cause of death, % of deaths with cause recorded (n=63)"
+    value: 10.66
+    unit: percent
+    ci95: [8.29, 13.43]
+    location: "Table 5"
+    extracted_by: agent
+    checked_by: null
+
+  # Disorder prevalence (denominator: 3785)
+  - id: guinea_pig.prev.overgrown_nails
+    statement: "Overgrown nail(s) prevalence"
+    value: 26.55
+    unit: percent
+    ci95: [25.15, 27.99]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.dermatophytosis
+    statement: "Dermatophytosis prevalence; median age 1.11 years"
+    value: 6.02
+    unit: percent
+    ci95: [5.29, 6.83]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.corneal_ulceration
+    statement: "Corneal ulceration prevalence; male:female OR 0.61 (0.44-0.85)"
+    value: 4.99
+    unit: percent
+    ci95: [4.32, 5.74]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.anorexia
+    statement: "Anorexia prevalence; male:female OR 1.62 (1.12-2.33); median age 4.05 years"
+    value: 4.04
+    unit: percent
+    ci95: [3.44, 4.72]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.conjunctivitis
+    statement: "Conjunctivitis prevalence"
+    value: 4.02
+    unit: percent
+    ci95: [3.41, 4.69]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.mite_infestation
+    statement: "Mite infestation prevalence"
+    value: 3.22
+    unit: percent
+    ci95: [2.68, 3.84]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.ovarian_disorder_female
+    statement: "Ovarian disorder prevalence among females only; median age 4.62 years"
+    value: 3.75
+    unit: percent
+    ci95: [2.90, 4.77]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.group.skin
+    statement: "Skin disorder (grouped) prevalence"
+    value: 15.64
+    unit: percent
+    ci95: [14.50, 16.84]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.group.ophthalmological
+    statement: "Ophthalmological disorder (grouped) prevalence"
+    value: 13.66
+    unit: percent
+    ci95: [12.58, 14.79]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.group.dental
+    statement: "Dental disorder (grouped) prevalence; male:female OR 1.97 (1.41-2.76)"
+    value: 4.97
+    unit: percent
+    ci95: [4.30, 5.71]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.group.urinary
+    statement: "Urinary system disorder (grouped) prevalence; male:female OR 0.67 (0.49-0.92)"
+    value: 5.05
+    unit: percent
+    ci95: [4.37, 5.79]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.prev.group.neoplasia
+    statement: "Neoplasia (grouped) prevalence; median age 4.60 years"
+    value: 3.91
+    unit: percent
+    ci95: [3.32, 4.58]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null

@@ -1,0 +1,273 @@
+source_id: oneill2020_rabbit
+citation: "O'Neill DG, Craven HC, Brodbelt DC, Church DB, Hedley J. Morbidity and mortality of domestic rabbits (Oryctolagus cuniculus) under primary veterinary care in England. Vet Rec 2020;186(14):451."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7279133
+doi: 10.1136/vr.105592
+license: CC BY-NC
+population: "England, 107 VetCompass primary-care clinics, 2013. Study population n=6349; random subset n=2506 reviewed for disorders; all n=370 deaths reviewed for mortality."
+uses: [prior_probabilities, red_flags, module_priority, life_stage, sex_effects]
+caveats:
+  - "Primary-care records, UK 2013; prevalence is one-year period prevalence among rabbits under veterinary care, not the whole pet population."
+  - "Neuter status missing for 80.3% and adult bodyweight for 94.6% of rabbits."
+  - "Internal inconsistency: Abstract and Results text give anorexia, recumbency/collapse and ileus as 4.9%, 4.9%, 4.3% of deaths with CIs (4.0-10.4, 4.0-10.4, 3.5-9.5) that match the 'deaths with cause recorded' denominator (6.7%, 6.7%, 6.0% in Table 2). The facts below use Table 2 with explicit denominators; CIs are recorded only where the paper reports them against the matching value."
+facts:
+  # Demography
+  - id: rabbit.demog.median_age_years
+    statement: "Median age of rabbits under primary veterinary care (IQR 1.6-5.1)"
+    value: 3.2
+    unit: years
+    location: "Results, demography paragraph; Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.demog.median_adult_bodyweight_kg
+    statement: "Median adult (>6 months) bodyweight (IQR 1.7-2.6; n with weight = 5.4% of population)"
+    value: 2.1
+    unit: kg
+    location: "Results, demography paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.demog.bodyweight_netherland_dwarf_kg
+    statement: "Median adult bodyweight, Netherland dwarf"
+    value: 1.4
+    unit: kg
+    location: "Table 1"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.demog.bodyweight_lop_kg
+    statement: "Median adult bodyweight, lop"
+    value: 2.4
+    unit: kg
+    location: "Table 1"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.demog.bodyweight_miniature_lop_kg
+    statement: "Median adult bodyweight, miniature lop"
+    value: 1.8
+    unit: kg
+    location: "Table 1"
+    extracted_by: agent
+    checked_by: null
+
+  # Longevity
+  - id: rabbit.mortality.median_age_at_death_years
+    statement: "Median age at death, all rabbits that died (n=370; IQR 2.1-7.0; range 0.1-14.4)"
+    value: 4.3
+    unit: years
+    location: "Results, mortality paragraph; Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.median_age_at_death_male_years
+    statement: "Median age at death, males (IQR 3.0-8.1)"
+    value: 5.2
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.median_age_at_death_female_years
+    statement: "Median age at death, females (IQR 2.0-5.9); difference vs males P<0.001"
+    value: 3.7
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+
+  # Causes of death (denominator: 267 deaths with a recorded cause)
+  - id: rabbit.mortality.cause.myiasis_pct
+    statement: "Myiasis (flystrike) as cause of death, % of deaths with cause recorded (n=29)"
+    value: 10.9
+    unit: percent
+    ci95: [7.4, 15.2]
+    location: "Table 2; Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.anorexia_pct
+    statement: "Anorexia as cause of death, % of deaths with cause recorded (n=18; 4.9% of all deaths)"
+    value: 6.7
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.collapse_pct
+    statement: "Recumbency/collapse as cause of death, % of deaths with cause recorded (n=18; 4.9% of all deaths)"
+    value: 6.7
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.ileus_pct
+    statement: "Ileus as cause of death, % of deaths with cause recorded (n=16; 4.3% of all deaths)"
+    value: 6.0
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.head_tilt_pct
+    statement: "Head tilt as cause of death, % of deaths with cause recorded (n=14)"
+    value: 5.2
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.myxomatosis_pct
+    statement: "Myxomatosis as cause of death, % of deaths with cause recorded (n=14)"
+    value: 5.2
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.e_cuniculi_pct
+    statement: "Encephalitozoon cuniculi infection as cause of death, % of deaths with cause recorded (n=10)"
+    value: 3.7
+    unit: percent
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.anorexia_median_age_years
+    statement: "Median age at death among rabbits that died of anorexia"
+    value: 6.4
+    unit: years
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.mortality.cause.ileus_median_age_years
+    statement: "Median age at death among rabbits that died of ileus"
+    value: 3.7
+    unit: years
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+
+  # Disorder prevalence (denominator: 2506 rabbits, one-year period prevalence)
+  - id: rabbit.prev.overgrown_claws
+    statement: "Overgrown claws/nails prevalence"
+    value: 16.0
+    unit: percent
+    ci95: [14.5, 17.5]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.overgrown_molars
+    statement: "Overgrown molar teeth prevalence"
+    value: 7.6
+    unit: percent
+    ci95: [6.6, 8.7]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.overgrown_molars_male
+    statement: "Overgrown molar teeth prevalence in males (females 5.5%; P<0.001)"
+    value: 9.5
+    unit: percent
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.perineal_soiling
+    statement: "Perineal soiling prevalence"
+    value: 4.5
+    unit: percent
+    ci95: [3.7, 5.4]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.overgrown_incisors
+    statement: "Overgrown incisor teeth prevalence"
+    value: 4.3
+    unit: percent
+    ci95: [3.5, 5.2]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.overgrown_incisors_male
+    statement: "Overgrown incisor teeth prevalence in males (females 3.2%; P=0.009)"
+    value: 5.3
+    unit: percent
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.ileus
+    statement: "Ileus prevalence"
+    value: 4.2
+    unit: percent
+    ci95: [3.4, 5.0]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.anorexia
+    statement: "Anorexia prevalence"
+    value: 2.9
+    unit: percent
+    ci95: [2.3, 3.6]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.myiasis
+    statement: "Myiasis (flystrike) prevalence; median age of affected rabbits 5.4 years"
+    value: 2.0
+    unit: percent
+    ci95: [1.5, 2.7]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.underweight_weight_loss
+    statement: "Underweight/weight loss prevalence"
+    value: 1.8
+    unit: percent
+    ci95: [1.3, 2.4]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.diarrhoea
+    statement: "Diarrhoea prevalence"
+    value: 1.8
+    unit: percent
+    ci95: [1.3, 2.4]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.head_tilt
+    statement: "Head tilt prevalence"
+    value: 1.6
+    unit: percent
+    ci95: [1.1, 2.1]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.upper_respiratory
+    statement: "Upper respiratory tract disorder prevalence"
+    value: 1.7
+    unit: percent
+    ci95: [1.2, 2.3]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.group.oral
+    statement: "Oral disorders (grouped) prevalence; males 13.4% vs females 8.1% (P<0.001)"
+    value: 10.9
+    unit: percent
+    ci95: [9.7, 12.1]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.group.gastrointestinal
+    statement: "Gastrointestinal/abdominal disorders (grouped) prevalence"
+    value: 9.5
+    unit: percent
+    ci95: [8.4, 10.7]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.group.neurological
+    statement: "Neurological disorders (grouped) prevalence"
+    value: 3.0
+    unit: percent
+    ci95: [2.3, 3.7]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.prev.group.renal_urinary
+    statement: "Renal/urinary disorders (grouped) prevalence"
+    value: 1.8
+    unit: percent
+    ci95: [1.3, 2.4]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null

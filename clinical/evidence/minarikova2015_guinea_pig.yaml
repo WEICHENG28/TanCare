@@ -1,0 +1,41 @@
+source_id: minarikova2015_guinea_pig
+citation: "Minarikova A, Hauptman K, Jeklova E, Knotek Z, Jekl V. Diseases in pet guinea pigs: a retrospective study in 1000 animals. Vet Rec 2015;177(8):200."
+url: https://pubmed.ncbi.nlm.nih.gov/26198213
+doi: 10.1136/vr.103053
+license: "Paywalled; abstract only"
+access: paywalled
+population: "1000 pet guinea pigs presented to one exotic-animal clinic (Czech Republic), January 2008 to August 2013; age groups <2, 2-5, >5 years."
+evidence_type: retrospective_case_series
+uses: [prior_probabilities, sex_effects, life_stage]
+caveats:
+  - "Facts are from the abstract only; the full text was not read."
+  - "Specialist clinic caseload; prevalence is higher than in UK first-opinion data (oneill2024_guinea_pig)."
+facts:
+  - id: guinea_pig.clinic.dental_disease_pct
+    statement: "Dental disease, most common diagnosis; higher in the 2-5 year group and in males (both P<0.001)"
+    value: 36.3
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.clinic.skin_disease_pct
+    statement: "Skin problems, second most common; higher in males and in animals under 2 years (both P<0.001)"
+    value: 33.3
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.clinic.healthy_count
+    statement: "Guinea pigs out of 1000 that were healthy"
+    value: 81
+    unit: count
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: guinea_pig.clinic.ovarian_cysts_older_females
+    statement: "Ovarian cystic disease, third most common, more prevalent in females older than two years (P<0.001)"
+    value: 2
+    unit: years
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

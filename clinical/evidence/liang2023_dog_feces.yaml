@@ -1,0 +1,32 @@
+source_id: liang2023_dog_feces
+citation: "Liang J, Cai W, Xu Z, Zhou G, Li J, Xiang Z. A fine-grained image classification approach for dog feces using MC-SCMNet under complex backgrounds. Animals (Basel) 2023;13(10):1660."
+url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10215312/
+doi: 10.3390/ani13101660
+license: CC BY
+population: "1623 dog faeces images (DFML dataset) in natural, cluttered backgrounds."
+evidence_type: method_study
+uses: [rabbit_feces_form]
+caveats:
+  - "Dog faeces, four moisture-based classes; rabbit faecal pellets differ in form, so this is a method reference only."
+facts:
+  - id: method.dog_feces.dataset_images
+    statement: "Images in the dog faeces dataset"
+    value: 1623
+    unit: count
+    location: "Introduction, contributions list"
+    extracted_by: agent
+    checked_by: null
+  - id: method.dog_feces.classes
+    statement: "Classes by moisture content: diarrhoea, lack of water, normal, soft stool"
+    value: 4
+    unit: count
+    location: "Materials, dataset section"
+    extracted_by: agent
+    checked_by: null
+  - id: method.dog_feces.accuracy
+    statement: "Classification accuracy of MC-SCMNet"
+    value: 88.27
+    unit: percent
+    location: "Simple Summary"
+    extracted_by: agent
+    checked_by: null

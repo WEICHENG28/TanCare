@@ -1,0 +1,46 @@
+source_id: bean2026_llm_public
+citation: "Bean AM, Payne RE, Parsons G, et al. Reliability of LLMs as medical assistants for the general public: a randomized preregistered study. Nat Med 2026;32(2):609-615."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12920132/
+doi: 10.1038/s41591-025-04074-y
+license: CC BY
+population: "1298 UK adults (Prolific, stratified to UK demographics), 10 physician-written medical scenarios, randomised to GPT-4o, Llama 3, Command R+ or a control source of their choice; 600 responses per arm."
+evidence_type: randomized_trial
+uses: [design_rationale]
+caveats:
+  - "Human medicine, not veterinary; cited as design rationale for keeping triage out of LLMs (SAFETY section 1)."
+facts:
+  - id: llm.public.llm_alone_condition_accuracy
+    statement: "LLMs tested alone correctly identified relevant conditions, on average"
+    value: 94.9
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: llm.public.llm_alone_disposition_accuracy
+    statement: "LLMs tested alone chose the correct disposition, on average"
+    value: 56.3
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: llm.public.users_condition_accuracy_upper
+    statement: "Participants using the LLMs identified relevant conditions in fewer than this share of cases, no better than control"
+    value: 34.5
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: llm.public.users_disposition_accuracy_upper
+    statement: "Participants using the LLMs chose the correct disposition in fewer than this share of cases, no better than control"
+    value: 44.2
+    unit: percent
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: llm.public.users_underestimate_acuity
+    statement: "Participants using LLMs tended to underestimate the acuity of their conditions, as did the control group; failures included users giving incomplete information and LLMs not conveying correct answers"
+    value: null
+    unit: finding
+    location: "Results, paragraph on acuity; Discussion"
+    extracted_by: agent
+    checked_by: null

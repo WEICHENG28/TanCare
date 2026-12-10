@@ -1,0 +1,250 @@
+source_id: oneill2022_hamster
+citation: "O'Neill DG, Kim K, Brodbelt DC, Church DB, Pegram C, Baldrey V. Demography, disorders and mortality of pet hamsters under primary veterinary care in the United Kingdom in 2016. J Small Anim Pract 2022;63(10):747-755."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9796486/
+doi: 10.1111/jsap.13527
+license: CC BY
+population: "UK VetCompass primary-care practices, 2016. Study population n=16,605; random subset n=3998 (Syrian n=2954) reviewed for disorders; 1356 deaths among the 3998, cause recorded for 1078."
+uses: [prior_probabilities, life_stage, module_priority, sex_effects]
+caveats:
+  - "'Wet tail' in this study is a primary-care umbrella term covering several forms of perineal soiling (diarrhoea, urinary or reproductive discharge); it is not limited to proliferative ileitis (Table 2 footnote)."
+  - "Age at death available for 1055 of 1356 deaths (77.81%)."
+  - "1.75 years is the median age at death for all hamsters; the Syrian-only figure is 1.76 years and the dwarf species are not reported separately. Use the species-specific fact when a life-stage entry is per species."
+facts:
+  # Demography
+  - id: hamster.demog.syrian_share
+    statement: "Syrian (golden) hamsters as share of hamsters under veterinary care"
+    value: 73.45
+    unit: percent
+    location: "Table 1"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.demog.syrian_median_adult_bodyweight_g
+    statement: "Median adult bodyweight, Syrian hamster (IQR 100-160)"
+    value: 133
+    unit: g
+    location: "Table 1"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.demog.djungarian_median_adult_bodyweight_g
+    statement: "Median adult bodyweight, Djungarian (winter white) dwarf hamster (IQR 34.5-58)"
+    value: 45
+    unit: g
+    location: "Table 1"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.demog.roborovski_median_adult_bodyweight_g
+    statement: "Median adult bodyweight, Roborovski hamster (IQR 20-30)"
+    value: 25
+    unit: g
+    location: "Table 1"
+    extracted_by: agent
+    checked_by: null
+
+  # Longevity
+  - id: hamster.mortality.median_age_at_death_years
+    statement: "Median age at death, all hamsters (IQR 0.83-2.20; range 0.01-3.65)"
+    value: 1.75
+    unit: years
+    location: "Results, mortality paragraph; Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.median_age_at_death_syrian_years
+    statement: "Median age at death, Syrian hamsters (IQR 0.91-2.20); not different from non-Syrian (1.68 years, P=0.280)"
+    value: 1.76
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.median_age_at_death_male_years
+    statement: "Median age at death, males (IQR 1.00-2.39); higher than females (P<0.001)"
+    value: 2.00
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.median_age_at_death_female_years
+    statement: "Median age at death, females (IQR 0.93-2.04)"
+    value: 1.67
+    unit: years
+    location: "Results, mortality paragraph"
+    extracted_by: agent
+    checked_by: null
+
+  # Causes of death (denominator: 1078 deaths with cause recorded)
+  - id: hamster.mortality.cause.wet_tail_pct
+    statement: "Wet tail as cause of death, % of deaths with cause recorded (n=85)"
+    value: 7.88
+    unit: percent
+    ci95: [6.35, 9.66]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.cause.wet_tail_median_age_years
+    statement: "Median age at death among hamsters that died of wet tail (youngest of the common causes)"
+    value: 0.34
+    unit: years
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.cause.abdominal_mass_pct
+    statement: "Abdominal mass as cause of death, % of deaths with cause recorded (n=69)"
+    value: 6.40
+    unit: percent
+    ci95: [5.01, 8.03]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.cause.neoplasia_pct
+    statement: "Neoplasia as cause of death, % of deaths with cause recorded (n=58)"
+    value: 5.38
+    unit: percent
+    ci95: [4.11, 6.90]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.cause.dyspnoea_pct
+    statement: "Dyspnoea as cause of death, % of deaths with cause recorded (n=43)"
+    value: 3.99
+    unit: percent
+    ci95: [2.90, 5.34]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.cause.collapsed_pct
+    statement: "Collapsed as cause of death, % of deaths with cause recorded (n=35)"
+    value: 3.25
+    unit: percent
+    ci95: [2.27, 4.49]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.cause.pyometra_pct
+    statement: "Pyometra as cause of death, % of deaths with cause recorded (n=28)"
+    value: 2.60
+    unit: percent
+    ci95: [1.73, 3.73]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.cause.anorexia_pct
+    statement: "Anorexia as cause of death, % of deaths with cause recorded (n=26)"
+    value: 2.41
+    unit: percent
+    ci95: [1.58, 3.51]
+    location: "Table 4"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.group.neoplasia_pct
+    statement: "Neoplasia (grouped) as cause of death, % of deaths with cause recorded; median age at death 1.76 years"
+    value: 14.01
+    unit: percent
+    ci95: [11.99, 16.22]
+    location: "Table 5"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.group.enteropathy_pct
+    statement: "Enteropathy (grouped) as cause of death, % of deaths with cause recorded; median age at death 0.50 years"
+    value: 11.78
+    unit: percent
+    ci95: [9.92, 13.86]
+    location: "Table 5"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.mortality.group.lower_respiratory_pct
+    statement: "Lower respiratory tract disorder (grouped) as cause of death, % of deaths with cause recorded"
+    value: 6.31
+    unit: percent
+    ci95: [4.93, 7.93]
+    location: "Table 5"
+    extracted_by: agent
+    checked_by: null
+
+  # Disorder prevalence (denominator: 3998 hamsters; Syrian 2954)
+  - id: hamster.prev.wet_tail
+    statement: "Wet tail prevalence, all hamsters"
+    value: 7.33
+    unit: percent
+    ci95: [6.54, 8.18]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.wet_tail_syrian
+    statement: "Wet tail prevalence, Syrian hamsters"
+    value: 9.08
+    unit: percent
+    ci95: [8.06, 10.17]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.bite_injuries_from_hamsters
+    statement: "Bite injuries from other hamsters, all hamsters (Syrian 3.01%)"
+    value: 5.88
+    unit: percent
+    ci95: [5.17, 6.65]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.overgrown_incisors
+    statement: "Overgrown incisor(s) prevalence, all hamsters"
+    value: 3.98
+    unit: percent
+    ci95: [3.40, 4.63]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.abdominal_mass
+    statement: "Abdominal mass prevalence, all hamsters"
+    value: 3.08
+    unit: percent
+    ci95: [2.56, 3.66]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.diarrhoea
+    statement: "Diarrhoea prevalence, all hamsters"
+    value: 2.80
+    unit: percent
+    ci95: [2.31, 3.36]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.anorexia
+    statement: "Anorexia prevalence, all hamsters"
+    value: 1.85
+    unit: percent
+    ci95: [1.46, 2.32]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.dyspnoea
+    statement: "Dyspnoea prevalence, all hamsters"
+    value: 1.63
+    unit: percent
+    ci95: [1.26, 2.07]
+    location: "Table 2"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.group.enteropathy_syrian_or
+    statement: "Odds ratio of enteropathy (grouped) in Syrian vs non-Syrian hamsters"
+    value: 3.54
+    unit: odds_ratio
+    ci95: [2.58, 4.86]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.group.traumatic_injury
+    statement: "Traumatic injury (grouped) prevalence, all hamsters"
+    value: 15.41
+    unit: percent
+    ci95: [14.30, 16.56]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null
+  - id: hamster.prev.group.neoplasia
+    statement: "Neoplasia (grouped) prevalence, all hamsters"
+    value: 6.93
+    unit: percent
+    ci95: [6.16, 7.76]
+    location: "Table 3"
+    extracted_by: agent
+    checked_by: null

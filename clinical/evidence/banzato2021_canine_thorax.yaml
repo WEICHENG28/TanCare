@@ -1,0 +1,25 @@
+source_id: banzato2021_canine_thorax
+citation: "Banzato T, Wodzinski M, Burti S, Osti VL, Rossoni V, Atzori M, Zotti A. Automatic classification of canine thoracic radiographs using deep learning. Sci Rep 2021;11:3964."
+url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7889925/
+doi: 10.1038/s41598-021-83515-3
+license: CC BY
+population: "Canine thoracic radiographs 2010-2020 from one institution, two acquisition systems (one used only to test generalisation)."
+evidence_type: method_study
+uses: [method_reference]
+caveats:
+  - "Method reference only (multi-label CNN, external-system generalisation test); dogs, not exotic pets."
+facts:
+  - id: method.canine_thorax.resnet50_auc_threshold
+    statement: "ResNet-50 CNN reached AUC above 0.8 for all radiographic findings except bronchial and interstitial patterns, on both data sets"
+    value: 0.8
+    unit: auc
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null
+  - id: method.canine_thorax.generalisation_differs_by_architecture
+    statement: "Generalisation to the second acquisition system differed significantly between ResNet-50 and DenseNet-121 (ResNet-50 better for alveolar, interstitial, megaoesophagus, pneumothorax)"
+    value: null
+    unit: finding
+    location: "Abstract"
+    extracted_by: agent
+    checked_by: null

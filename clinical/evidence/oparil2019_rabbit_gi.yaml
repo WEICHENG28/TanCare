@@ -1,0 +1,49 @@
+source_id: oparil2019_rabbit_gi
+citation: "Oparil KM, Gladden JN, Babyak JM, Lambert C, Graham JE. Clinical characteristics and short-term outcomes for rabbits with signs of gastrointestinal tract dysfunction: 117 cases (2014-2016). J Am Vet Med Assoc 2019;255(7):837-845."
+url: https://pubmed.ncbi.nlm.nih.gov/31517584/
+doi: 10.2460/javma.255.7.837
+license: "Paywalled; abstract only"
+access: paywalled
+population: "117 client-owned rabbits examined at one US veterinary teaching hospital, June 2014 to June 2016, for altered or absent food intake and decreased or absent faecal output."
+evidence_type: retrospective_case_series
+uses: [rabbit_gi_stasis_alert, red_flags, anomaly_rules]
+caveats:
+  - "Facts are from the PubMed/Europe PMC abstract only; the full text was not read. Table and figure details need the full text (HUMAN_TASKS)."
+  - "Referral teaching-hospital population; outcomes may differ in first-opinion practice."
+  - "The comparison symbol before 36.6 °C was garbled in the API response; it is read as '<=' and must be confirmed against the abstract."
+facts:
+  - id: rabbit.gi.share_of_hospital_rabbits
+    statement: "Share of rabbits examined at the hospital during the study period that met the GI-dysfunction inclusion criteria (117/484)"
+    value: 24
+    unit: percent
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.gi.stasis_confirmed_count
+    statement: "Rabbits diagnosed with gastrointestinal stasis without overt obstruction (radiography, ultrasonography or necropsy)"
+    value: 43
+    unit: count
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.gi.died_or_euthanised_count
+    statement: "Rabbits that died (15) or were euthanised (18); 84 survived to discharge"
+    value: 33
+    unit: count
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.gi.hypothermia_threshold_c
+    statement: "Rectal temperature at or below which rabbits were classed as hypothermic at first examination"
+    value: 36.6
+    unit: celsius
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.gi.hypothermia_death_risk
+    statement: "Hypothermic rabbits were about 5 times as likely to die or be euthanised as euthermic rabbits, after controlling for confounders"
+    value: 5
+    unit: ratio
+    location: "Abstract, Results"
+    extracted_by: agent
+    checked_by: null
