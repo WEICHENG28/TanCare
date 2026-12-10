@@ -9,6 +9,8 @@ import 'package:tancare/data/pet_fields.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/features/alerts/alert_widgets.dart';
 import 'package:tancare/features/checkin/checkin_labels.dart';
+import 'package:tancare/features/triage/follow_up_card.dart';
+import 'package:tancare/features/triage/triage_result_page.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 import 'package:triage_engine/triage_engine.dart';
 
@@ -24,6 +26,12 @@ class PetCheckInHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final alerts = ref.watch(openAlertsProvider(pet.id)).value ?? const [];
+    final now = ref.watch(idClockProvider).now();
+    final followUps = [
+      for (final s
+          in ref.watch(openFollowUpsProvider).value ?? <TriageSessionRow>[])
+        if (s.petId == pet.id && !pet.archived) s,
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -36,6 +44,29 @@ class PetCheckInHeader extends ConsumerWidget {
             icon: const Icon(Icons.edit_note),
             label: Text(l10n.checkInAction),
           ),
+        if (!pet.archived) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: () => context.go('/pets/${pet.id}/redflags'),
+            icon: const Icon(Icons.flag_outlined),
+            label: Text(l10n.redFlagAction),
+          ),
+        ],
+        for (final s in followUps)
+          if (s.followUpAt case final at?)
+            if (!at.isAfter(now))
+              FollowUpCard(session: s, pet: pet)
+            else
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.event_repeat),
+                title: Text(
+                  l10n.followUpScheduledFor(formatLocalTime(context, at)),
+                ),
+              ),
         if (alerts.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(

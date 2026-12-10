@@ -139,6 +139,8 @@ final class RuleSet {
     required this.species,
     required this.kind,
     required this.rules,
+    required this.mode,
+    this.followUpHours,
   });
 
   /// Parses decoded JSON (see `clinical/schema/rule.schema.json`).
@@ -170,6 +172,8 @@ final class RuleSet {
       species: _string(root['species'], 'species'),
       kind: kind,
       rules: List.unmodifiable(rules),
+      mode: mode,
+      followUpHours: _followUpHours(root['follow_up'], mode),
     );
   }
 
@@ -184,6 +188,31 @@ final class RuleSet {
 
   /// Rules this build may use, in file order.
   final List<ClinicalRule> rules;
+
+  /// The build mode the file was loaded for.
+  final ContentMode mode;
+
+  /// Red-flag files: hours until the owner checks again when nothing is
+  /// ticked (W3). `null` while not set by the review panel, or in a
+  /// release build while the entry is not `vet_approved`.
+  final num? followUpHours;
+}
+
+num? _followUpHours(Object? raw, ContentMode mode) {
+  if (raw == null) return null;
+  final entry = _map(raw, 'follow_up');
+  final status = _enumByCode(
+    ReviewStatus.values,
+    entry['review_status'],
+    (s) => s.code,
+  );
+  if (!_usable(status, mode)) return null;
+  final hours = entry['hours'];
+  if (hours == null) return null;
+  if (hours is! num || hours <= 0) {
+    throw const ContentFormatException('follow_up hours must be above 0');
+  }
+  return hours;
 }
 
 bool _usable(ReviewStatus status, ContentMode mode) => switch (status) {

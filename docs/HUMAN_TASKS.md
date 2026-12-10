@@ -20,7 +20,7 @@
 | --- | --- | --- | --- | --- |
 | B1 | 找到第一位特寵獸醫顧問 | 人際關係與專業 | 邀請信草稿（中英）、專案一頁簡介、合作內容與回饋說明（共同作者、曝光） | 待辦 |
 | B2 | 成立獸醫審核小組（目標 ≥ 2 位） | 同上 | 審核流程說明、審核表單、GitHub 帳號加入 CODEOWNERS 的步驟 | 待辦 |
-| B3 | 審核所有 draft 臨床內容（紅旗規則、閾值、生命階段表、參考圖） | 需要獸醫判斷 | 每條規則都已附文獻依據；紅旗規則的測試情境在 `clinical/vignettes/`；`uv run python scripts/check_clinical.py` 會列出還沒定案的數值。另外要決定：紅旗快篩全部不成立時，多久後提醒飼主再檢查一次（M0.6 用）；並確認 ADR 0005 對異常規則條件的解讀（「N 小時內記錄到的值全為 0」「最新幾筆都低於基準的某比例」「比之前 N 天內最高體重少某比例」）是否符合臨床用意 | 待辦 |
+| B3 | 審核所有 draft 臨床內容（紅旗規則、閾值、生命階段表、參考圖） | 需要獸醫判斷 | 每條規則都已附文獻依據；紅旗規則的測試情境在 `clinical/vignettes/`；`uv run python scripts/check_clinical.py` 會列出還沒定案的數值。另外要決定：紅旗快篩全部不成立時，多久後提醒飼主再檢查一次（填在 `clinical/rules/rabbit.red_flags.json` 與 `hamster.red_flags.json` 的 `follow_up.hours`；App 目前暫定 24 小時，只用於 debug build）；並確認 ADR 0005 對異常規則條件的解讀（「N 小時內記錄到的值全為 0」「最新幾筆都低於基準的某比例」「比之前 N 天內最高體重少某比例」）是否符合臨床用意 | 待辦 |
 | B4 | 撰寫或審核各模組的標註手冊 | 同上 | 手冊草稿與待標圖例 | Phase 1 |
 | B5 | 評測集正確答案的獨立標註（≥ 2 位獸醫） | 同上 | 題目草稿、標註介面 | Phase 1–2 |
 | B6 | 抽查 10% 的證據表數字 | 確保擷取正確 | 已備妥 `clinical/evidence/SPOT_CHECK.md`：從 156 個數字中抽出 16 個，附原文位置與 PDF 頁碼（PDF 在 `D:\TanCare_app\research\papers\`）。使用者或獸醫都可以核對；核對後在該事實的 `checked_by` 填上代號 | 進行中（1/16 + 補充清單 0/3） |
@@ -35,7 +35,6 @@
 | C4 | 聯絡蘇黎世大學兔子 X 光團隊洽談合作 | 同上 | 信件草稿 | Phase 3 |
 | C5 | 招募種子飼主（PTT 兔板、鼠板、FB 社團等） | 以本人身分發文 | 招募文、問卷、同意書 | Phase 0 末 |
 | C6 | 用瀏覽器手動取得 3 份開放資料 | 網站有防機器人驗證，或需要台灣網路 | ①② 已由 agent 用 Claude in Chrome 完成並建立證據檔；③ 農業部兔子飼養指南已從官網下架（使用者 2026-12-10 確認），從 manifest 移除 | 完成 |
-esearch\web\`，並把網址告訴 agent | ①② 已由 agent 用 Claude in Chrome 完成（見備註）；③ 網站從這台電腦連不上（Chrome 與 curl 都逾時，可能限制海外或代理連線） | ① `ucdavis_gp_skin`：eScholarship 註明「不提供下載」，改列 `access: paywalled`，已建立摘要層級證據檔；② `vetcompass_rabbit_conformation`：RVC 圖卡已存到 research\papers，並依 Wiley 開放全文（CC BY）的表格建立證據檔 | ①② 完成；③ 待辦 |
 | C7 | 決定是否取得 4 篇付費文獻的全文：`oparil2019_rabbit_gi`（JAVMA）、`minarikova2015_guinea_pig`（Vet Rec）、`kondo2008_hamster_tumors`（Vet Pathol）、`bsfs2016_reliability`（Neurogastroenterol Motil） | 需要付費、機構帳號，或以本人名義寫信向作者索取 | 4 篇都已建立摘要層級的證據檔（標示 `access: paywalled`）。最需要全文的是 oparil2019，兔子腸胃停滯模組（M1.2）需要其中表格的數字 | 待決定（M1.2 前） |
 
 ## D. 法律

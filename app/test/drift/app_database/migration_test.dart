@@ -7,6 +7,7 @@ import 'package:tancare/data/database.dart';
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -132,6 +133,56 @@ void main() {
           expectedNewAppSettingsData,
         );
         expect(await newDb.select(newDb.checkIns).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v2 to v3 keeps check-ins', () async {
+    const at = '2026-12-10T08:00:00.000Z';
+    const pet = v2.PetsData(
+      id: 'pet-1',
+      name: '麻糬',
+      species: 'rabbit',
+      birthDateEstimated: 0,
+      sex: 'unknown',
+      neutered: 'unknown',
+      coatColors: '[]',
+      chronicConditions: '[]',
+      archived: 0,
+      createdAt: at,
+      updatedAt: at,
+    );
+    const checkIn = v2.CheckInsData(
+      id: 'c-1',
+      petId: 'pet-1',
+      observedAt: at,
+      isBackfilled: 0,
+      createdAt: at,
+      updatedAt: at,
+    );
+    await verifier.testWithDataIntegrity(
+      oldVersion: 2,
+      newVersion: 3,
+      createOld: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch
+          ..insert(oldDb.pets, pet)
+          ..insert(oldDb.checkIns, checkIn);
+      },
+      validateItems: (newDb) async {
+        expect(await newDb.select(newDb.checkIns).get(), [
+          const v3.CheckInsData(
+            id: 'c-1',
+            petId: 'pet-1',
+            observedAt: at,
+            isBackfilled: 0,
+            createdAt: at,
+            updatedAt: at,
+          ),
+        ]);
+        expect(await newDb.select(newDb.triageSessions).get(), isEmpty);
       },
     );
   });

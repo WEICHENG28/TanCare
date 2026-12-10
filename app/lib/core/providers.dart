@@ -11,6 +11,8 @@ import 'package:tancare/data/database.dart';
 import 'package:tancare/data/export_service.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/data/settings_repository.dart';
+import 'package:tancare/data/triage_repository.dart';
+import 'package:tancare/workflows/red_flag_workflow.dart';
 import 'package:triage_engine/triage_engine.dart';
 import 'package:uuid/uuid.dart';
 
@@ -154,4 +156,30 @@ final reminderProvider = StreamProvider<ReminderSetting>(
 /// The device reminder scheduler. Overridden in tests.
 final reminderSchedulerProvider = Provider<ReminderScheduler>(
   (ref) => LocalNotificationScheduler(),
+);
+
+/// Triage sessions.
+final triageRepositoryProvider = Provider<TriageRepository>(
+  (ref) =>
+      TriageRepository(ref.watch(databaseProvider), ref.watch(idClockProvider)),
+);
+
+/// The red-flag check and its follow-ups.
+final redFlagWorkflowProvider = Provider<RedFlagWorkflow>(
+  (ref) => RedFlagWorkflow(
+    ref.watch(triageRepositoryProvider),
+    ref.watch(reminderSchedulerProvider),
+    ref.watch(idClockProvider),
+  ),
+);
+
+/// One triage session.
+final StreamProviderFamily<TriageSessionRow?, String> triageSessionProvider =
+    StreamProvider.family<TriageSessionRow?, String>(
+      (ref, id) => ref.watch(triageRepositoryProvider).watch(id),
+    );
+
+/// Follow-ups still waiting for an answer, all pets.
+final openFollowUpsProvider = StreamProvider<List<TriageSessionRow>>(
+  (ref) => ref.watch(triageRepositoryProvider).watchOpenFollowUps(),
 );

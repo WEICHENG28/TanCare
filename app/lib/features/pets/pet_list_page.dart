@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/pet_repository.dart';
 import 'package:tancare/features/pets/pet_labels.dart';
+import 'package:tancare/features/triage/follow_up_card.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 
 /// Home: the owner's pets (F0.1 AC1).
@@ -56,6 +57,7 @@ class _PetList extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
       children: [
+        DueFollowUps(pets: pets),
         if (pets.isEmpty) ...[
           Text(l10n.homeTagline, style: textTheme.titleMedium),
           const SizedBox(height: 16),
@@ -95,10 +97,20 @@ class _PetTile extends StatelessWidget {
         subtitle: Text(detail),
         trailing: pet.archived
             ? const Icon(Icons.chevron_right)
-            : IconButton(
-                icon: const Icon(Icons.edit_note),
-                tooltip: l10n.checkInTitle(pet.name),
-                onPressed: () => context.go('/pets/${pet.id}/checkin'),
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.flag_outlined),
+                    tooltip: l10n.redFlagTitle(pet.name),
+                    onPressed: () => context.go('/pets/${pet.id}/redflags'),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.edit_note),
+                    tooltip: l10n.checkInTitle(pet.name),
+                    onPressed: () => context.go('/pets/${pet.id}/checkin'),
+                  ),
+                ],
               ),
         onTap: () => context.go('/pets/${pet.id}'),
       ),

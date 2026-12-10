@@ -95,7 +95,10 @@ void main() {
     );
     await tester.runAsync(() async {
       await tester.tap(find.text('匯出全部資料'));
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      // Real file I/O: wait until the share sheet is handed the file.
+      for (var i = 0; i < 100 && share.files.isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
     });
     await tester.pumpAndSettle();
 

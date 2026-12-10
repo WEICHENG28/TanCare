@@ -70,9 +70,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     setState(() => _busy = true);
     await ref.read(databaseProvider).deleteEverything();
     try {
-      await ref.read(reminderSchedulerProvider).cancel();
+      await ref.read(reminderSchedulerProvider).cancelAll();
     } on Object {
-      // The setting is gone either way; a stale reminder only says "check in".
+      // The data is gone either way; a stale notice only says "check in".
     }
     final dir = await ref.read(exportDirProvider.future);
     for (final entry in dir.listSync()) {

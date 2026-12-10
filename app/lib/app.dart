@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/locales.dart';
 import 'package:tancare/core/providers.dart';
 import 'package:tancare/data/settings_repository.dart';
+import 'package:tancare/data/triage_repository.dart';
 import 'package:tancare/features/alerts/emergency_page.dart';
 import 'package:tancare/features/checkin/checkin_page.dart';
 import 'package:tancare/features/pets/pet_detail_page.dart';
@@ -15,6 +16,8 @@ import 'package:tancare/features/pets/pet_form_page.dart';
 import 'package:tancare/features/pets/pet_list_page.dart';
 import 'package:tancare/features/settings/consent_page.dart';
 import 'package:tancare/features/settings/settings_page.dart';
+import 'package:tancare/features/triage/red_flag_page.dart';
+import 'package:tancare/features/triage/triage_result_page.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 
 /// Builds the app's routes.
@@ -43,6 +46,29 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
               path: 'checkin',
               builder: (context, state) =>
                   CheckInPage(petId: state.pathParameters['id']!),
+            ),
+            GoRoute(
+              path: 'redflags',
+              builder: (context, state) {
+                final q = state.uri.queryParameters;
+                return RedFlagPage(
+                  petId: state.pathParameters['id']!,
+                  entry: TriageEntry.values.firstWhere(
+                    (e) => e.code == q['entry'],
+                    orElse: () => TriageEntry.redFlag,
+                  ),
+                  alertId: q['alert'],
+                  ownerReportedWorse: q['worse'] == '1',
+                );
+              },
+            ),
+            GoRoute(
+              path: 'triage/:sessionId',
+              builder: (context, state) => TriageResultPage(
+                petId: state.pathParameters['id']!,
+                sessionId: state.pathParameters['sessionId']!,
+                notified: state.uri.queryParameters['notified'] == '1',
+              ),
             ),
             GoRoute(
               path: 'alerts/:alertId',

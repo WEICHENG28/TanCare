@@ -24,6 +24,10 @@ enum ReasonCode {
 
   /// An unexpected error inside the engine.
   engineError,
+
+  /// At a follow-up the owner said the pet got worse (W3): at least
+  /// `urgent`.
+  ownerReportedWorse,
 }
 
 /// One reason behind a result.
@@ -84,6 +88,7 @@ final class TriageResult {
     required List<TriageReason> reasons,
     required List<RuleRef> ruleRefs,
     this.followUpAt,
+    this.followUpProvisional = false,
   }) : reasons = List.unmodifiable(reasons),
        ruleRefs = List.unmodifiable(ruleRefs);
 
@@ -114,6 +119,11 @@ final class TriageResult {
   /// assert this for each one.
   final DateTime? followUpAt;
 
+  /// Whether [followUpAt] uses [provisionalFollowUp] because the review
+  /// panel has not set the interval yet. Only possible in debug builds;
+  /// the app must label the time as provisional.
+  final bool followUpProvisional;
+
   /// Engine version that produced this result (S7).
   String get engineVersionUsed => engineVersion;
 }
@@ -142,7 +152,65 @@ TriageResult screenRedFlags(
   RuleSet? rules,
   Map<String, bool> answers, {
   required DateTime nextCheckAt,
+}) => guardedTriage(() => _screen(rules, answers, nextCheckAt, false));
+
+/// Re-check interval used while the review panel has not set
+/// `follow_up.hours`, in debug builds only. It matches the daily check-in
+/// rhythm; it is not a clinical value, and results using it are marked
+/// [TriageResult.followUpProvisional].
+const Duration provisionalFollowUp = Duration(hours: 24);
+
+/// [screenRedFlags] with the re-check time taken from the rule file's
+/// reviewed `follow_up.hours`, counted from [now] (F0.4 AC3, W3).
+///
+/// When the interval is not set: debug builds use [provisionalFollowUp]
+/// and mark the result; release builds return `unable` with
+/// [ReasonCode.contentUnavailable], because a `monitor` result must always
+/// carry a reviewed re-check time.
+///
+/// [ownerReportedWorse]: the screening follows a follow-up where the owner
+/// said the pet got worse. The result is then at least `urgent` (W3).
+TriageResult screenRedFlagChecklist(
+  RuleSet? rules,
+  Map<String, bool> answers, {
+  required DateTime now,
+  bool ownerReportedWorse = false,
 }) => guardedTriage(() {
+  final result = _checklist(rules, answers, now);
+  if (!ownerReportedWorse) return result;
+  return TriageResult._(
+    level: result.level.combine(TriageLevel.urgent),
+    reasons: [
+      for (final r in result.reasons)
+        if (r.code != ReasonCode.noRedFlagTriggered) r,
+      const TriageReason(ReasonCode.ownerReportedWorse),
+    ],
+    ruleRefs: result.ruleRefs,
+  );
+});
+
+TriageResult _checklist(
+  RuleSet? rules,
+  Map<String, bool> answers,
+  DateTime now,
+) {
+  final hours = rules?.followUpHours;
+  if (hours != null) {
+    final next = now.add(Duration(minutes: (hours * 60).round()));
+    return _screen(rules, answers, next, false);
+  }
+  if (rules == null || rules.mode == ContentMode.release) {
+    return TriageResult._unable(ReasonCode.contentUnavailable);
+  }
+  return _screen(rules, answers, now.add(provisionalFollowUp), true);
+}
+
+TriageResult _screen(
+  RuleSet? rules,
+  Map<String, bool> answers,
+  DateTime nextCheckAt,
+  bool provisional,
+) {
   if (rules == null || rules.kind != RuleKind.redFlags || rules.rules.isEmpty) {
     return TriageResult._unable(ReasonCode.contentUnavailable);
   }
@@ -167,7 +235,8 @@ TriageResult screenRedFlags(
       reasons: const [TriageReason(ReasonCode.noRedFlagTriggered)],
       ruleRefs: refs,
       followUpAt: nextCheckAt,
+      followUpProvisional: provisional,
     );
   }
   return TriageResult._(level: level, reasons: reasons, ruleRefs: refs);
-});
+}
