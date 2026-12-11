@@ -10,6 +10,7 @@ import 'package:tancare/core/reminders.dart';
 import 'package:tancare/data/avatar_status.dart';
 import 'package:tancare/data/checkin_repository.dart';
 import 'package:tancare/data/clinics.dart';
+import 'package:tancare/data/contribution_repository.dart';
 import 'package:tancare/data/database.dart';
 import 'package:tancare/data/export_service.dart';
 import 'package:tancare/data/pet_repository.dart';
@@ -194,6 +195,33 @@ final visitRepositoryProvider = Provider<VisitRepository>(
   (ref) =>
       VisitRepository(ref.watch(databaseProvider), ref.watch(idClockProvider)),
 );
+
+/// Photo contributions (M0.10, ADR 0010).
+final contributionRepositoryProvider = Provider<ContributionRepository>(
+  (ref) => ContributionRepository(
+    ref.watch(databaseProvider),
+    ref.watch(idClockProvider),
+    ref.watch(settingsRepositoryProvider),
+  ),
+);
+
+/// Every contribution, newest first.
+final contributionsProvider = StreamProvider<List<PhotoContributionRow>>(
+  (ref) => ref.watch(contributionRepositoryProvider).watchAll(),
+);
+
+/// Packages already shared, newest first.
+final sentPackagesProvider = StreamProvider<List<SentPackage>>(
+  (ref) => ref.watch(contributionRepositoryProvider).watchSent(),
+);
+
+/// The contribution of one photo, if any.
+final StreamProviderFamily<PhotoContributionRow?, String>
+contributionForPhotoProvider =
+    StreamProvider.family<PhotoContributionRow?, String>(
+      (ref, photoId) =>
+          ref.watch(contributionRepositoryProvider).watchForPhoto(photoId),
+    );
 
 /// The pet timeline (F0.5 AC1).
 final timelineRepositoryProvider = Provider<TimelineRepository>(

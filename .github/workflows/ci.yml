@@ -95,6 +95,22 @@ jobs:
       - run: uv run mypy
       - run: uv run pytest
 
+  ml:
+    name: ml (mypy, pytest; no training)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # The `train` group (TensorFlow) is left out: training runs on the
+      # workstation only (ADR 0010). Ruff for ml/ runs in the python job.
+      - run: uv sync --locked
+      - run: uv run mypy
+      - run: uv run pytest
+
   clinical:
     name: clinical (schema, rule ids, vignette coverage)
     runs-on: ubuntu-latest

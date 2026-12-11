@@ -60,6 +60,9 @@ facts:
 | PetFace（ECCV 2024） | 兔、鼠臉部特徵預訓練；毛色萃取 | 僅限研究用途，需填表申請（HUMAN_TASKS）；商用前需另取得同意 |
 | AP-10K（NeurIPS 2021） | 姿勢估計預訓練（歪頭、弓背） | agent 下載前先確認授權 |
 | ImageNet 預訓練權重（timm） | 一般主幹 | 依各權重授權 |
+| Open Images V7（兔、倉鼠、天竺鼠子集） | 寵物定位、人工劣化的原圖（M0.10） | 標註 CC BY 4.0；只留 CC BY 2.0 的照片並逐張記錄作者 |
+| VizWiz image quality issues | 照片品質（M0.10） | CC BY 4.0，引用 CVPR 2020；官方 val 集只當外部測試 |
+| MobileNetV3-Small ImageNet 權重（Keras） | M0.10 兩個模型的主幹 | Apache-2.0；ImageNet 圖片條款請律師一併確認（D1） |
 
 ## 5. 特寵分級評測集（benchmark/）
 
@@ -77,3 +80,21 @@ facts:
 
 - 每次訓練記錄：資料集版本（splits 清單的 hash）、程式 commit、超參數、亂數種子、指標。用本機 MLflow 或簡單的 JSON 紀錄即可，存放在 `D:\TanCare_app\models\runs\`。
 - 公開資料集發布到 Hugging Face Datasets，附 datasheet：來源、同意範圍、去識別方式、已知偏差。
+
+## 7. 不判斷疾病的輔助模型（M0.10，ADR 0010）
+
+| 模組 ID | 輸出 | 用途 |
+| --- | --- | --- |
+| `photo_quality` | 模糊、過暗、過亮、構圖四個旗標 | 請飼主重拍（W2 Q1） |
+| `pet_locator` | 有沒有寵物、物種、一個框 | 裁切與構圖檢查 |
+
+- 兩者都不屬於第 3 節的疾病模組，**不得**輸出或暗示任何疾病，App 也不得把它們的輸出呈現為健康評估（S1、S4、S9）。
+- 程式在 `ml/tancare_ml/`；`python -m tancare_ml.train <module>` 會依第 2 節的步驟訓練、設門檻、評估、匯出 INT8，結果寫到 `D:\TanCare_app\modelsuns\` 與 `ml/reports/<module>/`。
+- 接進 App 前要另開里程碑，並先在手機上確認 LiteRT 的 XNNPACK 能載入 INT8 模型（桌機版目前不行）。
+
+### 弱標籤（weak label）
+
+- 飼主透過「照片貢獻」轉述的獸醫說法，一律標為 `label_quality: weak_label`、`gold_standard: false`。
+- 弱標籤只能用來挑選要優先標註的照片，或當標註人的參考；**不得**直接當訓練標籤或評測答案。
+- 要成為正式標籤，必須走 W5：獸醫雙人獨立標註、不一致時仲裁。
+

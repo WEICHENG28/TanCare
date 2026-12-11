@@ -37,7 +37,7 @@ ML 訓練與評測（Python）     ── ml/、benchmark/
 | 化身 | CustomPainter（ADR 0008） | 參數化、狀態由紀錄推導；不需要新套件，golden test 鎖住外觀 |
 | 地圖 | 先用外部地圖 App 導航（url_launcher），內嵌地圖於 ADR 評估 | 降低成本與權限 |
 | 在地化 | flutter_localizations ＋ ARB | zh-TW 預設 |
-| ML | Python、uv、PyTorch、timm；匯出用 ai-edge-torch 或 ONNX → LiteRT | 主流、可量化 |
+| ML | Python、uv、TensorFlow／Keras，直接匯出 LiteRT（INT8）。原規劃的 PyTorch → LiteRT 轉換器（litert-converter）沒有 Windows 版，見 ADR 0010 | 能在 Windows 本機訓練與量化 |
 | 標註 | Label Studio（自架在本機） | 開源、支援影像分類與框選 |
 | 後端（Phase 2） | FastAPI、PostgreSQL、S3 相容物件儲存 | 與 ML 共用 Python |
 | CI | GitHub Actions | 與 repo 整合；macOS runner 可編譯 iOS |
@@ -99,7 +99,7 @@ agent 依下列步驟自行完成，並把實際版本寫進 ADR 0001：
 4. **Android SDK**：下載 command-line tools zip，解壓到 `D:\TanCare_app\tools\android-sdk\cmdline-tools\latest`，用 `sdkmanager` 安裝 platform-tools、platforms 與 build-tools，並執行 `flutter config --android-sdk D:\TanCare_app\tools\android-sdk`。**不安裝 Android Studio**，避免寫入 C 槽；模擬器 AVD 放在 `D:\TanCare_app\cache\android\avd`。
 5. **uv**：下載獨立執行檔到 `D:\TanCare_app\tools\uv`，Python 由 `uv python install` 裝到 `D:\TanCare_app\tools\python`。
 6. **Label Studio**（Phase 1）：用 uv 建立獨立環境，資料目錄設在 `D:\TanCare_app\data\label-studio`。
-7. 驗證：`flutter doctor` 中 Android 項目全綠（iOS 項目在 Windows 上本來就不可用）；`uv run python -c "import torch"` 成功。
+7. 驗證：`flutter doctor` 中 Android 項目全綠（iOS 項目在 Windows 上本來就不可用）；`ml/` 執行 `uv sync --group train` 後，`uv run --group train python -c "import tensorflow"` 成功（ADR 0010）。Keras 下載的權重存在 `KERAS_HOME=D:\TanCare_app\cache\keras`。
 
 **iOS**：Windows 無法編譯 iOS。上架前用 GitHub Actions 的 macOS runner 建置與簽署，簽署憑證由使用者以 GitHub Secrets 提供（見 HUMAN_TASKS）。
 
@@ -112,7 +112,8 @@ agent 依下列步驟自行完成，並把實際版本寫進 ADR 0001：
 | `dart` | `dart format --set-exit-if-changed`、`flutter analyze`、`flutter test --coverage`；`triage_engine` 覆蓋率必須 100% |
 | `clinical` | 所有 `clinical/**/*.json` 通過 JSON Schema 驗證；規則 ID 唯一；每條規則都有對應測試 |
 | `copy` | ARB 禁用詞檢查（SAFETY 第 6 節） |
-| `python` | `ruff`、`mypy --strict`、`pytest`（`ml/`、`benchmark/`、`scripts/`） |
+| `python` | `ruff`（含 `ml/`）、`mypy --strict`、`pytest`（`scripts/`） |
+| `ml` | `ml/` 的 `mypy --strict`、`pytest`；不安裝 TensorFlow、不訓練（ADR 0010） |
 | `secrets` | gitleaks |
 | `licenses` | 相依套件授權白名單檢查 |
 | `release-gate` | 只在 release 分支與 tag 執行：`scripts/check_clinical_release.py`，有 draft 就失敗（S6） |

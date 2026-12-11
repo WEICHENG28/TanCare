@@ -32,19 +32,21 @@
 | --- | --- | --- | --- | --- |
 | C1 | 洽談 2–3 家合作醫院提供去識別照片 | 需要簽約 | 合作提案、資料使用協議草稿、去識別流程說明 | 待辦 |
 | C2 | 申請 PetFace 資料集（表單需本人填寫並同意研究用途） | 本人同意條款 | 填表內容草稿 | Phase 1 |
-| C3 | 寄信向 Feighelstein 等研究團隊申請兔子疼痛資料 | 以本人名義聯絡 | 信件草稿 | Phase 2 |
+| C3 | 寄信向 Feighelstein 等研究團隊申請兔子疼痛資料 | 以本人名義聯絡 | 英文信件草稿已備妥：`docs/outreach/c3-rabbit-pain-data-request.md`（收件人請照論文的通訊作者填） | 可寄（不急，疼痛模組在 Phase 2） |
 | C4 | 聯絡蘇黎世大學兔子 X 光團隊洽談合作 | 同上 | 信件草稿 | Phase 3 |
 | C5 | 招募種子飼主（PTT 兔板、鼠板、FB 社團等） | 以本人身分發文、建表單、聯絡飼主 | 已備妥 `docs/recruitment/`：招募文（PTT、FB、私訊）、報名表題目、測試說明、同意書草稿、每週回報與結束問卷。測試版 APK 用 `scripts/build_test_apks.ps1` 產生在 `D:\TanCare_app\dist\`（只傳 `-test.apk`）。目標 20 位、4 週後 ≥ 40% 每週打卡 ≥ 3 天 | 素材完成，等你發文 |
 | C6 | 用瀏覽器手動取得 3 份開放資料 | 網站有防機器人驗證，或需要台灣網路 | ①② 已由 agent 用 Claude in Chrome 完成並建立證據檔；③ 農業部兔子飼養指南已從官網下架（使用者 2026-12-10 確認），從 manifest 移除 | 完成 |
 | C7 | 決定是否取得 4 篇付費文獻的全文：`oparil2019_rabbit_gi`（JAVMA）、`minarikova2015_guinea_pig`（Vet Rec）、`kondo2008_hamster_tumors`（Vet Pathol）、`bsfs2016_reliability`（Neurogastroenterol Motil） | 需要付費、機構帳號，或以本人名義寫信向作者索取 | 4 篇都已建立摘要層級的證據檔（標示 `access: paywalled`）。最需要全文的是 oparil2019，兔子腸胃停滯模組（M1.2）需要其中表格的數字 | 待決定（M1.2 前） |
 | C8 | 補齊醫院清單：桃園、新竹、苗栗、宜蘭、花蓮、台東、嘉義、屏東等縣市目前沒有收錄；也請醫院確認自己的資料（`clinic_confirmed`） | 這些醫院多半只有 Facebook 或 LINE、或官網打不開，需要打電話或由醫院本人確認；種子飼主也可以推薦 | `clinics/tw.clinics.json` 已有 11 間（每筆附官網來源）與 schema；App 的「回報資料錯誤」會開 GitHub issue 表單（`clinic_correction.yml`），新增一間只要填一筆資料並通過 `scripts/check_clinics.py` | 進行中（11 間） |
+| C9 | 申請 RatsPain 資料集（大鼠疼痛表情照片） | 必須用本人的學校或研究機構 Email 寄出，並同意只用於研究、不轉給第三方、不營利 | 英文申請信草稿：`docs/outreach/c9-ratspain-application.md`。拿到資料後只用來驗證疼痛表情模型的方法，不訓練要放進 App 的模型（ADR 0010） | 選做（沒有機構 Email 就跳過） |
+| C10 | 補充寵物定位資料：註冊 Roboflow 並挑選資料集 | 下載需要帳號，網站也擋自動讀取 | 只挑標示 CC BY 4.0 的兔、倉鼠、天竺鼠資料集，下載 zip 放到 `D:\TanCare_app\dataoboflow\`，告訴我資料集網址，我會記錄來源與授權。API key 不要貼在對話裡 | 選做（目前先用 Open Images） |
 
 ## D. 法律
 
 | # | 事項 | 為什麼需要人 | agent 先準備 | 狀態 |
 | --- | --- | --- | --- | --- |
 | D1 | 律師審閱：免責聲明、對外用語（非診斷）、隱私權政策、使用條款 | 法律判斷 | 全部初稿與疑問清單 | Phase 1 末 |
-| D2 | 資料提供同意書（飼主、醫院）審閱 | 同上 | 初稿；種子飼主測試同意書草稿在 `docs/recruitment/04-consent-draft.md` | Phase 1 前 |
+| D2 | 資料提供同意書（飼主、醫院）審閱 | 同上 | 初稿；種子飼主測試同意書草稿在 `docs/recruitment/04-consent-draft.md`，已加入照片貢獻條款（M0.10）。App 內的照片貢獻說明（隱私文字 `0.2.0-draft`）也要一起審 | Phase 1 前 |
 | D3 | 決定授權：程式碼 Apache-2.0、資料集 CC BY-NC 4.0、評測集 CC BY 4.0 | 所有權人決定 | 各授權差異說明 | Phase 0 |
 
 ## E. 設計

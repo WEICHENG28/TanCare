@@ -1,0 +1,40 @@
+[project]
+name = "tancare-ml"
+version = "0.1.0"
+description = "TanCare data preparation and model training (photo quality, pet locator). No disease models."
+requires-python = "==3.13.*"
+license = "Apache-2.0"
+dependencies = [
+    "numpy>=2.3",
+    "pillow>=12.0",
+]
+
+[dependency-groups]
+dev = [
+  "mypy",
+  "pytest",
+  "ruff",
+]
+# Heavy: only needed to train and export models, never in CI.
+train = [
+  "tensorflow>=2.20",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["tancare_ml", "tests"]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = ["tensorflow", "tensorflow.*", "keras", "keras.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers -ra"

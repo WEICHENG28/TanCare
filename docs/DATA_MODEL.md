@@ -55,7 +55,23 @@ Schema 變更必須寫 drift migration 與 migration 測試。
 | caption | text? | 飼主寫的說明 |
 | created_at | datetime | |
 
-Phase 1 影像模組加入時再新增：`body_part`（`mouth_incisors`、`eyes`、`perineum`、`tail`、`skin`、`whole_body`、`feces`、`shell`、`beak` 等）、`sha256`、`quality_flags`（W2 Q1 的結果）、`donated`（是否已同意貢獻給資料集，預設 false）。
+Phase 1 影像模組加入時再新增：`body_part`（`mouth_incisors`、`eyes`、`perineum`、`tail`、`skin`、`whole_body`、`feces`、`shell`、`beak` 等）、`sha256`、`quality_flags`（W2 Q1 的結果）。是否貢獻改由 `PhotoContribution` 記錄（M0.10）。
+
+### PhotoContribution（照片貢獻，M0.10，ADR 0010）
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| id | uuid | 也是照片在貢獻包裡的檔名 |
+| photo_id | uuid | 唯一；刪除照片時一起刪除 |
+| pet_id | uuid | |
+| visit_id | uuid? | 獸醫說法來自哪次就醫；刪除就醫紀錄時設為 null |
+| vet_said | text? | 飼主轉述的獸醫說法，存入前移除 Email、網址、LINE ID、地址與電話，最長 500 字 |
+| label_quality | text | 一律 `weak_label`：不得當作金標準（ML_PIPELINE） |
+| status | text | `queued`（等待送出）或 `sent`（已打包分享） |
+| package_id | uuid? | 送出時所在的貢獻包，飼主憑此要求刪除 |
+| sent_at | datetime? | |
+| created_at, updated_at | datetime | |
+
+需要 `photo_donation` 同意。撤回同意時刪除所有 `queued` 項目；`sent` 項目保留紀錄，不能再修改。貢獻者編號（隨機 UUID）存在 `AppSettings` 的 `contributor_id`。
 
 ### Baseline（個體基準線）
 | 欄位 | 型別 | 說明 |
