@@ -19,9 +19,11 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import sys
 from collections import defaultdict
 from collections.abc import Iterable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
@@ -54,6 +56,13 @@ def vizwiz_split(image: str, official: str) -> str:
     if official == "val":
         return "external_test"
     return "train" if bucket(image) < 90 else "val"
+
+
+def negative_split(image: str, official: str) -> str:
+    """Locator "no pet" photos: 80/10/10 like the pets, so test holds both classes."""
+    if official == "val":
+        return "external_test"
+    return pet_split(image)
 
 
 def largest_box(boxes: Iterable[Box]) -> Box | None:
@@ -147,10 +156,38 @@ def locator_row(
     )
 
 
+def is_complete_jpeg(path: Path) -> bool:
+    """True when the file starts and ends with JPEG markers.
+
+    An interrupted run can leave files of the right size full of zeros.
+    """
+    if not path.exists():
+        return False
+    data = path.read_bytes()
+    return data[:2] == b"\xff\xd8" and data.rstrip(b"\x00")[-2:] == b"\xff\xd9"
+
+
+def _atomic_write(target: Path, data: bytes) -> None:
+    partial = target.with_name(target.name + ".part")
+    partial.write_bytes(data)
+    partial.replace(target)
+
+
 def save_small(image: Image.Image, target: Path) -> None:
-    """Resize to SIZE x SIZE and save without metadata."""
+    """Resize to SIZE x SIZE and save without metadata, never half-written."""
     small = image.convert("RGB").resize((SIZE, SIZE), Image.Resampling.BILINEAR)
-    small.save(target, format="JPEG", quality=95)
+    buffer = io.BytesIO()
+    small.save(buffer, format="JPEG", quality=95)
+    _atomic_write(target, buffer.getvalue())
+
+
+def shrink_file(source: Path, target: Path) -> None:
+    """Like [save_small] for a JPEG on disk, decoding at reduced size."""
+    if is_complete_jpeg(target):
+        return
+    with Image.open(source) as opened:
+        opened.draft("RGB", (SIZE * 2, SIZE * 2))
+        save_small(opened, target)
 
 
 def write_manifest(path: Path, rows: list[QualityRow] | list[LocatorRow], kind: type) -> None:
@@ -180,7 +217,7 @@ def _add_pet(out: _Output, oi_root: Path, info: ImageInfo, boxes: list[Box], spe
         photo = opened.convert("RGB")
     clean = f"oi_{info.image_id}.jpg"
     for folder in (out.quality_dir, out.locator_dir):
-        if not (folder / "images" / clean).exists():
+        if not is_complete_jpeg(folder / "images" / clean):
             save_small(photo, folder / "images" / clean)
     out.quality.append(QualityRow(clean, split, "open_images", info.image_id, 0, 0, 0, 0))
     out.locator.append(locator_row(clean, split, species, box, info.rotation))
@@ -192,7 +229,7 @@ def _add_pet(out: _Output, oi_root: Path, info: ImageInfo, boxes: list[Box], spe
         else degrade.FracBox(trusted.x_min, trusted.y_min, trusted.x_max, trusted.y_max)
     )
     flawed_name = f"oi_{info.image_id}_{flaw}.jpg"
-    if not (out.quality_dir / "images" / flawed_name).exists():
+    if not is_complete_jpeg(out.quality_dir / "images" / flawed_name):
         flawed = degrade.degrade(photo, flaw, degrade.seeded(info.image_id, flaw), frac)
         if flawed is None:
             return
@@ -206,23 +243,32 @@ def _add_pet(out: _Output, oi_root: Path, info: ImageInfo, boxes: list[Box], spe
 def _add_vizwiz(out: _Output, vizwiz_root: Path, negative_share: float) -> int:
     """Real photo flaws for quality; a share of them as "no pet" locator rows."""
     negatives = 0
+    jobs: list[tuple[Path, Path]] = []
     for official in ("train", "val"):
         for flaw_label in load_labels(vizwiz_root / "annotations" / f"{official}.json"):
             source = vizwiz_root / official / official / flaw_label.image
-            if not source.exists():
-                continue
-            split = vizwiz_split(flaw_label.image, official)
+            target = out.quality_dir / "images" / f"vw_{flaw_label.image}"
+            if source.exists():
+                jobs.append((source, target))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for done, _ in enumerate(pool.map(lambda job: shrink_file(*job), jobs), start=1):
+            if done % 2000 == 0:
+                print(f"vizwiz {done}/{len(jobs)}", file=sys.stderr)
+    for official in ("train", "val"):
+        for flaw_label in load_labels(vizwiz_root / "annotations" / f"{official}.json"):
             name = f"vw_{flaw_label.image}"
             target = out.quality_dir / "images" / name
-            if not target.exists():
-                with Image.open(source) as opened:
-                    save_small(opened, target)
+            if not is_complete_jpeg(target):
+                continue
+            split = vizwiz_split(flaw_label.image, official)
             out.quality.append(quality_row_from_vizwiz(flaw_label, name, split))
             if bucket("neg" + flaw_label.image) < 100 * negative_share:
                 copy = out.locator_dir / "images" / name
-                if not copy.exists():
-                    copy.write_bytes(target.read_bytes())
-                out.locator.append(locator_row(name, split, None, None, 0))
+                if not is_complete_jpeg(copy):
+                    _atomic_write(copy, target.read_bytes())
+                out.locator.append(
+                    locator_row(name, negative_split(flaw_label.image, official), None, None, 0)
+                )
                 negatives += 1
     return negatives
 

@@ -1,0 +1,69 @@
+{
+  "module": "pet_locator",
+  "version": "v0",
+  "commit": "592e1ff4f9c6ddaed8ff6a3f81a6642bf7be9d34",
+  "manifest_sha256": "735d1da5141409ff1ed7578163216bf2c065169fabbef3e981929584c3a0da05",
+  "seed": 42,
+  "epochs": {
+    "head": 3,
+    "fine": 6
+  },
+  "split_sizes": {
+    "train": 3731,
+    "val": 481,
+    "test": 464,
+    "external_test": 729
+  },
+  "files": {
+    "float": "pet_locator_fp32.tflite",
+    "int8": "pet_locator_int8.tflite",
+    "int8_bytes": 1241712
+  },
+  "results": {
+    "test": {
+      "n": 464,
+      "presence_auroc": 0.9955857321886165,
+      "presence_sensitivity": "98.4% (95% CI 96.0-99.4%, 247/251)",
+      "presence_specificity": "95.3% (95% CI 91.6-97.4%, 203/213)",
+      "species_accuracy": "85.3% (95% CI 80.3-89.1%, 214/251)",
+      "species_accuracy_value": 0.852589641434263,
+      "box_mean_iou": 0.44576357830652924,
+      "box_iou_at_least_0_5": "46.9% (95% CI 38.9-55.0%, 67/143)"
+    },
+    "external_test": {
+      "n": 729,
+      "presence_auroc": null,
+      "presence_sensitivity": "n/a (0 cases)",
+      "presence_specificity": "97.0% (95% CI 95.5-98.0%, 707/729)",
+      "species_accuracy": "n/a (0 cases)",
+      "species_accuracy_value": 0.0,
+      "box_mean_iou": null,
+      "box_iou_at_least_0_5": "n/a (0 cases)"
+    }
+  },
+  "results_int8": {
+    "test": {
+      "n": 464,
+      "presence_auroc": 0.9727007463105325,
+      "presence_sensitivity": "95.6% (95% CI 92.3-97.5%, 240/251)",
+      "presence_specificity": "93.0% (95% CI 88.7-95.7%, 198/213)",
+      "species_accuracy": "79.7% (95% CI 74.3-84.2%, 200/251)",
+      "species_accuracy_value": 0.796812749003984,
+      "box_mean_iou": 0.32334066894951863,
+      "box_iou_at_least_0_5": "21.0% (95% CI 15.1-28.4%, 30/143)"
+    },
+    "external_test": {
+      "n": 729,
+      "presence_auroc": null,
+      "presence_sensitivity": "n/a (0 cases)",
+      "presence_specificity": "96.4% (95% CI 94.8-97.6%, 703/729)",
+      "species_accuracy": "n/a (0 cases)",
+      "species_accuracy_value": 0.0,
+      "box_mean_iou": null,
+      "box_iou_at_least_0_5": "n/a (0 cases)"
+    }
+  },
+  "quantization_gap": 0.12242290935701061,
+  "releasable": false,
+  "minutes": 5.2
+}

@@ -20,6 +20,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import subprocess
 import sys
 import time
@@ -35,7 +36,7 @@ import tensorflow as tf
 from tancare_ml import metrics
 from tancare_ml.degrade import FLAWS
 from tancare_ml.paths import data_dir, models_dir
-from tancare_ml.prepare import SIZE, SPECIES
+from tancare_ml.prepare import SIZE, SPECIES, is_complete_jpeg
 
 SEED = 42
 BATCH = 32
@@ -96,6 +97,10 @@ def read_manifest(module: str) -> tuple[Path, dict[str, Split]]:
                         float(row["h"]),
                     ]
                 )
+    broken = [f for split in splits.values() for f in split.files if not is_complete_jpeg(Path(f))]
+    if broken:
+        msg = f"{len(broken)} broken images, e.g. {broken[0]}; rerun tancare_ml.prepare"
+        raise SystemExit(msg)
     return root / "manifest.csv", splits
 
 
@@ -351,17 +356,28 @@ def export(model: keras.Model, out: Path, calibration: Split) -> tuple[Path, Pat
     return float_path, int8_path
 
 
-def _quant_gap(module: str, keras_result: dict[str, Any], int8_result: dict[str, Any]) -> float:
+def json_safe(value: Any) -> Any:
+    """NaN and infinities become null so reports stay valid JSON."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {k: json_safe(v) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [json_safe(v) for v in value]
+    return value
+
+
+def quant_gap(module: str, keras_result: dict[str, Any], int8_result: dict[str, Any]) -> float:
+    """Largest metric drop from float to INT8; NaN when nothing is comparable."""
     if module == "photo_quality":
-        keys = [*FLAWS, "any_flaw"]
-        return float(max(abs(keras_result[k]["auroc"] - int8_result[k]["auroc"]) for k in keys))
-    return float(
-        max(
-            abs(keras_result["presence_auroc"] - int8_result["presence_auroc"]),
-            abs(keras_result["species_accuracy_value"] - int8_result["species_accuracy_value"]),
-            abs(keras_result["box_mean_iou"] - int8_result["box_mean_iou"]),
-        )
-    )
+        pairs = [(keras_result[k]["auroc"], int8_result[k]["auroc"]) for k in [*FLAWS, "any_flaw"]]
+    else:
+        pairs = [
+            (keras_result[k], int8_result[k])
+            for k in ("presence_auroc", "species_accuracy_value", "box_mean_iou")
+        ]
+    gaps = [abs(a - b) for a, b in pairs if math.isfinite(a) and math.isfinite(b)]
+    return max(gaps) if gaps else math.nan
 
 
 def run(module: str, epochs_head: int, epochs_fine: int) -> dict[str, Any]:
@@ -401,21 +417,22 @@ def run(module: str, epochs_head: int, epochs_fine: int) -> dict[str, Any]:
     else:
         record["results"] = {s: evaluate_locator(keras_model, splits[s]) for s in test_sets}
         record["results_int8"] = {s: evaluate_locator(int8_model, splits[s]) for s in test_sets}
-    gap = max(
-        _quant_gap(module, record["results"][s], record["results_int8"][s]) for s in test_sets
-    )
-    record["quantization_gap"] = gap
-    record["releasable"] = gap <= QUANT_TOLERANCE
+    gaps = [quant_gap(module, record["results"][s], record["results_int8"][s]) for s in test_sets]
+    gap = max((g for g in gaps if math.isfinite(g)), default=math.nan)
+    record["quantization_gap"] = None if math.isnan(gap) else gap
+    record["releasable"] = math.isfinite(gap) and gap <= QUANT_TOLERANCE
     record["minutes"] = round((time.time() - started) / 60, 1)
     runs = models_dir("runs")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (runs / f"{module}-{VERSION}-{stamp}.json").write_text(
-        json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(json_safe(record), indent=2, ensure_ascii=False, allow_nan=False),
+        encoding="utf-8",
     )
     report_dir = REPORTS / module
     report_dir.mkdir(parents=True, exist_ok=True)
     (report_dir / f"{VERSION}.json").write_text(
-        json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(json_safe(record), indent=2, ensure_ascii=False, allow_nan=False),
+        encoding="utf-8",
     )
     return record
 
@@ -427,7 +444,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--epochs-fine", type=int, default=6)
     args = parser.parse_args(argv)
     record = run(args.module, args.epochs_head, args.epochs_fine)
-    print(json.dumps(record, indent=2, ensure_ascii=False), file=sys.stderr)
+    print(
+        json.dumps(json_safe(record), indent=2, ensure_ascii=False, allow_nan=False),
+        file=sys.stderr,
+    )
     return 0
 
 

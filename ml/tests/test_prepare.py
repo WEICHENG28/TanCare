@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from collections import Counter
+from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from tancare_ml import prepare
 from tancare_ml.open_images import Box, Label
@@ -73,3 +75,39 @@ def test_quality_row_from_vizwiz() -> None:
     row = prepare.quality_row_from_vizwiz(label, "vw_a.jpg", "train")
     assert (row.blur, row.dark, row.bright, row.framing) == (1, 0, 1, 0)
     assert row.source == "vizwiz"
+
+
+def test_save_small_writes_a_complete_jpeg(tmp_path: Path) -> None:
+    target = tmp_path / "a.jpg"
+    prepare.save_small(Image.new("RGB", (400, 300), (10, 20, 30)), target)
+    assert prepare.is_complete_jpeg(target)
+    assert not list(tmp_path.glob("*.part"))
+    with Image.open(target) as opened:
+        assert opened.size == (prepare.SIZE, prepare.SIZE)
+
+
+def test_zero_filled_and_truncated_files_are_rejected(tmp_path: Path) -> None:
+    good = tmp_path / "good.jpg"
+    prepare.save_small(Image.new("RGB", (50, 50)), good)
+    zeros = tmp_path / "zeros.jpg"
+    zeros.write_bytes(bytes(20_000))
+    truncated = tmp_path / "cut.jpg"
+    truncated.write_bytes(good.read_bytes()[:100])
+    assert not prepare.is_complete_jpeg(zeros)
+    assert not prepare.is_complete_jpeg(truncated)
+    assert not prepare.is_complete_jpeg(tmp_path / "missing.jpg")
+
+
+def test_shrink_file_replaces_a_broken_target(tmp_path: Path) -> None:
+    source = tmp_path / "source.jpg"
+    Image.new("RGB", (900, 600), (200, 0, 0)).save(source)
+    target = tmp_path / "small.jpg"
+    target.write_bytes(bytes(5_000))
+    prepare.shrink_file(source, target)
+    assert prepare.is_complete_jpeg(target)
+
+
+def test_locator_negatives_reach_the_test_split() -> None:
+    names = [f"VizWiz_train_{i:08}.jpg" for i in range(300)]
+    assert {prepare.negative_split(n, "train") for n in names} == {"train", "val", "test"}
+    assert prepare.negative_split("VizWiz_val_00000001.jpg", "val") == "external_test"
