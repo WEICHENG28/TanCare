@@ -223,7 +223,7 @@ void main() {
       ) as Map<String, Object?>;
       expect(data['format'], 'tancare-export');
       expect(data['format_version'], exportFormatVersion);
-      expect(data['schema_version'], 4);
+      expect(data['schema_version'], 5);
       expect(data['exported_at'], '2026-12-10T09:00:00.000Z');
       final tables = data['tables']! as Map<String, Object?>;
       expect(

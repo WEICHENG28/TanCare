@@ -452,6 +452,58 @@ class Photos extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+/// A photo the owner chose to contribute to research (M0.10, ADR 0010).
+///
+/// Needs `photo_donation` consent. Rows wait as `queued` until the owner
+/// packs them into a contribution package and shares it; then they become
+/// `sent` and remember the package id, so the owner can ask for deletion.
+/// What the owner says the vet said is a weak label: never a gold standard.
+@DataClassName('PhotoContributionRow')
+class PhotoContributions extends Table {
+  /// UUID v7. Also the photo's file name inside the package.
+  TextColumn get id => text()();
+
+  /// The photo. Deleting the photo removes the contribution.
+  TextColumn get photoId =>
+      text().unique().references(Photos, #id, onDelete: KeyAction.cascade)();
+
+  /// The pet.
+  TextColumn get petId =>
+      text().references(Pets, #id, onDelete: KeyAction.cascade)();
+
+  /// The visit the vet statement comes from, if any.
+  TextColumn get visitId => text().nullable().references(
+    ClinicVisits,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+
+  /// What the owner says the vet said, with contact details removed.
+  TextColumn get vetSaid => text().nullable()();
+
+  /// Always `weak_label` in this version (ADR 0010).
+  TextColumn get labelQuality =>
+      text().withDefault(const Constant('weak_label'))();
+
+  /// `queued` or `sent`.
+  TextColumn get status => text().withDefault(const Constant('queued'))();
+
+  /// The package it was sent in.
+  TextColumn get packageId => text().nullable()();
+
+  /// When it was packed and shared (UTC).
+  DateTimeColumn get sentAt => dateTime().nullable()();
+
+  /// Creation time (UTC).
+  DateTimeColumn get createdAt => dateTime()();
+
+  /// Last update time (UTC).
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
 /// The app's local database (drift + SQLCipher, DATA_MODEL).
 ///
 /// Later milestones add tables; every schema change bumps [schemaVersion],
@@ -469,6 +521,7 @@ class Photos extends Table {
     ClinicVisits,
     MedicationRecords,
     Photos,
+    PhotoContributions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -476,7 +529,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -494,6 +547,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.clinicVisits);
         await m.createTable(schema.medicationRecords);
         await m.createTable(schema.photos);
+      },
+      from4To5: (m, schema) async {
+        await m.createTable(schema.photoContributions);
       },
     ),
     beforeOpen: (details) async {

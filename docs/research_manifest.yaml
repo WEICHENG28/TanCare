@@ -36,6 +36,22 @@ epidemiology:
     access: open
     pmcid: PMC11981187
     use: [phase3_tortoise]
+  - id: jackson2024_rabbit_dental_frequency
+    title: "Dental disease in companion rabbits under UK primary veterinary care: Frequency and risk factors"
+    venue: "Vet Rec 2024"
+    url: "https://pubmed.ncbi.nlm.nih.gov/38439116/"
+    doi: "10.1002/vetr.3993"
+    access: open
+    data_url: "https://doi.org/10.6084/m9.figshare.25125773"
+    license_note: "論文開放取用。Figshare 開放資料（Excel，4.6 MB）沒有標示授權（2026-12-10 用 Figshare API 確認），所以只引用數字、註明出處，不重新散布檔案。"
+    use: [prior_probabilities, rabbit_incisor_malocclusion]
+  - id: vetcompass2019_rabbit_open_data
+    title: "VetCompass Rabbit 2019 Disorder Open Access Data (Figshare)"
+    venue: "Figshare 2023"
+    url: "https://doi.org/10.6084/m9.figshare.24717699"
+    access: open
+    license_note: "Figshare 未標示授權（2026-12-10 用 API 確認，檔案為 Excel 258 KB）。只能引用數字並註明出處，不得重新散布。尚未下載；要用在事前機率（M1.3）時再擷取。"
+    use: [prior_probabilities]
   - id: vetcompass2025_rabbit_dental
     title: "Rabbit dental disease under UK primary veterinary care (VetCompass)"
     venue: "Vet Rec 2025"
@@ -196,6 +212,49 @@ datasets:
     access: open
     license_note: "下載前確認授權條款"
     use: [pretraining_pose]
+  # --- M0.10：不需要獸醫的資料準備（ADR 0010）。授權皆於 2026-12-10 查證。 ---
+  - id: open_images_v7
+    title: "Open Images V7: rabbit, hamster and guinea pig subset"
+    url: "https://storage.googleapis.com/openimages/web/index.html"
+    access: open
+    license_note: "標註 CC BY 4.0（Google LLC）；照片標示 CC BY 2.0，但 Google 不保證每張的授權，所以只保留授權欄位正好是 CC BY 2.0 的照片，並逐張記錄作者與出處（data/open_images/meta/images.csv）。可商用、需標示作者。兔、倉鼠有框選標註；天竺鼠只有整張照片的類別標記。"
+    use: [pet_locator, photo_quality_synthetic]
+  - id: vizwiz_quality_issues
+    title: "VizWiz image quality issues (Chiu, Zhao, Gurari, CVPR 2020)"
+    url: "https://vizwiz.org/tasks-and-datasets/image-quality-issues/"
+    access: open
+    license_note: "VizWiz 網站 VQA 頁標示 CC BY 4.0（品質標註頁本身沒寫，範圍以該聲明為準）；需引用 CVPR 2020 論文。照片由視障者拍攝，只用來學習一般照片瑕疵，不重新散布照片。"
+    use: [photo_quality]
+  - id: live_in_the_wild
+    title: "LIVE In the Wild Image Quality Challenge Database (Ghadiyaram and Bovik)"
+    url: "https://live.ece.utexas.edu/research/ChallengeDB/index.html"
+    access: request
+    license_note: "UT Austin 版權聲明允許使用、複製、修改與散布資料庫，需保留聲明並在發表時致謝；下載要填 Google 表單。只有 1,162 張、標註是整體品質分數（MOS），沒有模糊或過暗等分類，所以 M0.10 不使用。"
+    use: [photo_quality_reference]
+  - id: koniq_10k
+    title: "KonIQ-10k image quality database"
+    url: "https://database.mmsp-kn.de/koniq-10k-database.html"
+    access: open
+    license_note: "網頁只寫「供研究社群免費使用」，沒有授權條款。要隨 App 發布的模型不使用。"
+    use: [excluded]
+  - id: spaq
+    title: "SPAQ smartphone photography attribute and quality database (CVPR 2020)"
+    url: "https://github.com/h4nwei/SPAQ"
+    access: open
+    license_note: "README 沒有授權條款。要隨 App 發布的模型不使用。"
+    use: [excluded]
+  - id: ratspain
+    title: "RatsPain: rat facial expression images annotated with the Rat Grimace Scale"
+    url: "https://github.com/xhzongyuan/RatsPain"
+    access: request
+    license_note: "沒有授權檔。申請信範本寫明：只用於研究、不提供給第三方、不販售或營利；需用機構 Email 寫信申請（HUMAN_TASKS C9）。只能用來驗證疼痛表情模型的方法，不得用來訓練要發布的模型。"
+    use: [pain_method_validation]
+  - id: roboflow_pets
+    title: "Roboflow Universe: rabbit, hamster and guinea pig detection datasets"
+    url: "https://universe.roboflow.com/"
+    access: request
+    license_note: "網站擋下自動讀取，下載需要帳號。延後：使用者有空時自行註冊、只挑標示 CC BY 4.0 的資料集，逐一記錄來源（ADR 0010）。"
+    use: [pet_locator_supplement]
   - id: roboflow_rabbit_feces
     title: "Roboflow Universe: rabbit feces 2"
     url: "https://universe.roboflow.com/miji-place/rabbit-feces-2"

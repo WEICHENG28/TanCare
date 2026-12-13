@@ -44,7 +44,23 @@ uv sync
 uv run ruff check . ; uv run mypy ; uv run pytest
 uv run python scripts/check_coverage.py app/coverage/lcov.info --min 80 --exclude "lib/l10n/gen/*"
 uv run python scripts/check_licenses.py app
+
+# 測試版 APK（內部版與測試版，ADR 0009）
+scripts/build_test_apks.ps1
+
+# ML：照片品質與寵物定位模型（不判斷疾病，ADR 0010）
+cd ml
+uv sync                                   # 只有測試用的相依套件
+uv run mypy ; uv run pytest
+uv sync --group train                     # 要訓練時才裝 TensorFlow
+uv run python -m tancare_ml.open_images meta ; uv run python -m tancare_ml.open_images images
+uv run python -m tancare_ml.vizwiz
+uv run python -m tancare_ml.prepare
+uv run --group train python -m tancare_ml.train photo_quality
+uv run --group train python -m tancare_ml.train pet_locator
 ```
+
+下載的資料與訓練出的模型放在 repo 外的 `data/`、`models/`，不進 Git。
 
 原始開發者的 Windows 工作區把所有工具與快取放在 `D:\TanCare_app`，做法見 [scripts/env.ps1](scripts/env.ps1) 與 [ADR 0002](docs/decisions/0002-keep-tool-state-on-d-drive.md)。其他環境照一般的 Flutter 與 uv 安裝方式即可。
 

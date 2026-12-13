@@ -35,6 +35,9 @@ ignore = [
   "RUF001",  # zh-TW text uses full-width punctuation on purpose
 ]
 
+[tool.ruff.lint.isort]
+known-first-party = ["tancare_ml"]
+
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["S101", "PLR2004"]
 

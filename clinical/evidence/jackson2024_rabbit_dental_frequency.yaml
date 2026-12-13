@@ -1,0 +1,52 @@
+source_id: jackson2024_rabbit_dental_frequency
+citation: "Jackson MA, Burn CC, Hedley J, Brodbelt DC, O'Neill DG. Dental disease in companion rabbits under UK primary veterinary care: Frequency and risk factors. Vet Rec 2024. PMID 38439116."
+url: https://pubmed.ncbi.nlm.nih.gov/38439116/
+doi: 10.1002/vetr.3993
+access: open
+population: "UK VetCompass primary-care practices, 2019; 161,979 rabbits under care. Open data: Figshare 10.6084/m9.figshare.25125773 (no licence stated, so only the numbers are used and the file is not redistributed)."
+evidence_type: cohort
+uses: [prior_probabilities, rabbit_incisor_malocclusion]
+caveats:
+  - "Primary-care records from the UK; Taiwanese rabbits may differ in breed mix, diet and age."
+  - "Prevalence counts rabbits whose dental disease was recorded in one year; undetected disease is missed, so these are lower bounds."
+  - "Numbers were taken from the abstract and the Figshare record; the full-text tables have not been checked yet."
+facts:
+  - id: rabbit.dental_frequency.prevalence_any
+    statement: "One-year period prevalence of dental disease in rabbits under primary care"
+    value: 15.36
+    unit: percent
+    ci95: [14.78, 15.96]
+    location: "Abstract (Results)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental_frequency.prevalence_incisors
+    statement: "One-year period prevalence of dental disease affecting incisors"
+    value: 3.14
+    unit: percent
+    ci95: [2.87, 3.44]
+    location: "Abstract (Results)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental_frequency.prevalence_cheek_teeth
+    statement: "One-year period prevalence of dental disease affecting cheek teeth"
+    value: 13.72
+    unit: percent
+    ci95: [13.17, 14.29]
+    location: "Abstract (Results)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental_frequency.male_vs_female_odds
+    statement: "Odds of dental disease in male compared with female rabbits (multivariable model)"
+    value: 1.23
+    unit: odds_ratio
+    ci95: [1.12, 1.35]
+    location: "Abstract (Results)"
+    extracted_by: agent
+    checked_by: null
+  - id: rabbit.dental_frequency.conformation_association
+    statement: "Lop ear and brachycephalic skull conformation were not significantly associated with the odds of dental disease"
+    value: null
+    unit: finding
+    location: "Abstract (Results)"
+    extracted_by: agent
+    checked_by: null

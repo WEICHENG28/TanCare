@@ -14,6 +14,7 @@ import 'package:tancare/features/alerts/emergency_page.dart';
 import 'package:tancare/features/avatar/avatar_page.dart';
 import 'package:tancare/features/checkin/checkin_page.dart';
 import 'package:tancare/features/clinics/clinic_list_page.dart';
+import 'package:tancare/features/contributions/contribution_page.dart';
 import 'package:tancare/features/pets/pet_detail_page.dart';
 import 'package:tancare/features/pets/pet_form_page.dart';
 import 'package:tancare/features/pets/pet_list_page.dart';
@@ -133,6 +134,10 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
             GoRoute(
               path: 'consent',
               builder: (context, state) => const ConsentPage(),
+            ),
+            GoRoute(
+              path: 'contributions',
+              builder: (context, state) => const ContributionPage(),
             ),
           ],
         ),

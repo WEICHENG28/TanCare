@@ -149,7 +149,7 @@
   "consentTitle": "同意管理",
   "consentIntro": "每一項用途都可以分開開啟或關閉，關閉就等於撤回同意。目前版本還沒有任何上傳功能，所以不論怎麼選都不會傳出資料；這裡的選擇會在對應功能推出時生效，屆時會再請你確認。",
   "consentPhotoDonation": "捐贈照片給研究資料集",
-  "consentPhotoDonationHelp": "你指定的照片會先去除位置等個人資訊，再加入公開的研究資料集。",
+  "consentPhotoDonationHelp": "你選的照片會先去除位置等資訊，再由你自己打包傳給炭護，用來開發照片品質與寵物辨識模型。",
   "consentCaseSharing": "與獸醫分享病例",
   "consentCaseSharingHelp": "讓你指定的獸醫看到就診摘要，或由獸醫回填就醫結果。",
   "consentCloudBackup": "雲端加密備份",
@@ -785,5 +785,81 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsContribute": "照片貢獻",
+  "settingsContributeHelp": "把寵物照片貢獻給研究（需要你同意）",
+  "contributeTitle": "照片貢獻",
+  "contributeIntro": "你可以把寵物照片貢獻給炭護，用來開發「照片品質檢查」和「找出照片中的寵物」這兩個模型。這些模型不會判斷疾病。\n\n打包時只放照片、物種、年齡階段和月份，不放寵物名字、醫院、醫師和你寫的照片說明。照片的位置等資訊會先移除。\n\n照片不會自動上傳：按「打包並分享」後，由你自己用 LINE 或 Email 傳給我們。",
+  "contributeWeakLabel": "你填的「獸醫怎麼說」只會當作參考（弱標籤），不會被當成正確答案。",
+  "contributeConsent": "同意貢獻照片",
+  "contributeConsentHelp": "可以隨時關閉。關閉時，還沒送出的照片會從貢獻清單刪除。",
+  "contributeWithdrawTitle": "停止貢獻？",
+  "contributeWithdrawBody": "還沒送出的 {count} 張照片會從貢獻清單刪除，照片本身仍留在時間軸。已經送出的，請把套件編號傳給我們，我們會刪除。",
+  "@contributeWithdrawBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contributeWithdraw": "停止貢獻",
+  "contributeQueued": "等待送出（{count}）",
+  "@contributeQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contributeEmpty": "還沒有照片。到時間軸打開一張照片，按「貢獻這張照片」。",
+  "contributeNoVetSaid": "沒有填獸醫說法",
+  "contributeRemove": "從貢獻清單移除",
+  "contributeShare": "打包並分享 {count} 張",
+  "@contributeShare": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contributeShared": "已打包，套件編號 {id}",
+  "@contributeShared": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "contributeShareFailed": "打包失敗，請再試一次。",
+  "contributeSent": "已送出的套件",
+  "contributeSentItem": "{date}・{count} 張",
+  "@contributeSentItem": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contributeSentHelp": "要刪除已送出的照片，請把套件編號傳給我們。",
+  "contributePhoto": "貢獻這張照片",
+  "contributePhotoQueued": "已加入貢獻清單，等待送出",
+  "contributePhotoSent": "已送出（套件 {id}）",
+  "@contributePhotoSent": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "contributeEdit": "修改獸醫說法",
+  "contributeNeedConsent": "要先在「照片貢獻」頁同意，才能貢獻照片。",
+  "contributeOpenSettings": "前往照片貢獻",
+  "contributeNoPersonalInfo": "我確認照片裡沒有人臉、證件、地址或其他個人資料",
+  "contributeVetSaid": "獸醫怎麼說（選填）",
+  "contributeVetSaidHelp": "只當參考，不會被當成正確答案。請不要寫名字、電話或地址。",
+  "contributeAdd": "加入貢獻清單",
+  "contributeAdded": "已加入貢獻清單"
 }

@@ -148,6 +148,7 @@ void main() {
       initialLocation: '/settings',
       exportDir: exportDir,
     );
+    await scrollTo(tester, find.text('刪除全部資料'));
     await tester.tap(find.text('刪除全部資料'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('取消'));

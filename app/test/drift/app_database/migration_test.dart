@@ -9,6 +9,7 @@ import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -236,6 +237,47 @@ void main() {
         );
         expect(await newDb.select(newDb.clinicVisits).get(), isEmpty);
         expect(await newDb.select(newDb.photos).get(), isEmpty);
+      },
+    );
+  });
+
+  test('migration from v4 to v5 keeps photos', () async {
+    const at = '2026-12-10T08:00:00.000Z';
+    const pet = v4.PetsData(
+      id: 'pet-1',
+      name: '麻糬',
+      species: 'rabbit',
+      birthDateEstimated: 0,
+      sex: 'unknown',
+      neutered: 'unknown',
+      coatColors: '[]',
+      chronicConditions: '[]',
+      archived: 0,
+      createdAt: at,
+      updatedAt: at,
+    );
+    final photo = v4.PhotosData(
+      id: 'photo-1',
+      petId: 'pet-1',
+      takenAt: at,
+      bytes: Uint8List.fromList([1, 2, 3]),
+      mimeType: 'image/jpeg',
+      createdAt: at,
+    );
+    await verifier.testWithDataIntegrity(
+      oldVersion: 4,
+      newVersion: 5,
+      createOld: v4.DatabaseAtV4.new,
+      createNew: v5.DatabaseAtV5.new,
+      openTestedDatabase: AppDatabase.new,
+      createItems: (batch, oldDb) {
+        batch
+          ..insert(oldDb.pets, pet)
+          ..insert(oldDb.photos, photo);
+      },
+      validateItems: (newDb) async {
+        expect((await newDb.select(newDb.photos).getSingle()).id, 'photo-1');
+        expect(await newDb.select(newDb.photoContributions).get(), isEmpty);
       },
     );
   });

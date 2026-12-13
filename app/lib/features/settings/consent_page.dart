@@ -47,9 +47,13 @@ class ConsentPage extends ConsumerWidget {
                 title: Text(texts[purpose]!.$1),
                 subtitle: Text(texts[purpose]!.$2),
                 value: consents[purpose] ?? false,
-                onChanged: (granted) => ref
-                    .read(settingsRepositoryProvider)
-                    .setConsent(purpose, granted: granted),
+                onChanged: (granted) =>
+                    purpose == ConsentPurpose.photoDonation && !granted
+                    // Withdrawing also deletes queued contributions (S8).
+                    ? ref.read(contributionRepositoryProvider).withdraw()
+                    : ref
+                          .read(settingsRepositoryProvider)
+                          .setConsent(purpose, granted: granted),
               ),
             Padding(
               padding: const EdgeInsets.all(16),

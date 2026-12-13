@@ -220,6 +220,13 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.go('/settings/consent'),
             ),
+            ListTile(
+              leading: const Icon(Icons.volunteer_activism_outlined),
+              title: Text(l10n.settingsContribute),
+              subtitle: Text(l10n.settingsContributeHelp),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go('/settings/contributions'),
+            ),
             const Divider(),
             _Header(l10n.dataTitle),
             ListTile(

@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tancare/core/providers.dart';
+import 'package:tancare/data/database.dart';
+import 'package:tancare/features/contributions/contribution_sheet.dart';
 import 'package:tancare/features/timeline/timeline_page.dart';
 import 'package:tancare/l10n/gen/app_localizations.dart';
 
@@ -17,6 +19,9 @@ class PhotoPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final photo = ref.watch(photoProvider(photoId));
+    final contribution = ref.watch(contributionForPhotoProvider(photoId)).value;
+    // Loaded here so the contribute button knows the consent at once.
+    ref.watch(consentsProvider);
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.timelinePhoto),
@@ -41,6 +46,28 @@ class PhotoPage extends ConsumerWidget {
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(caption),
               ),
+            const SizedBox(height: 16),
+            switch (contribution) {
+              null => OutlinedButton.icon(
+                onPressed: () => contributePhoto(context, ref, row),
+                icon: const Icon(Icons.volunteer_activism_outlined),
+                label: Text(l10n.contributePhoto),
+              ),
+              PhotoContributionRow(status: 'sent', :final packageId) =>
+                ListTile(
+                  leading: const Icon(Icons.check_circle_outline),
+                  title: Text(l10n.contributePhotoSent(packageId ?? '')),
+                ),
+              final queued => ListTile(
+                leading: const Icon(Icons.schedule),
+                title: Text(l10n.contributePhotoQueued),
+                trailing: TextButton(
+                  onPressed: () =>
+                      contributePhoto(context, ref, row, existing: queued),
+                  child: Text(l10n.contributeEdit),
+                ),
+              ),
+            },
           ],
         ),
         AsyncLoading() => const Center(child: CircularProgressIndicator()),
